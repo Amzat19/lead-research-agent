@@ -22,7 +22,8 @@ Sentry's Anthropic integration records model calls and tokens. The agent span al
 so wrong answers can be found in Sentry even when nothing raised an error.
 
 Expected role counts are read live from each company's own job board just before a batch. The other
-expected answers in `leads.json` were checked by hand on 26 December 2026.
+expected answers in `leads.json` were checked on 26 December 2026 against company websites and web
+search. "Operating" means the site is live and no acquisition turned up, which is weaker than proof.
 
 ## Run it
 
