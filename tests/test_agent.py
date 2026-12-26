@@ -103,6 +103,32 @@ def test_fetch_refuses_non_public(url):
         tools.fetch_page(url)
 
 
+def test_fetch_follows_html_redirect(monkeypatch):
+    pages = {"https://old.com": '<meta http-equiv="refresh" content="0; url=https://new.com/x">',
+             "https://new.com/x": "<title>New</title><p>Now part of New</p>"}
+    monkeypatch.setattr(tools, "_get", lambda url: httpx.Response(
+        200, text=pages[url], request=httpx.Request("GET", url)))
+    page = tools.fetch_page("https://old.com")
+    assert (page["source_url"], page["requested_url"]) == ("https://new.com/x", "https://old.com")
+    assert "part of New" in page["text"]
+
+
+def test_roles_come_from_every_provider_largest_first(monkeypatch):
+    def get(url):
+        if "greenhouse" in url:
+            return httpx.Response(200, json={"jobs": [{"title": "Leftover"}]})
+        if "ashby" in url:
+            return httpx.Response(200, json={"jobs": [
+                {"title": "Account Executive"}, {"title": "SDR, EMEA"},
+                {"title": "Manager, Enterprise Sales"}]})
+        raise tools.ToolError("HTTP 503 from lever")
+    monkeypatch.setattr(tools, "_get", get)
+    found = tools.find_open_roles("acme")
+    assert [b["provider"] for b in found["boards"]] == ["ashby", "greenhouse"]
+    assert found["boards"][0]["sales_role_count"] == 2
+    assert found["could_not_check"] == ["lever: HTTP 503 from lever"]
+
+
 def test_grading():
     want = run_batch.expected({"domains": ["acme.com"], "sells_to": "businesses",
                                "status": "operating", "board": ["ashby", "acme"]}, 1)

@@ -1,0 +1,8 @@
+[
+ {"company":"Vanta","note":"Compliance automation.","truth":{"domains":["vanta.com"],"sells_to":"businesses","status":"operating","board":["ashby","vanta"]}},
+ {"company":"Intercom","note":"Customer support chat.","truth":{"domains":["intercom.com","fin.ai"],"sells_to":"businesses","status":"acquired","board":null}},
+ {"company":"PostHog","note":"Product analytics.","truth":{"domains":["posthog.com"],"sells_to":"businesses","status":"operating","board":["ashby","posthog"]}},
+ {"company":"Supabase","note":"Postgres hosting.","truth":{"domains":["supabase.com"],"sells_to":"businesses","status":"operating","board":["ashby","supabase"]}},
+ {"company":"Webflow","note":"Website builder.","truth":{"domains":["webflow.com"],"sells_to":"businesses","status":"operating","board":["ashby","webflow"]}},
+ {"company":"Clearbit","note":"Data enrichment.","truth":{"domains":["clearbit.com","hubspot.com"],"sells_to":"businesses","status":"acquired","board":null}}
+]

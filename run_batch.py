@@ -16,9 +16,10 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+import httpx  # noqa: E402
 import sentry_sdk  # noqa: E402
 
-from leadagent import agent, telemetry, tools  # noqa: E402
+from leadagent import agent, telemetry  # noqa: E402
 
 SALES = re.compile(r"account executive|account manager|sales development|sales manager|head of sales"
                    r"|business development representative|\b[bs]dr\b", re.I)
@@ -28,8 +29,12 @@ def live_count(board) -> int | None:
     """Ground truth for the role count, read straight from the right board just before the run."""
     if not board:
         return None
-    jobs = tools.list_open_jobs(*board)["jobs"]
-    return sum(bool(SALES.search(j["title"])) for j in jobs)
+    # Fetched here and not through the agent's tools, so a tool bug cannot hide itself.
+    provider, slug = board
+    data = httpx.get({"greenhouse": f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs",
+                      "ashby": f"https://api.ashbyhq.com/posting-api/job-board/{slug}"}[provider],
+                     timeout=30).raise_for_status().json()
+    return sum(bool(SALES.search(job["title"])) for job in data["jobs"])
 
 
 def expected(truth: dict, count: int | None) -> dict:
@@ -61,12 +66,13 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("release")
     parser.add_argument("--only")
+    parser.add_argument("--leads", default="leads.json")
     args = parser.parse_args()
     missing = [k for k in ("SENTRY_DSN", "GEMINI_API_KEY") if not os.environ.get(k)]
     if missing:
         parser.error(f"{' and '.join(missing)} empty. Fill in .env first.")
 
-    leads = [x for x in json.loads(Path("leads.json").read_text("utf-8"))
+    leads = [x for x in json.loads(Path(args.leads).read_text("utf-8"))
              if not args.only or x["company"] == args.only]
     with ThreadPoolExecutor(6) as pool:
         counts = list(pool.map(lambda x: live_count(x["truth"]["board"]), leads))
@@ -108,7 +114,7 @@ def main() -> None:
             "max_seconds": max(r["seconds"] for r in done),
         }
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    out = Path("runs") / f"{args.release}-{stamp}.json"
+    out = Path("runs") / f"{args.release}-{Path(args.leads).stem}-{stamp}.json"
     out.write_text(json.dumps({"release": args.release, "model": agent.MODEL, "thinking": agent.THINKING,
                                "summary": summary, "expected": wants, "results": results},
                               indent=1, ensure_ascii=False), "utf-8")

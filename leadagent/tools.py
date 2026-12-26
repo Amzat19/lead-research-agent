@@ -1,7 +1,9 @@
 """The agent's tools. All of them use public, key-free endpoints."""
 import ipaddress
 import json
+import re
 import socket
+from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urljoin, urlparse
 
 import httpx
@@ -49,11 +51,18 @@ def _get(url: str, **params) -> httpx.Response:
 def fetch_page(url: str) -> dict:
     response = _get(url)
     soup = BeautifulSoup(response.text, "html.parser")
+    # Some sites redirect in the HTML instead of with a 3xx. Follow it once.
+    refresh = soup.find("meta", attrs={"http-equiv": re.compile("^refresh$", re.I)})
+    target = re.search(r"url\s*=\s*['\"]?([^'\"]+)", refresh.get("content", ""), re.I) if refresh else None
+    if target:
+        response = _get(urljoin(str(response.url), target[1].strip()))
+        soup = BeautifulSoup(response.text, "html.parser")
     title = soup.title.get_text(strip=True) if soup.title else ""
     for tag in soup(["script", "style", "noscript", "svg"]):
         tag.decompose()
     text = " ".join(soup.get_text(" ").split())
     return {
+        "requested_url": url,
         "source_url": str(response.url),
         "title": title,
         "text": text[:PAGE_CHARS],
@@ -64,11 +73,15 @@ def fetch_page(url: str) -> dict:
 def search_news(query: str) -> dict:
     data = _get("https://hn.algolia.com/api/v1/search", query=query, tags="story",
                 hitsPerPage=10).json()
-    return {"results": [
+    found = {"results": [
         {"title": h.get("title"), "date": (h.get("created_at") or "")[:10], "url": h.get("url"),
          "source_url": f"https://news.ycombinator.com/item?id={h['objectID']}"}
         for h in data["hits"]
     ]}
+    if not found["results"]:
+        found["note"] = ("No headline contains all of these words. That says nothing about the company. "
+                         "Try once more with one or two words, or use fetch_page.")
+    return found
 
 
 BOARDS = {
@@ -78,24 +91,38 @@ BOARDS = {
 }
 
 
-def list_open_jobs(provider: str, board: str) -> dict:
-    url = BOARDS[provider].format(board)
-    data = _get(url).json()
-    jobs = data if isinstance(data, list) else data.get("jobs", [])
-    return {
-        "source_url": url,
-        "total_open_jobs": len(jobs),
-        "jobs": [
-            {"title": j.get("title") or j.get("text"), "location": _location(j)} for j in jobs
-        ],
-    }
+# The sales role definition from the brief. Counting is code's job: in v1 the model counted long
+# lists by eye and got three of twelve companies wrong.
+SALES_ROLE = re.compile(
+    r"account executive|account manager|sales development|business development representative"
+    r"|sales manager|head of sales|\b[bs]dr\b", re.I)
 
 
-def _location(job: dict) -> str:
-    location = job.get("location")
-    if isinstance(location, dict):
-        return location.get("name", "")
-    return location or job.get("categories", {}).get("location", "")
+def find_open_roles(board: str) -> dict:
+    """Look on every provider at once. Companies leave old boards online when they move."""
+    def look(provider):
+        url = BOARDS[provider].format(board)
+        try:
+            data = _get(url).json()
+        except ToolError as exc:
+            return provider, url, None, str(exc)
+        return provider, url, data if isinstance(data, list) else data.get("jobs", []), None
+
+    with ThreadPoolExecutor(len(BOARDS)) as pool:
+        looked = list(pool.map(look, BOARDS))
+    boards = []
+    for provider, url, jobs, _ in looked:
+        if jobs is not None:
+            titles = [job.get("title") or job.get("text") for job in jobs]
+            sales = [title.strip() for title in titles if SALES_ROLE.search(title)]
+            boards.append({"provider": provider, "source_url": url, "total_open_jobs": len(jobs),
+                           "sales_role_count": len(sales), "sales_roles": sales})
+    if not boards:
+        raise ToolError(f"No public job board called '{board}' on {', '.join(BOARDS)}")
+    boards.sort(key=lambda b: -b["total_open_jobs"])
+    failed = [f"{provider}: {error}" for provider, _, _, error in looked
+              if error and "HTTP 404" not in error]
+    return {"boards": boards, "could_not_check": failed}
 
 
 def _tool(name, description, properties):
@@ -111,13 +138,17 @@ def _tool(name, description, properties):
 
 TEXT = {"type": "string"}
 SCHEMAS = [
-    _tool("search_news", "Search Hacker News stories. Returns titles, dates and links.",
+    _tool("search_news", "Search Hacker News headlines. A headline must contain every word of the query, "
+          "so use one to three words such as 'acme acquired'. No operators: site:, OR and quotes "
+          "do not work. Good for funding, acquisitions and shutdowns, not for finding job boards.",
           {"query": TEXT}),
     _tool("fetch_page", "Fetch a public web page and return its visible text. Pages that render "
           "with JavaScript may come back nearly empty.", {"url": TEXT}),
-    _tool("list_open_jobs", "List the open jobs on a company's public job board. `board` is the "
-          "company's slug on that provider, for example 'acme'.",
-          {"provider": {"type": "string", "enum": list(BOARDS)}, "board": TEXT}),
+    _tool("find_open_roles", "Look up a company's public job boards on Greenhouse, Ashby and Lever in "
+          "one call, with the sales roles already counted. `board` is usually the company name or "
+          "domain in lower case, for example 'acme'. Boards come back largest first. A smaller or "
+          "empty board next to a larger one is usually left over from a move, so use the largest.",
+          {"board": TEXT}),
     _tool("submit_brief", "Submit the finished brief. Call this exactly once, at the end.", {
         "domain": {"type": ["string", "null"], "description": "Company website domain"},
         "what_they_do": TEXT,
@@ -137,7 +168,7 @@ SCHEMAS = [
             "required": ["claim", "source_url", "quote"], "additionalProperties": False}},
     }),
 ]
-FUNCTIONS = {f.__name__: f for f in (search_news, fetch_page, list_open_jobs)}
+FUNCTIONS = {f.__name__: f for f in (search_news, fetch_page, find_open_roles)}
 
 
 def validate(name: str, arguments: dict) -> None:

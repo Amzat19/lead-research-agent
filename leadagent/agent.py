@@ -30,8 +30,11 @@ Find out, using the tools:
 
 A sales role is an open job whose title contains one of these, ignoring case: "account executive",
 "account manager", "sales development", "business development representative", "BDR", "SDR",
-"sales manager", "head of sales". Count each posting separately. Use null if you could not find
-the company's job board.
+"sales manager", "head of sales". find_open_roles applies this rule, so report its count. Use null if
+you could not find the company's job board.
+
+A website that now belongs to another company, or redirects to one, means acquired or shut down. For
+companies that look independent, still check the news once for "<company> acquired".
 
 Verdict:
 - qualified: operating independently, sells mainly to businesses, and has at least one open sales role
@@ -39,7 +42,8 @@ Verdict:
 - unverifiable: the company could not be found, or a deciding fact could not be established
 
 Support the domain, status, customer type and sales role count with claims that quote a tool result
-word for word. Finish by calling submit_brief once."""
+word for word. Keep each quote to one short unbroken phrase, without JSON or line breaks, and cite
+the source_url of the result it came from. Finish by calling submit_brief once."""
 
 
 def pace(limit: int = CALLS_PER_MINUTE) -> float:
