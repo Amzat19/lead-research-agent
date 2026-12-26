@@ -116,13 +116,30 @@ def find_open_roles(board: str) -> dict:
             titles = [job.get("title") or job.get("text") for job in jobs]
             sales = [title.strip() for title in titles if SALES_ROLE.search(title)]
             boards.append({"provider": provider, "source_url": url, "total_open_jobs": len(jobs),
-                           "sales_role_count": len(sales), "sales_roles": sales})
+                           "sales_role_count": len(sales), "sales_roles": sales,
+                           "summary": f"{len(sales)} sales roles among {len(jobs)} open jobs"})
     if not boards:
         raise ToolError(f"No public job board called '{board}' on {', '.join(BOARDS)}")
     boards.sort(key=lambda b: -b["total_open_jobs"])
     failed = [f"{provider}: {error}" for provider, _, _, error in looked
               if error and "HTTP 404" not in error]
     return {"boards": boards, "could_not_check": failed}
+
+
+DEAL = re.compile(r"\bacqui(?:re|res|red|ring|sition)\b|\bshut(?:s|ting)? down\b", re.I)
+
+
+def unresolved_deals(company: str, brief: dict, results: list[str]) -> list[str]:
+    """Headlines the agent already saw that contradict a brief saying the company is independent."""
+    if brief["status"] != "operating":
+        return []
+    seen = {}
+    for result in map(json.loads, results):
+        for hit in result.get("results", []):
+            title = hit["title"] or ""
+            if DEAL.search(title) and re.search(rf"\b{re.escape(company)}", title, re.I):
+                seen[title] = f"{hit['date']}: {title}"
+    return list(seen.values())
 
 
 def _tool(name, description, properties):

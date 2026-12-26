@@ -129,6 +129,16 @@ def test_roles_come_from_every_provider_largest_first(monkeypatch):
     assert found["could_not_check"] == ["lever: HTTP 503 from lever"]
 
 
+def test_brief_is_challenged_only_by_headlines_that_contradict_it():
+    seen = [json.dumps({"results": [
+        {"title": "BigCo to Acquire Fin (formerly Acme)", "date": "2026-06-15"},
+        {"title": "Someone else acquired", "date": "2026-01-01"},
+        {"title": "Acme raises $10M", "date": "2025-01-01"}]}), json.dumps({"boards": []})]
+    assert tools.unresolved_deals("Acme", {"status": "operating"}, seen) == [
+        "2026-06-15: BigCo to Acquire Fin (formerly Acme)"]
+    assert tools.unresolved_deals("Acme", {"status": "acquired"}, seen) == []
+
+
 def test_grading():
     want = run_batch.expected({"domains": ["acme.com"], "sells_to": "businesses",
                                "status": "operating", "board": ["ashby", "acme"]}, 1)

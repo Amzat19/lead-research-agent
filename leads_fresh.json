@@ -1,0 +1,8 @@
+[
+ {"company":"Brex","note":"Corporate cards.","truth":{"domains":["brex.com"],"sells_to":"businesses","status":"acquired","board":null}},
+ {"company":"Plaid","note":"Bank connections API.","truth":{"domains":["plaid.com"],"sells_to":"businesses","status":"operating","board":["ashby","plaid"]}},
+ {"company":"Airtable","note":"No-code databases.","truth":{"domains":["airtable.com"],"sells_to":"businesses","status":"acquired","board":null}},
+ {"company":"Temporal","note":"Workflow engine for developers.","truth":{"domains":["temporal.io"],"sells_to":"businesses","status":"operating","board":["ashby","temporal"]}},
+ {"company":"Weights & Biases","note":"ML experiment tracking.","truth":{"domains":["wandb.ai","wandb.com","coreweave.com"],"sells_to":"businesses","status":"acquired","board":null}},
+ {"company":"LangChain","note":"Agent framework.","truth":{"domains":["langchain.com"],"sells_to":"businesses","status":"operating","board":["ashby","langchain"]}}
+]

@@ -101,10 +101,22 @@ def research(company: str, note: str, client=None) -> dict:
         with telemetry.agent_span(MODEL, prompt) as span:
             span.set_attribute("lead.company", company)
 
+            challenged = False
+
             def execute(block):
+                nonlocal challenged
                 with telemetry.tool_span(block.name, block.args, span) as tool_span:
                     try:
                         tools.validate(block.name, block.args)
+                        if block.name == "submit_brief" and not challenged:
+                            deals = tools.unresolved_deals(company, block.args, results)
+                            if deals:
+                                challenged = True
+                                raise tools.ToolError(
+                                    "Not accepted yet. The status is 'operating', but your own search "
+                                    "returned these headlines:\n" + "\n".join(deals) + "\nWork out who "
+                                    "bought whom, and whether the deal closed or was called off. Search "
+                                    "again if the headlines do not settle it. Then submit again.")
                         output = ("Brief received." if block.name == "submit_brief"
                                   else tools.run(block.name, block.args))
                         tool_span.set_attribute("gen_ai.tool.call.result", output)

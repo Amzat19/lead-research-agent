@@ -108,7 +108,8 @@ def main() -> None:
             "tool_calls": sum(len(r["tool_calls"]) for r in done),
             "tool_errors": sum(c["error"] for r in done for c in r["tool_calls"]),
             "model_calls": sum(r["turns"] for r in done),
-            "tokens": sum(sum(r["usage"].values()) for r in done),
+            # Cached tokens are already part of the input count.
+            "tokens": sum(r["usage"]["input"] + r["usage"]["output"] for r in done),
             "cost_usd": round(sum(r["cost_usd"] or 0 for r in done), 4),
             "median_seconds": round(statistics.median(r["seconds"] for r in done), 1),
             "max_seconds": max(r["seconds"] for r in done),
