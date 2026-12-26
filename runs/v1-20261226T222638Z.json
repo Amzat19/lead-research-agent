@@ -1,0 +1,201 @@
+{
+ "release": "v1",
+ "model": "gemini-3.5-flash-lite",
+ "thinking": "low",
+ "summary": {
+  "leads": 1,
+  "crashed": 0,
+  "correct": 1,
+  "claims": 5,
+  "claims_supported": 5,
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "model_calls": 5,
+  "tokens": 9703,
+  "cost_usd": 0.0039,
+  "median_seconds": 11.7,
+  "max_seconds": 11.7
+ },
+ "expected": {
+  "Linear": {
+   "domains": [
+    "linear.app"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "linear"
+   ],
+   "open_sales_roles": 2,
+   "verdict": "qualified"
+  }
+ },
+ "results": [
+  {
+   "company": "Linear",
+   "trace_id": "80e3f6caf92546c8b132d7e53799d5a1",
+   "brief": {
+    "reasoning": "Linear is an independent company providing software development and issue tracking tools for businesses and software teams. They have 2 open Account Executive roles listed on their careers page.",
+    "verdict": "qualified",
+    "open_sales_roles": 2,
+    "what_they_do": "Provides issue tracking and product development software for software and engineering teams.",
+    "claims": [
+     {
+      "quote": "https://linear.app/",
+      "source_url": "https://news.ycombinator.com/item?id=30976859",
+      "claim": "Linear website domain is linear.app"
+     },
+     {
+      "quote": "Linear – Plan, build, and review software",
+      "source_url": "https://linear.app/",
+      "claim": "What they do: Issue tracking and software development tools for product and software teams."
+     },
+     {
+      "quote": "Powering over 50,000 of the world’s most innovative companies",
+      "source_url": "https://linear.app/",
+      "claim": "Sells mainly to businesses (companies/teams)"
+     },
+     {
+      "quote": "Linear – Plan, build, and review software",
+      "claim": "Status: operating independently",
+      "source_url": "https://linear.app/"
+     },
+     {
+      "source_url": "https://linear.app/careers",
+      "quote": "Account Executive, Enterprise Singapore Learn more → Account Executive, Growth Singapore Learn more →",
+      "claim": "Open sales roles count: 2 Account Executive roles found under Sales open roles."
+     }
+    ],
+    "domain": "linear.app",
+    "status": "operating",
+    "sells_to": "businesses"
+   },
+   "audit": {
+    "claims": 5,
+    "supported": 5,
+    "details": [
+     {
+      "quote": "https://linear.app/",
+      "source_url": "https://news.ycombinator.com/item?id=30976859",
+      "claim": "Linear website domain is linear.app",
+      "audit": "supported"
+     },
+     {
+      "quote": "Linear – Plan, build, and review software",
+      "source_url": "https://linear.app/",
+      "claim": "What they do: Issue tracking and software development tools for product and software teams.",
+      "audit": "supported"
+     },
+     {
+      "quote": "Powering over 50,000 of the world’s most innovative companies",
+      "source_url": "https://linear.app/",
+      "claim": "Sells mainly to businesses (companies/teams)",
+      "audit": "supported"
+     },
+     {
+      "quote": "Linear – Plan, build, and review software",
+      "claim": "Status: operating independently",
+      "source_url": "https://linear.app/",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://linear.app/careers",
+      "quote": "Account Executive, Enterprise Singapore Learn more → Account Executive, Growth Singapore Learn more →",
+      "claim": "Open sales roles count: 2 Account Executive roles found under Sales open roles.",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 5,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Linear issue tracking software jobs"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Linear app issue tracking"
+     },
+     "error": false,
+     "chars": 1691
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://linear.app/"
+     },
+     "error": false,
+     "chars": 4957
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://linear.app/careers"
+     },
+     "error": false,
+     "chars": 4562
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "reasoning": "Linear is an independent company providing software development and issue tracking tools for businesses and software teams. They have 2 open Account Executive roles listed on their careers page.",
+      "verdict": "qualified",
+      "open_sales_roles": 2,
+      "what_they_do": "Provides issue tracking and product development software for software and engineering teams.",
+      "claims": [
+       {
+        "quote": "https://linear.app/",
+        "source_url": "https://news.ycombinator.com/item?id=30976859",
+        "claim": "Linear website domain is linear.app"
+       },
+       {
+        "quote": "Linear – Plan, build, and review software",
+        "source_url": "https://linear.app/",
+        "claim": "What they do: Issue tracking and software development tools for product and software teams."
+       },
+       {
+        "quote": "Powering over 50,000 of the world’s most innovative companies",
+        "source_url": "https://linear.app/",
+        "claim": "Sells mainly to businesses (companies/teams)"
+       },
+       {
+        "quote": "Linear – Plan, build, and review software",
+        "claim": "Status: operating independently",
+        "source_url": "https://linear.app/"
+       },
+       {
+        "source_url": "https://linear.app/careers",
+        "quote": "Account Executive, Enterprise Singapore Learn more → Account Executive, Growth Singapore Learn more →",
+        "claim": "Open sales roles count: 2 Account Executive roles found under Sales open roles."
+       }
+      ],
+      "domain": "linear.app",
+      "status": "operating",
+      "sells_to": "businesses"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 9267,
+    "cache_read": 0,
+    "output": 436
+   },
+   "cost_usd": 0.0038701,
+   "seconds": 11.7,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  }
+ ]
+}
