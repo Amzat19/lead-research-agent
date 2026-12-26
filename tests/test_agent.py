@@ -1,10 +1,10 @@
 import json
-from types import SimpleNamespace as NS
 
-import anthropic
-import httpx2
+import httpx
 import pytest
 import sentry_sdk
+from google import genai
+from google.genai import types
 from sentry_sdk.transport import Transport
 
 import run_batch
@@ -16,12 +16,14 @@ BRIEF = {"domain": "acme.com", "what_they_do": "x", "sells_to": "businesses", "s
                     {"claim": "c", "source_url": "https://acme.com", "quote": "Never said"}]}
 
 
-def api_message(name, args, i):
-    return {"id": f"msg_{i}", "type": "message", "role": "assistant", "model": "claude-opus-5-6",
-            "stop_reason": "tool_use", "stop_sequence": None,
-            "content": [{"type": "tool_use", "id": f"tu_{i}", "name": name, "input": args}],
-            "usage": {"input_tokens": 10, "output_tokens": 5, "cache_read_input_tokens": 90,
-                      "cache_creation_input_tokens": 0}}
+def api_reply(name, args):
+    return {"modelVersion": "gemini-3.5-flash-lite",
+            "candidates": [{"finishReason": "STOP", "content": {"role": "model", "parts": [
+                {"functionCall": {"id": "c1", "name": name, "args": args},
+                 "thoughtSignature": "c2ln"}]}}],
+            "usageMetadata": {"promptTokenCount": 100, "cachedContentTokenCount": 90,
+                              "candidatesTokenCount": 5, "thoughtsTokenCount": 2,
+                              "totalTokenCount": 107}}
 
 
 class Capture(Transport):
@@ -35,10 +37,15 @@ class Capture(Transport):
 
 
 def test_real_sdk_calls_become_linked_spans(monkeypatch):
-    """Goes through the real Anthropic client, so Sentry's own integration is under test too."""
-    replies = iter([api_message("fetch_page", {"url": "https://acme.com"}, 1),
-                    api_message("fetch_page", {"url": "https://acme.com/404"}, 2),
-                    api_message("submit_brief", BRIEF, 3)])
+    """Goes through the real Gemini client, so Sentry's own integration is under test too."""
+    replies = iter([api_reply("fetch_page", {"url": "https://acme.com"}),
+                    api_reply("fetch_page", {"url": "https://acme.com/404"}),
+                    api_reply("submit_brief", BRIEF)])
+    sent = []
+
+    def respond(request):
+        sent.append(json.loads(request.content))
+        return httpx.Response(200, json=next(replies))
 
     def page(url):
         if url.endswith("404"):
@@ -48,9 +55,9 @@ def test_real_sdk_calls_become_linked_spans(monkeypatch):
     monkeypatch.setitem(tools.FUNCTIONS, "fetch_page", page)
     Capture.items = []
     telemetry.init("test", dsn="https://k@o1.ingest.sentry.io/1", transport=Capture)
-    http = anthropic.DefaultHttpxClient(transport=httpx2.MockTransport(
-        lambda request: httpx2.Response(200, json=next(replies))))
-    result = agent.research("Acme", "n", anthropic.Anthropic(api_key="test", http_client=http))
+    client = genai.Client(api_key="SECRET-KEY", http_options=types.HttpOptions(
+        httpx_client=httpx.Client(transport=httpx.MockTransport(respond))))
+    result = agent.research("Acme", "n", client)
     sentry_sdk.flush()
 
     def attr(span, key):
@@ -73,6 +80,10 @@ def test_real_sdk_calls_become_linked_spans(monkeypatch):
     failed = [s for s in spans if attr(s, "error.type") == "ToolError"]
     assert len(failed) == 1 and failed[0]["status"] == "error"
     assert attr(root, "brief.unsupported_claims") == 1
+    assert attr(chat, "gen_ai.usage.output_tokens") == 7
+    assert "SECRET-KEY" not in json.dumps(Capture.items)
+    # The thought signature has to go back to the API untouched.
+    assert sent[1]["contents"][1]["parts"][0]["thoughtSignature"] == "c2ln"
 
 
 def test_audit_separates_wrong_source_from_not_found():
@@ -99,3 +110,10 @@ def test_grading():
     assert run_batch.grade({**BRIEF, "domain": "https://www.acme.com/", "open_sales_roles": 2},
                            want)["wrong"] == ["open_sales_roles"]
     assert run_batch.grade(None, want)["wrong"] == ["no_brief"]
+
+
+@pytest.mark.parametrize("change", [{"verdict": "maybe"}, {"open_sales_roles": "3"}, {"extra": 1}])
+def test_bad_arguments_are_rejected(change):
+    tools.validate("submit_brief", BRIEF)
+    with pytest.raises(tools.ToolError):
+        tools.validate("submit_brief", {**BRIEF, **change})

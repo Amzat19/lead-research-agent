@@ -102,7 +102,6 @@ def _tool(name, description, properties):
     return {
         "name": name,
         "description": description,
-        "strict": True,
         "input_schema": {
             "type": "object", "properties": properties,
             "required": list(properties), "additionalProperties": False,
@@ -139,6 +138,34 @@ SCHEMAS = [
     }),
 ]
 FUNCTIONS = {f.__name__: f for f in (search_news, fetch_page, list_open_jobs)}
+
+
+def validate(name: str, arguments: dict) -> None:
+    """The API does not promise arguments that match the schema, so check before running."""
+    schema = next((t["input_schema"] for t in SCHEMAS if t["name"] == name), None)
+    if schema is None:
+        raise ToolError(f"Unknown tool: {name}")
+    _match(arguments or {}, schema, name)
+
+
+TYPES = {"object": dict, "array": list, "string": str, "integer": int, "null": type(None)}
+
+
+def _match(value, schema: dict, path: str) -> None:
+    names = schema["type"] if isinstance(schema["type"], list) else [schema["type"]]
+    if not isinstance(value, tuple(TYPES[n] for n in names)) or isinstance(value, bool):
+        raise ToolError(f"{path} must be {' or '.join(names)}")
+    if "enum" in schema and value not in schema["enum"]:
+        raise ToolError(f"{path} must be one of {schema['enum']}")
+    if isinstance(value, dict):
+        wrong = set(schema["properties"]) ^ set(value)
+        if wrong:
+            raise ToolError(f"{path} has missing or unknown fields: {sorted(wrong)}")
+        for key, item in value.items():
+            _match(item, schema["properties"][key], f"{path}.{key}")
+    if isinstance(value, list):
+        for index, item in enumerate(value):
+            _match(item, schema["items"], f"{path}[{index}]")
 
 
 def run(name: str, arguments: dict) -> str:

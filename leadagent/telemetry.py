@@ -1,7 +1,7 @@
 """Sentry setup and the span helpers for the agent and its tools.
 
-Model calls are captured by Sentry's Anthropic integration, which switches itself on
-because `anthropic` is installed. The agent span, the tool spans and the audit span are ours.
+Model calls are captured by Sentry's Google GenAI integration, which switches itself on
+because `google-genai` is installed. The agent span, the tool spans and the audit span are ours.
 """
 import json
 import os
@@ -32,7 +32,7 @@ def agent_span(model: str, prompt: str):
         attributes={
             "sentry.op": "gen_ai.invoke_agent",
             "gen_ai.operation.name": "invoke_agent",
-            "gen_ai.provider.name": "anthropic",
+            "gen_ai.provider.name": "google_genai",
             "gen_ai.request.model": model,
             "gen_ai.agent.name": AGENT_NAME,
             "gen_ai.input.messages": json.dumps(

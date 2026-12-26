@@ -15,8 +15,6 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 load_dotenv()
-if not os.environ.get("ANTHROPIC_API_KEY"):
-    os.environ.pop("ANTHROPIC_API_KEY", None)  # an empty value would block other sign-ins
 
 import sentry_sdk  # noqa: E402
 
@@ -63,10 +61,10 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("release")
     parser.add_argument("--only")
-    parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
-    if not os.environ.get("SENTRY_DSN"):
-        parser.error("SENTRY_DSN is empty. Fill in .env first.")
+    missing = [k for k in ("SENTRY_DSN", "GEMINI_API_KEY") if not os.environ.get(k)]
+    if missing:
+        parser.error(f"{' and '.join(missing)} empty. Fill in .env first.")
 
     leads = [x for x in json.loads(Path("leads.json").read_text("utf-8"))
              if not args.only or x["company"] == args.only]
@@ -77,6 +75,8 @@ def main() -> None:
     telemetry.init(args.release)
 
     def one(lead):
+        # Wait for quota between leads, so that a pause does not land inside a trace.
+        agent.pace(4)
         try:
             result = agent.research(lead["company"], lead["note"])
         except Exception as exc:  # one failed lead should not lose the other results
@@ -89,8 +89,7 @@ def main() -> None:
               f"{','.join(score['wrong']) or '-'}  {result.get('crash', '')}", flush=True)
         return result
 
-    with ThreadPoolExecutor(args.workers) as pool:
-        results = list(pool.map(one, leads))
+    results = [one(lead) for lead in leads]
     sentry_sdk.flush(timeout=15)
 
     done = [r for r in results if "crash" not in r]
@@ -110,7 +109,7 @@ def main() -> None:
         }
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out = Path("runs") / f"{args.release}-{stamp}.json"
-    out.write_text(json.dumps({"release": args.release, "model": agent.MODEL, "effort": agent.EFFORT,
+    out.write_text(json.dumps({"release": args.release, "model": agent.MODEL, "thinking": agent.THINKING,
                                "summary": summary, "expected": wants, "results": results},
                               indent=1, ensure_ascii=False), "utf-8")
     print(json.dumps(summary, indent=1), out, sep="\n")

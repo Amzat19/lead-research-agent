@@ -11,13 +11,13 @@ own evidence check, and the result is written onto the same Sentry trace.
 
 | File | Job |
 |---|---|
-| `leadagent/agent.py` | The agent loop on the Claude Messages API |
+| `leadagent/agent.py` | The agent loop on the Gemini API |
 | `leadagent/tools.py` | `search_news`, `fetch_page`, `list_open_jobs`, `submit_brief`. No extra API keys |
 | `leadagent/telemetry.py` | Sentry setup, plus the agent and tool spans |
 | `leadagent/audit.py` | Checks that every quoted claim appears in the source it cites. No model involved |
 | `run_batch.py` | Runs `leads.json`, grades each brief against known answers, saves `runs/*.json` |
 
-Sentry's Anthropic integration records model calls and tokens. The agent span also carries
+Sentry's Google GenAI integration records model calls and tokens. The agent span also carries
 `brief.verdict`, `brief.claims`, `brief.unsupported_claims`, `eval.correct` and `eval.wrong_fields`,
 so wrong answers can be found in Sentry even when nothing raised an error.
 
@@ -27,7 +27,7 @@ search. "Operating" means the site is live and no acquisition turned up, which i
 
 ## Run it
 
-Python 3.13, a Sentry project DSN and a Claude API key.
+Python 3.13, a Sentry project DSN and a Gemini API key. The free tier is enough.
 
 ```powershell
 py -3.13 -m venv .venv
