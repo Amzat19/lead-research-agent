@@ -1,0 +1,14 @@
+[
+ {"company":"Mercury","note":"Startup banking. Signed up for our webinar.","truth":{"domains":["mercury.com"],"sells_to":"businesses","status":"operating","board":["greenhouse","mercury"]}},
+ {"company":"Linear","note":"Issue tracking for software teams.","truth":{"domains":["linear.app"],"sells_to":"businesses","status":"operating","board":["ashby","linear"]}},
+ {"company":"Apollo","note":"Sales intelligence.","truth":{"domains":["apollo.io"],"sells_to":"businesses","status":"operating","board":["ashby","apollo"]}},
+ {"company":"Ramp","note":"Corporate cards.","truth":{"domains":["ramp.com"],"sells_to":"businesses","status":"operating","board":["ashby","ramp"]}},
+ {"company":"Lattice","note":"HR and performance reviews.","truth":{"domains":["lattice.com"],"sells_to":"businesses","status":"operating","board":["greenhouse","lattice"]}},
+ {"company":"Close","note":"CRM.","truth":{"domains":["close.com"],"sells_to":"businesses","status":"operating","board":["ashby","close"]}},
+ {"company":"Hex","note":"Data notebooks.","truth":{"domains":["hex.tech"],"sells_to":"businesses","status":"operating","board":["ashby","hex"]}},
+ {"company":"Notion","note":"Docs and wiki.","truth":{"domains":["notion.so","notion.com"],"sells_to":"businesses","status":"operating","board":["ashby","notion"]}},
+ {"company":"Drift","note":"Website chat for marketing teams.","truth":{"domains":["drift.com","salesloft.com"],"sells_to":"businesses","status":"acquired","board":null}},
+ {"company":"InVision","note":"Design prototyping.","truth":{"domains":["invisionapp.com"],"sells_to":"businesses","status":"shut_down","board":null}},
+ {"company":"Duolingo","note":"Came in through the contact form.","truth":{"domains":["duolingo.com"],"sells_to":"consumers","status":"operating","board":["greenhouse","duolingo"]}},
+ {"company":"Brindlewick Analytics","note":"Badge scan from a trade show.","truth":{"domains":[null],"sells_to":"unknown","status":"not_found","board":null}}
+]
