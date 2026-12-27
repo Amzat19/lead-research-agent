@@ -7,6 +7,10 @@ independent, how many sales roles are open, and a verdict.
 Every tool call in this job can succeed while the answer is still wrong. So each run is graded, and the
 grade is written onto the same Sentry trace.
 
+![An acquisition search that the agent never made, between tool calls that all succeeded](evidence/cover.png)
+
+The [demo video](evidence/demo.mp4) is 100 seconds long, with captions and no sound.
+
 ## Results
 
 Correct means every graded field was right: domain, customer type, status, open sales roles and verdict.

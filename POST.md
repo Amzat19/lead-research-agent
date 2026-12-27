@@ -3,6 +3,7 @@ title: My agent told me to sell to a company that had already been sold. The bug
 published: false
 description: I graded every run of a lead-research agent and put the grade on its Sentry trace. The hardest bug to find was a step that was missing.
 tags: devchallenge, sentrychallenge, ai, python
+cover_image: https://raw.githubusercontent.com/Amzat19/lead-research-agent/main/evidence/cover.png
 ---
 
 *This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02)*
@@ -34,6 +35,12 @@ It is for small sales teams who check leads by hand. A wrong answer here is expe
 {% embed VIDEO_LINK %}
 
 It is 100 seconds long, with captions and no sound. It shows a real run of the finished agent at real speed, then the traces that exposed each problem.
+
+## Code
+
+{% embed https://github.com/Amzat19/lead-research-agent %}
+
+The repository has the agent, the test companies with their answer keys, every saved run behind the numbers below, and 24 tests. Each version is tagged from `v1` to `v4`, so you can compare any two.
 
 ## How I Traced My Agent with Sentry
 
@@ -114,27 +121,27 @@ Version 4 got all 12 later companies right. On Airtable you can see it working: 
 
 **Version 1's wrong answers.** One search in Sentry, five wrong briefs, all with status `ok`.
 
-![Sentry trace explorer listing five wrong answers from version 1, all with span status ok](evidence/02-v1-wrong-answers-status-ok.jpg)
+![Sentry trace explorer listing five wrong answers from version 1, all with span status ok](https://raw.githubusercontent.com/Amzat19/lead-research-agent/main/evidence/02-v1-wrong-answers-status-ok.jpg)
 
 **Drift, version 1.** The selected call returned "Redirecting…". Every `15 B` is a search that found nothing. Errors: 0.
 
-![Sentry agent timeline for Drift with repeated empty searches and a fetched page that only says Redirecting](evidence/01-v1-drift-zero-errors.jpg)
+![Sentry agent timeline for Drift with repeated empty searches and a fetched page that only says Redirecting](https://raw.githubusercontent.com/Amzat19/lead-research-agent/main/evidence/01-v1-drift-zero-errors.jpg)
 
 **Ramp, version 1.** The leftover board, with one job.
 
-![Sentry tool output showing a Ramp job board with a single job called Copy of Chief Legal Officer](evidence/05-v1-ramp-trace.jpg)
+![Sentry tool output showing a Ramp job board with a single job called Copy of Chief Legal Officer](https://raw.githubusercontent.com/Amzat19/lead-research-agent/main/evidence/05-v1-ramp-trace.jpg)
 
 **Intercom, version 2.** The Salesforce headline is in the search result on the right. The brief at the bottom left says `operating`.
 
-![Sentry trace for Intercom showing the acquisition headline in the search output and a brief that says operating](evidence/06-v2-intercom-ignored-headline.jpg)
+![Sentry trace for Intercom showing the acquisition headline in the search output and a brief that says operating](https://raw.githubusercontent.com/Amzat19/lead-research-agent/main/evidence/06-v2-intercom-ignored-headline.jpg)
 
 **Airtable, version 3.** Four healthy tool calls. The acquisition search is missing.
 
-![Sentry timeline for Airtable in version 3 with one news search and no search for an acquisition](evidence/10-v3-airtable-skipped-search.jpg)
+![Sentry timeline for Airtable in version 3 with one news search and no search for an acquisition](https://raw.githubusercontent.com/Amzat19/lead-research-agent/main/evidence/10-v3-airtable-skipped-search.jpg)
 
 **Airtable, version 4.** The red step is the brief being sent back. The agent then searches again and changes its answer.
 
-![Sentry timeline for Airtable in version 4 with a rejected submit_brief step listing acquisition headlines](evidence/11-v4-airtable-challenged.jpg)
+![Sentry timeline for Airtable in version 4 with a rejected submit_brief step listing acquisition headlines](https://raw.githubusercontent.com/Amzat19/lead-research-agent/main/evidence/11-v4-airtable-challenged.jpg)
 
 ## Bonus
 
@@ -150,10 +157,10 @@ My first tracing test missed it because it only ran one tool at a time. If you r
 
 Before:
 
-![Sentry timeline with model calls nested under a finished search_news tool](evidence/08-v3-airtable-wrong-nesting.jpg)
+![Sentry timeline with model calls nested under a finished search_news tool](https://raw.githubusercontent.com/Amzat19/lead-research-agent/main/evidence/08-v3-airtable-wrong-nesting.jpg)
 
 After, on a different company:
 
-![Sentry waterfall with every model call directly under the agent span](evidence/09-v3.1-nesting-fixed.jpg)
+![Sentry waterfall with every model call directly under the agent span](https://raw.githubusercontent.com/Amzat19/lead-research-agent/main/evidence/09-v3.1-nesting-fixed.jpg)
 
 **What I am taking away:** a trace shows you what the agent did, and an error rate only tells you what broke. The bugs that mattered here were an empty result, a headline nobody acted on, and a call that never happened. None of them raised an error. Once the grade was on the trace, each took minutes to find.
