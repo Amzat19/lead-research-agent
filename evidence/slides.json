@@ -7,7 +7,8 @@
    "Airtable was bought by Bending Spoons in September 2026.",
    "No tool call failed. Here is how Sentry showed me why."
   ],
-  "hold": 11
+  "hold": 11,
+  "say": "My agent told me to sell to a company that had already been sold. It looked up Airtable, and said: operating, independent, worth contacting. But Bending Spoons had finished buying Airtable back in September. No tool call failed. So I opened the trace."
  },
  {
   "kind": "text",
@@ -16,11 +17,13 @@
    "In: a company name. Out: a sourced brief on whether to contact it.",
    "Gemini 3.5 Flash-Lite, my own Python loop, four tools, every step traced in Sentry."
   ],
-  "hold": 8
+  "hold": 8,
+  "say": "This is a lead-research agent. You give it a company name, and it gives you a sourced brief: is this company worth contacting? It runs on Gemini Flash-Lite, in my own Python loop, and every step is traced in Sentry."
  },
  {
   "kind": "run",
-  "hold": 5
+  "hold": 5,
+  "say": "Here is the finished version, running at real speed. It searches the news, checks the job boards, and reads the company's website. Then it submits its answer. This time, it gets Airtable right: acquired, so not worth contacting. Getting there took four versions."
  },
  {
   "kind": "shot",
@@ -41,7 +44,8 @@
     644
    ]
   ],
-  "hold": 9
+  "hold": 9,
+  "say": "In the first version, five of twelve answers were wrong. Look at the status column. Every one says okay. I could only find them because I grade each run, and write that grade onto its trace."
  },
  {
   "kind": "shot",
@@ -80,7 +84,8 @@
     985
    ]
   ],
-  "hold": 9
+  "hold": 9,
+  "say": "So what went wrong? In this run, the searches came back empty. Fifteen bytes means nothing was found. Sentry counts zero errors, and the agent just kept guessing. I fixed my tools, and moved the counting into code."
  },
  {
   "kind": "shot",
@@ -107,7 +112,8 @@
     848
    ]
   ],
-  "hold": 11
+  "hold": 11,
+  "say": "Two versions later, Airtable came back wrong. And every call in this trace looks healthy. The problem is what's missing. The agent was told to search for Airtable, acquired. It searched for Airtable, once, and then it answered. The bug was a call that never happened."
  },
  {
   "kind": "shot",
@@ -134,7 +140,8 @@
     977
    ]
   ],
-  "hold": 11
+  "hold": 11,
+  "say": "So now, code runs that search itself. If the headlines disagree with the answer, the brief is sent back: not accepted yet. The agent looks again, and changes its answer to acquired."
  },
  {
   "kind": "text",
@@ -179,11 +186,13 @@
   "lines": [
    "v4 was written after v3 failed on two of these companies, and ran once on each."
   ],
-  "hold": 12
+  "hold": 12,
+  "say": "On twelve companies the first two versions had never seen, correct answers went from four out of eighteen, to twenty-three out of twenty-four in version three. Version four got all twelve, but I wrote it after seeing those misses, so that's a check on the fix, not a fresh test. It also costs about half as much as version one."
  },
  {
   "kind": "text",
   "title": "An error rate tells you what broke. A trace shows you what never happened.",
-  "hold": 6
+  "hold": 5,
+  "say": "An error rate tells you what broke. A trace can show you what never happened."
  }
 ]

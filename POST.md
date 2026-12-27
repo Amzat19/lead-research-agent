@@ -34,7 +34,7 @@ It is for small sales teams who check leads by hand. A wrong answer here is expe
 <!-- Upload evidence/demo.mp4 to YouTube and put its link on the next line -->
 {% embed VIDEO_LINK %}
 
-It is 100 seconds long, with captions and no sound. It shows a real run of the finished agent at real speed, then the traces that exposed each problem.
+It is 2 minutes 20 seconds long. It shows a real run of the finished agent at real speed, then the traces that exposed each problem. The voice is synthetic (Gemini text-to-speech). The runs and traces are real.
 
 ## Code
 

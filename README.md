@@ -9,7 +9,7 @@ grade is written onto the same Sentry trace.
 
 ![An acquisition search that the agent never made, between tool calls that all succeeded](evidence/cover.png)
 
-The [demo video](evidence/demo.mp4) is 100 seconds long, with captions and no sound.
+The [demo video](evidence/demo.mp4) is 2 minutes 20 seconds long. The voice is Gemini text-to-speech.
 
 ## Results
 
