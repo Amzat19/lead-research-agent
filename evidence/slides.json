@@ -1,0 +1,126 @@
+[
+ {
+  "kind": "text",
+  "title": "Every tool call succeeded. The answer was still wrong.",
+  "text": "A lead-research agent, traced with Sentry. Company name in, sourced brief out: is this company worth contacting?",
+  "hold": 7
+ },
+ {
+  "kind": "shot",
+  "title": "Version 1: five wrong answers, every one with status ok",
+  "text": "The score is written onto each trace, so wrong answers can be searched for even when nothing failed.",
+  "image": "evidence/02-v1-wrong-answers-status-ok.jpg",
+  "hold": 9,
+  "crop": [
+   215,
+   40,
+   1270,
+   650
+  ]
+ },
+ {
+  "kind": "shot",
+  "title": "Drift: \"Redirecting...\" and a run of empty searches",
+  "text": "15 B means the search found nothing. The site forwards to its new owner, and the tool did not follow.",
+  "image": "evidence/01-v1-drift-zero-errors.jpg",
+  "hold": 9,
+  "crop": [
+   215,
+   142,
+   1270,
+   790
+  ]
+ },
+ {
+  "kind": "shot",
+  "title": "Ramp: the right company, the wrong job board",
+  "text": "A leftover board with one job. The real one, on another provider, had 178.",
+  "image": "evidence/05-v1-ramp-trace.jpg",
+  "hold": 8,
+  "crop": [
+   150,
+   95,
+   893,
+   470
+  ]
+ },
+ {
+  "kind": "shot",
+  "title": "Version 3, Airtable: the bug is a step that is missing",
+  "text": "The agent was told to search for an acquisition. It never did, and called Airtable independent.",
+  "image": "evidence/10-v3-airtable-skipped-search.jpg",
+  "hold": 9,
+  "crop": [
+   215,
+   142,
+   1270,
+   680
+  ]
+ },
+ {
+  "kind": "shot",
+  "title": "Version 4: code does the search and rejects the brief",
+  "text": "The red step hands the headlines back. The agent looks again and answers \"acquired\".",
+  "image": "evidence/11-v4-airtable-challenged.jpg",
+  "hold": 9,
+  "crop": [
+   215,
+   142,
+   1270,
+   680
+  ]
+ },
+ {
+  "kind": "text",
+  "title": "A real run of version 4",
+  "text": "Recorded at real speed. This time the agent did the search by itself, so the check had nothing to reject.",
+  "hold": 5
+ },
+ {
+  "kind": "run",
+  "hold": 6
+ },
+ {
+  "kind": "text",
+  "title": "Twelve companies that versions 1 and 2 had never seen",
+  "rows": [
+   [
+    "",
+    "v1",
+    "v2",
+    "v3",
+    "v4"
+   ],
+   [
+    "Correct answers",
+    "4/18",
+    "20/24",
+    "23/24",
+    "12/12"
+   ],
+   [
+    "Median seconds",
+    "23.4",
+    "10.5",
+    "11.3",
+    "15.6"
+   ],
+   [
+    "Tokens per company",
+    "27.8K",
+    "6.8K",
+    "12.6K",
+    "9.7K"
+   ],
+   [
+    "Cost per 100, list price",
+    "$0.69",
+    "$0.29",
+    "$0.43",
+    "$0.36"
+   ]
+  ],
+  "text": "Version 4 was written after seeing version 3 fail on these companies, and has only one run on them.",
+  "hold": 11
+ }
+]

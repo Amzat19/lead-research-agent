@@ -1,0 +1,663 @@
+{
+ "release": "v4",
+ "model": "gemini-3.5-flash-lite",
+ "thinking": "low",
+ "summary": {
+  "leads": 5,
+  "crashed": 2,
+  "correct": 3,
+  "claims": 11,
+  "claims_supported": 10,
+  "tool_calls": 22,
+  "tool_errors": 3,
+  "model_calls": 19,
+  "tokens": 71626,
+  "cost_usd": 0.0216,
+  "median_seconds": 35.2,
+  "max_seconds": 44.86
+ },
+ "expected": {
+  "Apollo": {
+   "domains": [
+    "apollo.io"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "apollo"
+   ],
+   "open_sales_roles": 2,
+   "verdict": "qualified"
+  },
+  "Lattice": {
+   "domains": [
+    "lattice.com"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "greenhouse",
+    "lattice"
+   ],
+   "open_sales_roles": 3,
+   "verdict": "qualified"
+  },
+  "Close": {
+   "domains": [
+    "close.com"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "close"
+   ],
+   "open_sales_roles": 0,
+   "verdict": "not_qualified"
+  },
+  "Hex": {
+   "domains": [
+    "hex.tech"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "hex"
+   ],
+   "open_sales_roles": 6,
+   "verdict": "qualified"
+  },
+  "Notion": {
+   "domains": [
+    "notion.so",
+    "notion.com"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "notion"
+   ],
+   "open_sales_roles": 15,
+   "verdict": "qualified"
+  }
+ },
+ "results": [
+  {
+   "company": "Apollo",
+   "trace_id": "90329c853cfb4918a3efe2189b040343",
+   "brief": {
+    "sells_to": "businesses",
+    "domain": "apollo.io",
+    "claims": [
+     {
+      "claim": "The AI GTM System for Go-to-Market Teams",
+      "source_url": "https://www.apollo.io",
+      "quote": "The AI GTM System for Go-to-Market Teams | Apollo"
+     },
+     {
+      "claim": "operating independently",
+      "source_url": "https://news.ycombinator.com/item?id=47683673",
+      "quote": "Apollo.io Acquires Pocus"
+     },
+     {
+      "claim": "sells mainly to businesses",
+      "source_url": "https://www.apollo.io",
+      "quote": "Join over 600,000 companies using Apollo"
+     },
+     {
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/apollo",
+      "quote": "2 sales roles among 28 open jobs",
+      "claim": "2 sales roles"
+     }
+    ],
+    "status": "operating",
+    "verdict": "qualified",
+    "open_sales_roles": 2,
+    "what_they_do": "Provides an AI-powered go-to-market and sales intelligence platform for B2B teams.",
+    "reasoning": "The sales intelligence company Apollo (apollo.io) is operating independently, sells to businesses, and has open sales roles. (The Apollo Reddit app was shut down in 2023, but the sales intelligence company apollo.io is a completely separate entity and is actively operating)."
+   },
+   "audit": {
+    "claims": 4,
+    "supported": 4,
+    "details": [
+     {
+      "claim": "The AI GTM System for Go-to-Market Teams",
+      "source_url": "https://www.apollo.io",
+      "quote": "The AI GTM System for Go-to-Market Teams | Apollo",
+      "audit": "supported"
+     },
+     {
+      "claim": "operating independently",
+      "source_url": "https://news.ycombinator.com/item?id=47683673",
+      "quote": "Apollo.io Acquires Pocus",
+      "audit": "supported"
+     },
+     {
+      "claim": "sells mainly to businesses",
+      "source_url": "https://www.apollo.io",
+      "quote": "Join over 600,000 companies using Apollo",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/apollo",
+      "quote": "2 sales roles among 28 open jobs",
+      "claim": "2 sales roles",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 6,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Apollo acquired"
+     },
+     "error": false,
+     "chars": 1792
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://www.apollo.io"
+     },
+     "error": false,
+     "chars": 10935
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "apollo"
+     },
+     "error": false,
+     "chars": 527
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "domain": "apollo.io",
+      "verdict": "qualified",
+      "status": "operating",
+      "what_they_do": "Provides an AI-powered go-to-market and sales intelligence platform for B2B teams.",
+      "reasoning": "Apollo is an independent B2B sales intelligence and go-to-market platform (apollo.io) that sells to businesses. It operates independently and currently has 2 open sales roles on its job board.",
+      "sells_to": "businesses",
+      "claims": [
+       {
+        "claim": "The AI GTM System for Go-to-Market Teams",
+        "quote": "The AI GTM System for Go-to-Market Teams | Apollo",
+        "source_url": "https://www.apollo.io"
+       },
+       {
+        "quote": "Apollo.io Acquires Pocus",
+        "claim": "operating independently",
+        "source_url": "https://news.ycombinator.com/item?id=47683673"
+       },
+       {
+        "claim": "sells mainly to businesses",
+        "quote": "Join over 600,000 companies using Apollo",
+        "source_url": "https://www.apollo.io"
+       },
+       {
+        "claim": "2 sales roles",
+        "source_url": "https://api.ashbyhq.com/posting-api/job-board/apollo",
+        "quote": "2 sales roles among 28 open jobs"
+       }
+      ],
+      "open_sales_roles": 2
+     },
+     "error": true,
+     "chars": 359
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Apollo app shut down reddit"
+     },
+     "error": false,
+     "chars": 1383
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "sells_to": "businesses",
+      "domain": "apollo.io",
+      "claims": [
+       {
+        "claim": "The AI GTM System for Go-to-Market Teams",
+        "source_url": "https://www.apollo.io",
+        "quote": "The AI GTM System for Go-to-Market Teams | Apollo"
+       },
+       {
+        "claim": "operating independently",
+        "source_url": "https://news.ycombinator.com/item?id=47683673",
+        "quote": "Apollo.io Acquires Pocus"
+       },
+       {
+        "claim": "sells mainly to businesses",
+        "source_url": "https://www.apollo.io",
+        "quote": "Join over 600,000 companies using Apollo"
+       },
+       {
+        "source_url": "https://api.ashbyhq.com/posting-api/job-board/apollo",
+        "quote": "2 sales roles among 28 open jobs",
+        "claim": "2 sales roles"
+       }
+      ],
+      "status": "operating",
+      "verdict": "qualified",
+      "open_sales_roles": 2,
+      "what_they_do": "Provides an AI-powered go-to-market and sales intelligence platform for B2B teams.",
+      "reasoning": "The sales intelligence company Apollo (apollo.io) is operating independently, sells to businesses, and has open sales roles. (The Apollo Reddit app was shut down in 2023, but the sales intelligence company apollo.io is a completely separate entity and is actively operating)."
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 20688,
+    "cache_read": 4823,
+    "output": 725
+   },
+   "cost_usd": 0.00671669,
+   "seconds": 21.55,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "Lattice",
+   "trace_id": "e0ef67d0bf5b4fbc8debccecfee4a40e",
+   "brief": {
+    "claims": [
+     {
+      "claim": "Lattice is an HR platform for businesses",
+      "source_url": "https://lattice.com",
+      "quote": "Join 5,000+ forward-thinking teams using Lattice’s HR and AI tools to manage people and performance — all on one trusted platform."
+     },
+     {
+      "quote": "Lattice © 202# — All Rights Reserved.",
+      "source_url": "https://lattice.com",
+      "claim": "Lattice is operating independently"
+     },
+     {
+      "claim": "Lattice has 3 open sales roles",
+      "quote": "3 sales roles among 14 open jobs",
+      "source_url": "https://boards-api.greenhouse.io/v1/boards/lattice/jobs"
+     }
+    ],
+    "verdict": "qualified",
+    "open_sales_roles": 3,
+    "sells_to": "businesses",
+    "domain": "lattice.com",
+    "what_they_do": "HR and performance management platform for businesses",
+    "reasoning": "The HR platform Lattice (lattice.com) is operating independently and has not been acquired (the 2017 Apple acquisition and 2026 Semiconductor acquisition refer to different companies named Lattice). It sells to businesses and has 3 open sales roles.",
+    "status": "operating"
+   },
+   "audit": {
+    "claims": 3,
+    "supported": 3,
+    "details": [
+     {
+      "claim": "Lattice is an HR platform for businesses",
+      "source_url": "https://lattice.com",
+      "quote": "Join 5,000+ forward-thinking teams using Lattice’s HR and AI tools to manage people and performance — all on one trusted platform.",
+      "audit": "supported"
+     },
+     {
+      "quote": "Lattice © 202# — All Rights Reserved.",
+      "source_url": "https://lattice.com",
+      "claim": "Lattice is operating independently",
+      "audit": "supported"
+     },
+     {
+      "claim": "Lattice has 3 open sales roles",
+      "quote": "3 sales roles among 14 open jobs",
+      "source_url": "https://boards-api.greenhouse.io/v1/boards/lattice/jobs",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 7,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Lattice acquired"
+     },
+     "error": false,
+     "chars": 969
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "lattice"
+     },
+     "error": false,
+     "chars": 344
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://lattice.com"
+     },
+     "error": false,
+     "chars": 7965
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "reasoning": "Lattice is an independent HR and performance management platform selling to businesses. It has 3 open sales roles on its Greenhouse board, making it qualified for outreach.",
+      "claims": [
+       {
+        "quote": "Join 5,000+ forward-thinking teams using Lattice’s HR and AI tools to manage people and performance — all on one trusted platform.",
+        "claim": "Lattice is an HR platform for businesses",
+        "source_url": "https://lattice.com"
+       },
+       {
+        "quote": "Lattice © 202# — All Rights Reserved.",
+        "source_url": "https://lattice.com",
+        "claim": "Lattice is operating independently"
+       },
+       {
+        "quote": "3 sales roles among 14 open jobs",
+        "claim": "Lattice has 3 open sales roles",
+        "source_url": "https://boards-api.greenhouse.io/v1/boards/lattice/jobs"
+       }
+      ],
+      "verdict": "qualified",
+      "what_they_do": "HR and performance management platform for businesses",
+      "open_sales_roles": 3,
+      "status": "operating",
+      "sells_to": "businesses",
+      "domain": "lattice.com"
+     },
+     "error": true,
+     "chars": 455
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Lattice acquired 2024 OR 2025 OR 2026"
+     },
+     "error": false,
+     "chars": 160
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Lattice valuation"
+     },
+     "error": false,
+     "chars": 443
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Lattice HR acquired"
+     },
+     "error": false,
+     "chars": 160
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Lattice acquired"
+     },
+     "error": false,
+     "chars": 969
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "claims": [
+       {
+        "claim": "Lattice is an HR platform for businesses",
+        "source_url": "https://lattice.com",
+        "quote": "Join 5,000+ forward-thinking teams using Lattice’s HR and AI tools to manage people and performance — all on one trusted platform."
+       },
+       {
+        "quote": "Lattice © 202# — All Rights Reserved.",
+        "source_url": "https://lattice.com",
+        "claim": "Lattice is operating independently"
+       },
+       {
+        "claim": "Lattice has 3 open sales roles",
+        "quote": "3 sales roles among 14 open jobs",
+        "source_url": "https://boards-api.greenhouse.io/v1/boards/lattice/jobs"
+       }
+      ],
+      "verdict": "qualified",
+      "open_sales_roles": 3,
+      "sells_to": "businesses",
+      "domain": "lattice.com",
+      "what_they_do": "HR and performance management platform for businesses",
+      "reasoning": "The HR platform Lattice (lattice.com) is operating independently and has not been acquired (the 2017 Apple acquisition and 2026 Semiconductor acquisition refer to different companies named Lattice). It sells to businesses and has 3 open sales roles.",
+      "status": "operating"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 22902,
+    "cache_read": 0,
+    "output": 687
+   },
+   "cost_usd": 0.008588099999999998,
+   "seconds": 44.86,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "Close",
+   "trace_id": "db5fe123c5c14a57b40ad74d628683c0",
+   "brief": {
+    "status": "operating",
+    "sells_to": "businesses",
+    "domain": "close.com",
+    "verdict": "not_qualified",
+    "claims": [
+     {
+      "quote": "https://blog.close.com/follow-up-new-domain",
+      "source_url": "https://news.ycombinator.com/item?id=19787428",
+      "claim": "Close website domain is close.com"
+     },
+     {
+      "claim": "Close status is operating independently",
+      "quote": "The CRM that sells with you",
+      "source_url": "https://close.com"
+     },
+     {
+      "source_url": "https://close.com",
+      "claim": "Close sells mainly to businesses",
+      "quote": "11,500+ sales teams trust Close"
+     },
+     {
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/close",
+      "claim": "Close has 0 open sales roles",
+      "quote": "0 sales role count"
+     }
+    ],
+    "what_they_do": "Provides a CRM platform featuring calling, email, SMS, automation, and AI for sales teams.",
+    "reasoning": "Close is an independent CRM platform selling to businesses (sales teams). The news query results for 'Close acquired' only returned articles about the verb 'closes' (such as deals closing) or acquiring domains, indicating no actual acquisition of the company. However, it currently has 0 open sales roles listed on its Ashby job board, so it is not qualified.",
+    "open_sales_roles": 0
+   },
+   "audit": {
+    "claims": 4,
+    "supported": 3,
+    "details": [
+     {
+      "quote": "https://blog.close.com/follow-up-new-domain",
+      "source_url": "https://news.ycombinator.com/item?id=19787428",
+      "claim": "Close website domain is close.com",
+      "audit": "supported"
+     },
+     {
+      "claim": "Close status is operating independently",
+      "quote": "The CRM that sells with you",
+      "source_url": "https://close.com",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://close.com",
+      "claim": "Close sells mainly to businesses",
+      "quote": "11,500+ sales teams trust Close",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/close",
+      "claim": "Close has 0 open sales roles",
+      "quote": "0 sales role count",
+      "audit": "not_found"
+     }
+    ]
+   },
+   "turns": 6,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Close CRM acquired"
+     },
+     "error": false,
+     "chars": 1947
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "close"
+     },
+     "error": false,
+     "chars": 237
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://close.com"
+     },
+     "error": false,
+     "chars": 12157
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "claims": [
+       {
+        "source_url": "https://news.ycombinator.com/item?id=19787428",
+        "quote": "https://blog.close.com/follow-up-new-domain",
+        "claim": "Close website domain is close.com"
+       },
+       {
+        "quote": "The CRM that sells with you",
+        "source_url": "https://close.com",
+        "claim": "Close status is operating independently"
+       },
+       {
+        "quote": "11,500+ sales teams trust Close",
+        "claim": "Close sells mainly to businesses",
+        "source_url": "https://close.com"
+       },
+       {
+        "claim": "Close has 0 open sales roles",
+        "source_url": "https://api.ashbyhq.com/posting-api/job-board/close",
+        "quote": "0 sales role count"
+       }
+      ],
+      "status": "operating",
+      "open_sales_roles": 0,
+      "verdict": "not_qualified",
+      "sells_to": "businesses",
+      "domain": "close.com",
+      "reasoning": "Close is an independent CRM platform selling to businesses (sales teams), but it currently has no open sales roles listed on its Ashby job board (0 sales roles found). Therefore, it is not qualified.",
+      "what_they_do": "Provides a CRM platform featuring calling, email, SMS, automation, and AI for sales teams."
+     },
+     "error": true,
+     "chars": 563
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Close acquired CRM"
+     },
+     "error": false,
+     "chars": 1900
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Close CRM acquisition"
+     },
+     "error": false,
+     "chars": 2613
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "status": "operating",
+      "sells_to": "businesses",
+      "domain": "close.com",
+      "verdict": "not_qualified",
+      "claims": [
+       {
+        "quote": "https://blog.close.com/follow-up-new-domain",
+        "source_url": "https://news.ycombinator.com/item?id=19787428",
+        "claim": "Close website domain is close.com"
+       },
+       {
+        "claim": "Close status is operating independently",
+        "quote": "The CRM that sells with you",
+        "source_url": "https://close.com"
+       },
+       {
+        "source_url": "https://close.com",
+        "claim": "Close sells mainly to businesses",
+        "quote": "11,500+ sales teams trust Close"
+       },
+       {
+        "source_url": "https://api.ashbyhq.com/posting-api/job-board/close",
+        "claim": "Close has 0 open sales roles",
+        "quote": "0 sales role count"
+       }
+      ],
+      "what_they_do": "Provides a CRM platform featuring calling, email, SMS, automation, and AI for sales teams.",
+      "reasoning": "Close is an independent CRM platform selling to businesses (sales teams). The news query results for 'Close acquired' only returned articles about the verb 'closes' (such as deals closing) or acquiring domains, indicating no actual acquisition of the company. However, it currently has 0 open sales roles listed on its Ashby job board, so it is not qualified.",
+      "open_sales_roles": 0
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 25887,
+    "cache_read": 12183,
+    "output": 737
+   },
+   "cost_usd": 0.00631919,
+   "seconds": 35.17,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "Hex",
+   "crash": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 19h19m3.653229149s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash-lite'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '69543s'}]}}"
+  },
+  {
+   "company": "Notion",
+   "crash": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 19h18m16.369451461s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '69496s'}]}}"
+  }
+ ]
+}

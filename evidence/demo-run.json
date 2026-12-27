@@ -1,0 +1,70 @@
+{
+ "command": "python ask.py \"Airtable\" \"No-code databases.\"",
+ "lines": [
+  [
+   14.627412999994704,
+   "Researching Airtable"
+  ],
+  [
+   16.479660299999523,
+   "  > search_news      Airtable acquired"
+  ],
+  [
+   16.480698399995163,
+   "  > find_open_roles  airtable"
+  ],
+  [
+   21.086356499996327,
+   "  > fetch_page       https://airtable.com"
+  ],
+  [
+   32.03025029999844,
+   "  > submit_brief     status=acquired verdict=not_qualified"
+  ],
+  [
+   32.039901299998746,
+   ""
+  ],
+  [
+   32.04042499999923,
+   "domain            airtable.com"
+  ],
+  [
+   32.04048899999907,
+   "status            acquired"
+  ],
+  [
+   32.04053269999713,
+   "sells_to          businesses"
+  ],
+  [
+   32.04057749999629,
+   "open_sales_roles  5"
+  ],
+  [
+   32.04061279999587,
+   "verdict           not_qualified"
+  ],
+  [
+   32.040646199995535,
+   ""
+  ],
+  [
+   32.04068710000138,
+   "Airtable is an enterprise no-code database platform that sells mainly to businesses. It was acquired by Bending Spoons (announced in 2026), meaning its status is acquired. Therefore, it is not qualified."
+  ],
+  [
+   32.04073010000138,
+   ""
+  ],
+  [
+   32.04077139999572,
+   "16.53s, 7,128 tokens, $0.0029 at list price"
+  ],
+  [
+   32.04105129999516,
+   "Sentry trace 68286ae9680a47f4b6192a00b5e90db5"
+  ]
+ ],
+ "trace_id": "68286ae9680a47f4b6192a00b5e90db5"
+}
