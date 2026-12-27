@@ -12,8 +12,7 @@ from pathlib import Path
 
 RECORDING = Path("evidence/demo-run.json")
 VIDEO = Path("evidence/demo.mp4")
-W, H, FPS = 1920, 1080, 12
-INK, PAPER, DIM, RED, GREEN = "#1b1523", "#f7f5fa", "#9b91a8", "#ff7a6b", "#7ddf9a"
+
 
 VOICE = "Charon"
 STYLE = "a calm, confident developer explaining a discovery to a friend, natural and warm, steady pace"
@@ -64,115 +63,61 @@ def seconds(i: int) -> float:
         return sound.getnframes() / sound.getframerate()
 
 
+def render_scene(i: int) -> str:
+    import av
+
+    import scenes
+
+    part = Path(f"evidence/video/part-{i}.mp4")
+    with av.open(str(part), "w") as out:
+        stream = out.add_stream("libx264", rate=scenes.FPS)
+        codec = stream.codec_context
+        codec.width, codec.height, codec.pix_fmt = scenes.W, scenes.H, "yuv420p"
+        codec.options = {"crf": "19", "preset": "medium", "threads": "2"}
+        for n in range(round(scenes.length(i) * scenes.FPS)):
+            frame = av.VideoFrame.from_image(scenes.frame(i, n / scenes.FPS))
+            frame.pts = n
+            out.mux(stream.encode(frame))
+        out.mux(stream.encode())
+    return str(part)
+
+
 def render() -> None:
-    import textwrap
+    """Draw the scenes in parallel, then join them and lay the narration underneath."""
     import wave
+    from concurrent.futures import ProcessPoolExecutor
 
     import av
-    from PIL import Image, ImageDraw, ImageFont
 
-    fonts = Path("C:/Windows/Fonts")
-    mono = ImageFont.truetype(str(fonts / "consola.ttf"), 29)
-    big = ImageFont.truetype(str(fonts / "segoeuib.ttf"), 74)
-    head = ImageFont.truetype(str(fonts / "segoeuib.ttf"), 46)
-    body = ImageFont.truetype(str(fonts / "segoeui.ttf"), 36)
+    import scenes
 
-    def blank(colour):
-        image = Image.new("RGB", (W, H), colour)
-        return image, ImageDraw.Draw(image)
-
-    def text_slide(slide, shown):
-        """Lines appear one after another. The last one shown is bright."""
-        image, draw = blank(INK)
-        y = 190
-        for line in textwrap.wrap(slide["title"], 42):
-            draw.text((130, y), line, font=big, fill=PAPER)
-            y += 96
-        y += 40
-        for row in slide.get("rows", []):
-            for x, cell in zip((130, 860, 1110, 1360, 1610), row):
-                draw.text((x, y), cell, font=body, fill=DIM if row is slide["rows"][0] else PAPER)
-            y += 68
-        y += 20 if "rows" in slide else 0
-        for i, line in enumerate(slide.get("lines", [])[:shown]):
-            for part in textwrap.wrap(line, 88):
-                draw.text((130, y), part, font=body, fill=PAPER if i == shown - 1 else DIM)
-                y += 52
-            y += 18
-        return image
-
-    def shot_slide(slide, marked):
-        image, draw = blank(INK)
-        draw.text((60, 26), slide["title"], font=head, fill=PAPER)
-        draw.text((60, 92), slide["text"], font=body, fill="#cfc7da")
-        shot = Image.open(slide["image"]).convert("RGB")
-        left, top, right, bottom = slide["crop"]
-        shot = shot.crop(slide["crop"])
-        scale = min((W - 80) / shot.width, (H - 200) / shot.height)
-        shot = shot.resize((int(shot.width * scale), int(shot.height * scale)), Image.LANCZOS)
-        x, y = (W - shot.width) // 2, 168
-        image.paste(shot, (x, y))
-        if marked:
-            for box in slide.get("boxes", []):
-                draw.rounded_rectangle([x + (box[0] - left) * scale, y + (box[1] - top) * scale,
-                                        x + (box[2] - left) * scale, y + (box[3] - top) * scale],
-                                       radius=14, outline="#ff3b30", width=6)
-        return image
-
-    def terminal(lines, command):
-        image, draw = blank("#14101a")
-        rows = [("> " + command, PAPER), ("", PAPER)]
-        for _, line in lines:
-            colour = (RED if line.startswith("    !") else "#b9a7ff" if line.startswith("  >")
-                      else GREEN if line.startswith(("status", "verdict")) else PAPER)
-            rows += [(part, colour) for part in textwrap.wrap(line, 108) or [""]]
-        draw.text((60, 40), "The finished agent running, at real speed", font=head, fill=PAPER)
-        for i, (row, colour) in enumerate(rows[-24:]):
-            draw.text((60, 140 + i * 37), row, font=mono, fill=colour)
-        return image
-
-    with av.open(str(VIDEO), "w") as out:
-        stream = out.add_stream("libx264", rate=FPS)
-        codec = stream.codec_context
-        codec.width, codec.height, codec.pix_fmt, codec.options = W, H, "yuv420p", {"crf": "18"}
+    with ProcessPoolExecutor(3) as pool:
+        parts = list(pool.map(render_scene, range(len(SLIDES))))
+    track, frames = bytearray(), 0
+    with av.open(str(VIDEO), "w", options={"movflags": "faststart"}) as out:
+        picture = None
         sound = out.add_stream("aac", rate=24000)
         sound.codec_context.layout, sound.codec_context.bit_rate = "mono", 128_000
-        track = bytearray()
-        total = 0
-
-        def hold(image, seconds):
-            nonlocal total
-            frame = av.VideoFrame.from_image(image)
-            for _ in range(max(1, round(seconds * FPS))):
-                frame.pts = total
-                total += 1
-                out.mux(stream.encode(frame))
-
-        for number, slide in enumerate(SLIDES):
-            print(f"{total / FPS:5.1f}s  {slide.get('title', slide['kind'])}")
-            # Each scene lasts at least as long as its narration, plus a short breath.
-            slide["hold"] = max(slide["hold"], seconds(number) + 1.1) if slide["kind"] != "run" else slide["hold"]
-            begins = total / FPS + (3 if slide["kind"] == "run" else 0.4)
+        for i, part in enumerate(parts):
+            begins = frames / scenes.FPS + scenes.lead(i)
             track.extend(bytes(max(0, 2 * int(begins * 24000) - len(track))))
-            if voice_file(number).exists():
-                with wave.open(str(voice_file(number))) as spoken:
-                    track += spoken.readframes(spoken.getnframes())
-            if slide["kind"] == "run":
-                run = json.loads(RECORDING.read_text("utf-8"))
-                hold(terminal([], run["command"]), 1)
-                for i, (when, _) in enumerate(run["lines"]):
-                    later = run["lines"][i + 1][0] if i + 1 < len(run["lines"]) else when + slide["hold"]
-                    if later - when >= 1 / FPS:
-                        hold(terminal(run["lines"][: i + 1], run["command"]), later - when)
-            elif slide["kind"] == "shot":
-                hold(shot_slide(slide, False), 2)
-                hold(shot_slide(slide, True), slide["hold"] - 2)
-            else:
-                steps = len(slide.get("lines", [])) or 1
-                for i in range(1, steps + 1):
-                    hold(text_slide(slide, i), slide["hold"] / steps)
-        out.mux(stream.encode())
-        track.extend(bytes(max(0, 2 * int(total / FPS * 24000) - len(track))))
+            with wave.open(str(voice_file(i))) as spoken:
+                track += spoken.readframes(spoken.getnframes())
+            with av.open(part) as piece:
+                source = piece.streams.video[0]
+                if picture is None:
+                    picture = out.add_stream_from_template(source)
+                step = round(1 / (scenes.FPS * source.time_base))
+                for packet in piece.demux(source):
+                    if packet.dts is None:
+                        continue
+                    packet.pts += frames * step
+                    packet.dts += frames * step
+                    packet.stream = picture
+                    out.mux(packet)
+            frames += round(scenes.length(i) * scenes.FPS)
+            Path(part).unlink()
+        track.extend(bytes(max(0, 2 * int(frames / scenes.FPS * 24000) - len(track))))
         for at in range(0, len(track) // 2, 1024):
             chunk = bytes(track[2 * at: 2 * (at + 1024)])
             frame = av.AudioFrame("s16", "mono", len(chunk) // 2)
@@ -180,7 +125,7 @@ def render() -> None:
             frame.sample_rate, frame.pts = 24000, at
             out.mux(sound.encode(frame))
         out.mux(sound.encode())
-    print(f"{VIDEO}: {total / FPS:.0f} seconds")
+    print(f"{VIDEO}: {frames / scenes.FPS:.0f} seconds")
 
 
 if __name__ == "__main__":

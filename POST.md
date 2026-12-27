@@ -33,7 +33,7 @@ It is for small sales teams who check leads by hand. A wrong answer here is expe
 
 {% embed https://youtu.be/vaukceyHEM8 %}
 
-It is 2 minutes 20 seconds long. It shows a real run of the finished agent at real speed, then the traces that exposed each problem. The voice is synthetic (Gemini text-to-speech). The runs and traces are real.
+It runs for a little over two minutes. It shows a real run of the finished agent at real speed, then the traces that exposed each problem. The voice is synthetic (Gemini text-to-speech). The runs and traces are real.
 
 ## Code
 
