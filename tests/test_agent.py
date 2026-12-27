@@ -17,6 +17,11 @@ BRIEF = {"domain": "acme.com", "what_they_do": "x", "sells_to": "businesses", "s
                     {"claim": "c", "source_url": "https://acme.com", "quote": "Never said"}]}
 
 
+@pytest.fixture(autouse=True)
+def no_live_deal_search(monkeypatch):
+    monkeypatch.setattr(tools, "find_deals", lambda company: {"results": []})
+
+
 def api_reply(name, args):
     return {"modelVersion": "gemini-3.5-flash-lite",
             "candidates": [{"finishReason": "STOP", "content": {"role": "model", "parts": [
@@ -160,14 +165,47 @@ def test_roles_come_from_every_provider_largest_first(monkeypatch):
     assert found["could_not_check"] == ["lever: HTTP 503 from lever"]
 
 
-def test_brief_is_challenged_only_by_headlines_that_contradict_it():
-    seen = [json.dumps({"results": [
-        {"title": "BigCo to Acquire Fin (formerly Acme)", "date": "2026-06-15"},
-        {"title": "Someone else acquired", "date": "2026-01-01"},
-        {"title": "Acme raises $10M", "date": "2025-01-01"}]}), json.dumps({"boards": []})]
-    assert tools.unresolved_deals("Acme", {"status": "operating"}, seen) == [
-        "2026-06-15: BigCo to Acquire Fin (formerly Acme)"]
+HN = {"date": "2026-08-04", "source_url": "https://news.ycombinator.com/item?id=1"}
+
+
+@pytest.mark.parametrize("title, contradicts", [
+    ("BigCo to Acquire Fin (formerly Acme)", True), ("BigCo completes acquisition of Acme (Fin)", True),
+    ("Acme enters agreement to be acquired by BigCo", True), ("Acme is shutting down", True),
+    ("Acme acquires Tiny", False), ("Tiny has been acquired by Acme", False),
+    ("BigCo acquires Acmeville", False), ("Acme raises $10M", False)])
+def test_only_a_sale_of_the_company_contradicts_operating(title, contradicts):
+    seen = [json.dumps({"results": [{"title": title, **HN}]}), json.dumps({"boards": []})]
+    assert bool(tools.unresolved_deals("Acme", {"status": "operating"}, seen)) == contradicts
     assert tools.unresolved_deals("Acme", {"status": "acquired"}, seen) == []
+
+
+@pytest.mark.parametrize("text, contradicts", [
+    ("Fees apply. Acme LLC is a wholly owned subsidiary of BigCo, N.A. Terms", True),
+    ("Acme Advisory is a wholly-owned subsidiary of Acme Technologies, Inc.", False),
+    ("Acme is now part of your workflow.", False)])
+def test_a_page_that_names_an_owner_contradicts_operating(text, contradicts):
+    seen = [json.dumps({"source_url": "https://acme.com", "text": text})]
+    assert bool(tools.unresolved_deals("Acme", {"status": "operating"}, seen)) == contradicts
+
+
+def test_agent_that_skipped_the_acquisition_search_is_challenged(monkeypatch):
+    monkeypatch.setattr(tools, "find_deals", lambda company: {
+        "results": [{"title": "BigCo to acquire Acme", **HN}]})
+    replies = iter([api_reply("submit_brief", BRIEF),
+                    api_reply("submit_brief", {**BRIEF, "status": "acquired"})])
+    sent = []
+
+    def answer(request):
+        sent.append(request.content.decode())
+        return httpx.Response(200, json=next(replies))
+
+    telemetry.init("test", dsn="https://k@o1.ingest.sentry.io/1", transport=Capture)
+    client = genai.Client(api_key="SECRET-KEY", http_options=types.HttpOptions(
+        httpx_client=httpx.Client(transport=httpx.MockTransport(answer))))
+    result = agent.research("Acme", "n", client)
+    assert result["brief"]["status"] == "acquired"
+    assert [call["error"] for call in result["tool_calls"]] == [True, False]
+    assert "BigCo to acquire Acme" in sent[1]
 
 
 def test_grading():

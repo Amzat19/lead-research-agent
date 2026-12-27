@@ -126,19 +126,40 @@ def find_open_roles(board: str) -> dict:
     return {"boards": boards, "could_not_check": failed}
 
 
-DEAL = re.compile(r"\bacqui(?:re|res|red|ring|sition)\b|\bshut(?:s|ting)? down\b", re.I)
+def _bought(company: str) -> re.Pattern:
+    """Matches a headline in which the company is the one being bought, not the buyer."""
+    name = rf"\b{re.escape(company)}\b"
+    return re.compile(rf"\bacqui(?:re|res|red|ring|sition of)\b(?:(?!\bby\b).)*{name}"
+                      rf"|{name}.{{0,25}}\bacquired by\b|{name}.{{0,15}}\bshut(?:s|ting)? down\b", re.I)
+
+
+def _owned(company: str) -> re.Pattern:
+    """Matches a company's own page saying who owns it. The owner must be someone else."""
+    name = re.escape(company)
+    return re.compile(rf"\b{name}\b[^.!?]{{0,30}}(?:subsidiary of|now part of|has joined|acquired by) "
+                      rf"(?!{name})[A-Z][^.!?]{{0,40}}")
+
+
+def find_deals(company: str) -> dict:
+    """The acquisition search the agent is told to do and sometimes skips. HN matches 'acquire' and
+    'acquired' to different headlines, so run both."""
+    with ThreadPoolExecutor(2) as pool:
+        found = list(pool.map(search_news, (f"{company} acquired", f"{company} acquire")))
+    return {"results": [hit for page in found for hit in page["results"]]}
 
 
 def unresolved_deals(company: str, brief: dict, results: list[str]) -> list[str]:
-    """Headlines the agent already saw that contradict a brief saying the company is independent."""
+    """Evidence in the tool results that contradicts a brief saying the company is independent."""
     if brief["status"] != "operating":
         return []
-    seen = {}
+    bought, owned, seen = _bought(company), _owned(company), {}
     for result in map(json.loads, results):
         for hit in result.get("results", []):
-            title = hit["title"] or ""
-            if DEAL.search(title) and re.search(rf"\b{re.escape(company)}", title, re.I):
-                seen[title] = f"{hit['date']}: {title}"
+            if bought.search(hit["title"] or ""):
+                seen[hit["title"]] = f"{hit['date']}: {hit['title']} ({hit['source_url']})"
+        page = owned.search(result.get("text", ""))
+        if page:
+            seen[page[0]] = f"{result['source_url']} says: {page[0]}"
     return list(seen.values())
 
 

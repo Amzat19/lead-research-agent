@@ -6,6 +6,7 @@ import time
 import uuid
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 
 import sentry_sdk
 from google import genai
@@ -111,14 +112,20 @@ def research(company: str, note: str, client=None) -> dict:
                     try:
                         tools.validate(block.name, block.args)
                         if block.name == "submit_brief" and not challenged:
+                            # Code does this search, because the agent sometimes skips it.
+                            if block.args["status"] == "operating":
+                                try:
+                                    results.append(json.dumps(tools.find_deals(company)))
+                                except tools.ToolError as exc:
+                                    tool_span.set_attribute("brief.deal_check_error", str(exc))
                             deals = tools.unresolved_deals(company, block.args, results)
                             if deals:
                                 challenged = True
                                 raise tools.ToolError(
-                                    "Not accepted yet. The status is 'operating', but your own search "
-                                    "returned these headlines:\n" + "\n".join(deals) + "\nWork out who "
-                                    "bought whom, and whether the deal closed or was called off. Search "
-                                    "again if the headlines do not settle it. Then submit again.")
+                                    f"Not accepted yet. The status is 'operating', but there is evidence "
+                                    f"of a sale. Today is {date.today()}.\n" + "\n".join(deals) +
+                                    "\nWork out who bought whom, and whether the deal closed or was called "
+                                    "off. Search again if this does not settle it. Then submit again.")
                         output = ("Brief received." if block.name == "submit_brief"
                                   else tools.run(block.name, block.args))
                         tool_span.set_attribute("gen_ai.tool.call.result", output)
