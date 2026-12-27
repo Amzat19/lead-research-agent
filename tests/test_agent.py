@@ -1,4 +1,5 @@
 import json
+import threading
 
 import httpx
 import pytest
@@ -84,6 +85,36 @@ def test_real_sdk_calls_become_linked_spans(monkeypatch):
     assert "SECRET-KEY" not in json.dumps(Capture.items)
     # The thought signature has to go back to the API untouched.
     assert sent[1]["contents"][1]["parts"][0]["thoughtSignature"] == "c2ln"
+
+
+def test_overlapping_tools_do_not_adopt_later_model_calls(monkeypatch):
+    """Two tools that overlap in time must not leave one of them as the current span."""
+    both = api_reply("fetch_page", {"url": "https://first.com"})
+    both["candidates"][0]["content"]["parts"] += api_reply(
+        "fetch_page", {"url": "https://second.com"})["candidates"][0]["content"]["parts"]
+    replies = iter([both, api_reply("submit_brief", BRIEF)])
+    second_started, first_done = threading.Event(), threading.Event()
+
+    def page(url):
+        if "first" in url:
+            second_started.wait(5)
+        else:
+            second_started.set()
+            first_done.wait(1)
+        return {"source_url": url, "text": "Tools for teams."}
+
+    monkeypatch.setitem(tools.FUNCTIONS, "fetch_page", page)
+    Capture.items = []
+    telemetry.init("test", dsn="https://k@o1.ingest.sentry.io/1", transport=Capture)
+    client = genai.Client(api_key="SECRET-KEY", http_options=types.HttpOptions(
+        httpx_client=httpx.Client(transport=httpx.MockTransport(
+            lambda request: httpx.Response(200, json=next(replies))))))
+    agent.research("Acme", "n", client)
+    sentry_sdk.flush()
+    spans = [s for s in Capture.items if "span_id" in s]
+    op = {s["span_id"]: s["attributes"].get("sentry.op", {}).get("value") for s in spans}
+    assert [op[s["parent_span_id"]] for s in spans if op[s["span_id"]] == "gen_ai.chat"] == [
+        "gen_ai.invoke_agent"] * 2
 
 
 def test_audit_separates_wrong_source_from_not_found():

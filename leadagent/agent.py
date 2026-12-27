@@ -105,7 +105,9 @@ def research(company: str, note: str, client=None) -> dict:
 
             def execute(block):
                 nonlocal challenged
-                with telemetry.tool_span(block.name, block.args, span) as tool_span:
+                # Each thread gets its own scope. On a shared one, overlapping tools leave the wrong
+                # span current and Sentry nests every later model call under a finished tool.
+                with sentry_sdk.new_scope(), telemetry.tool_span(block.name, block.args, span) as tool_span:
                     try:
                         tools.validate(block.name, block.args)
                         if block.name == "submit_brief" and not challenged:
