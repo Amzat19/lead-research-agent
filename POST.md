@@ -1,10 +1,22 @@
 ---
-title: Every Tool Call Succeeded. The Answer Was Still Wrong.
+title: My agent told me to sell to a company that had already been sold. The bug was a tool call it never made.
 published: false
-tags: devchallenge, sentrychallenge
+description: I graded every run of a lead-research agent and put the grade on its Sentry trace. The hardest bug to find was a step that was missing.
+tags: devchallenge, sentrychallenge, ai, python
 ---
 
 *This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02)*
+
+My agent researched Airtable and told me it was independent and worth contacting. Bending Spoons had finished buying it in September.
+
+Nothing failed. Four tool calls, no errors, and every quote in the answer was real. The problem was a fifth call, the search for an acquisition, **which the agent had been told to make and never did**.
+
+**The short version**
+- In my first version, **24 of 42 answers were wrong**. In 16 of those 24 runs, not one tool call had failed.
+- I put a grade on every Sentry trace, so I could search for wrong answers instead of errors.
+- On 12 companies the first two versions had never seen, correct answers went from **4 of 18 to 20 of 24, then 23 of 24**. The last version got 12 of 12, after I fixed what it had missed there.
+- Cost per company fell by about half, and time per company by about a third.
+- One of my fixes was right 3 times and a false alarm 14 times. The traces showed that too.
 
 ## What I Built
 
@@ -16,14 +28,12 @@ It is for small sales teams who check leads by hand. A wrong answer here is expe
 - **Harness:** my own loop in Python on the `google-genai` SDK, no agent framework
 - **Tools:** Hacker News headline search, a web page fetcher, a reader for public job boards (Greenhouse, Ashby and Lever), and `submit_brief`
 
-What makes this job hard to monitor is that **nothing has to fail for the answer to be wrong**. In my first version, 24 of 42 answers were wrong. In 16 of those 24 runs, not one tool call had failed.
-
 ## Demo
 
 <!-- Upload evidence/demo.mp4 to YouTube and put its link on the next line -->
 {% embed VIDEO_LINK %}
 
-It is 90 seconds long: the traces that exposed each problem, then a real run of the final version at real speed.
+It is 100 seconds long, with captions and no sound. It shows a real run of the finished agent at real speed, then the traces that exposed each problem.
 
 ## How I Traced My Agent with Sentry
 
@@ -81,7 +91,7 @@ Then I tried the companies I had held back. Version 2 said Intercom was independ
 
 **The fix:** when the agent submits "operating" but its own search results mention a sale, code sends the brief back once with those headlines. That corrected Intercom in both runs.
 
-It was not free. The check stopped 17 of 48 briefs and changed the answer in only 3. Most of the others were false alarms about companies *buying* someone else, and tokens per company went up by about 70% across all 24 companies.
+It was not free. The check stopped 17 of 48 briefs and changed the answer in only 3. The other 14 were already right, and most were stopped over headlines about the company *buying* someone else, and tokens per company went up by about 70% across all 24 companies.
 
 ### Version 3: the bug was a call that was not there
 

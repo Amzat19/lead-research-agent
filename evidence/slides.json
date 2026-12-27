@@ -1,88 +1,144 @@
 [
  {
   "kind": "text",
-  "title": "Every tool call succeeded. The answer was still wrong.",
-  "text": "A lead-research agent, traced with Sentry. Company name in, sourced brief out: is this company worth contacting?",
-  "hold": 7
- },
- {
-  "kind": "shot",
-  "title": "Version 1: five wrong answers, every one with status ok",
-  "text": "The score is written onto each trace, so wrong answers can be searched for even when nothing failed.",
-  "image": "evidence/02-v1-wrong-answers-status-ok.jpg",
-  "hold": 9,
-  "crop": [
-   215,
-   40,
-   1270,
-   650
-  ]
- },
- {
-  "kind": "shot",
-  "title": "Drift: \"Redirecting...\" and a run of empty searches",
-  "text": "15 B means the search found nothing. The site forwards to its new owner, and the tool did not follow.",
-  "image": "evidence/01-v1-drift-zero-errors.jpg",
-  "hold": 9,
-  "crop": [
-   215,
-   142,
-   1270,
-   790
-  ]
- },
- {
-  "kind": "shot",
-  "title": "Ramp: the right company, the wrong job board",
-  "text": "A leftover board with one job. The real one, on another provider, had 178.",
-  "image": "evidence/05-v1-ramp-trace.jpg",
-  "hold": 8,
-  "crop": [
-   150,
-   95,
-   893,
-   470
-  ]
- },
- {
-  "kind": "shot",
-  "title": "Version 3, Airtable: the bug is a step that is missing",
-  "text": "The agent was told to search for an acquisition. It never did, and called Airtable independent.",
-  "image": "evidence/10-v3-airtable-skipped-search.jpg",
-  "hold": 9,
-  "crop": [
-   215,
-   142,
-   1270,
-   680
-  ]
- },
- {
-  "kind": "shot",
-  "title": "Version 4: code does the search and rejects the brief",
-  "text": "The red step hands the headlines back. The agent looks again and answers \"acquired\".",
-  "image": "evidence/11-v4-airtable-challenged.jpg",
-  "hold": 9,
-  "crop": [
-   215,
-   142,
-   1270,
-   680
-  ]
+  "title": "My agent told me to sell to a company that had already been sold.",
+  "lines": [
+   "Company: Airtable.  Status: operating.  Verdict: qualified.",
+   "Airtable was bought by Bending Spoons in September 2026.",
+   "No tool call failed. Here is how Sentry showed me why."
+  ],
+  "hold": 11
  },
  {
   "kind": "text",
-  "title": "A real run of version 4",
-  "text": "Recorded at real speed. This time the agent did the search by itself, so the check had nothing to reject.",
-  "hold": 5
+  "title": "A lead-research agent",
+  "lines": [
+   "In: a company name. Out: a sourced brief on whether to contact it.",
+   "Gemini 3.5 Flash-Lite, my own Python loop, four tools, every step traced in Sentry."
+  ],
+  "hold": 8
  },
  {
   "kind": "run",
-  "hold": 6
+  "hold": 5
+ },
+ {
+  "kind": "shot",
+  "title": "The first version: five wrong answers, every status \"ok\"",
+  "text": "I write the grade onto each trace, so I can search Sentry for answers that were wrong.",
+  "image": "evidence/02-v1-wrong-answers-status-ok.jpg",
+  "crop": [
+   495,
+   400,
+   1270,
+   648
+  ],
+  "boxes": [
+   [
+    708,
+    434,
+    784,
+    644
+   ]
+  ],
+  "hold": 9
+ },
+ {
+  "kind": "shot",
+  "title": "Searches that found nothing, and still looked fine",
+  "text": "15 B is an empty result. Zero errors, and the agent kept guessing.",
+  "image": "evidence/video/drift-v1.jpg",
+  "crop": [
+   126,
+   368,
+   1089,
+   985
+  ],
+  "boxes": [
+   [
+    250,
+    378,
+    330,
+    410
+   ],
+   [
+    560,
+    534,
+    670,
+    572
+   ],
+   [
+    560,
+    642,
+    670,
+    676
+   ],
+   [
+    560,
+    958,
+    670,
+    985
+   ]
+  ],
+  "hold": 9
+ },
+ {
+  "kind": "shot",
+  "title": "Two versions later: the bug is a call that is not there",
+  "text": "It was told to search \"Airtable acquired\". It searched \"Airtable\" once, then answered.",
+  "image": "evidence/video/airtable-v3.jpg",
+  "crop": [
+   126,
+   368,
+   1089,
+   985
+  ],
+  "boxes": [
+   [
+    205,
+    530,
+    668,
+    580
+   ],
+   [
+    205,
+    798,
+    668,
+    848
+   ]
+  ],
+  "hold": 11
+ },
+ {
+  "kind": "shot",
+  "title": "The fix: code does the search, and sends the brief back",
+  "text": "\"Not accepted yet.\" The agent gets the headlines, looks again and answers \"acquired\".",
+  "image": "evidence/video/airtable-v4.jpg",
+  "crop": [
+   126,
+   368,
+   1089,
+   985
+  ],
+  "boxes": [
+   [
+    146,
+    802,
+    672,
+    860
+   ],
+   [
+    708,
+    664,
+    1058,
+    977
+   ]
+  ],
+  "hold": 11
  },
  {
   "kind": "text",
-  "title": "Twelve companies that versions 1 and 2 had never seen",
+  "title": "12 companies the first two versions had never seen",
   "rows": [
    [
     "",
@@ -93,10 +149,10 @@
    ],
    [
     "Correct answers",
-    "4/18",
-    "20/24",
-    "23/24",
-    "12/12"
+    "4 of 18",
+    "20 of 24",
+    "23 of 24",
+    "12 of 12"
    ],
    [
     "Median seconds",
@@ -107,10 +163,10 @@
    ],
    [
     "Tokens per company",
-    "27.8K",
-    "6.8K",
-    "12.6K",
-    "9.7K"
+    "27,802",
+    "6,832",
+    "12,551",
+    "9,713"
    ],
    [
     "Cost per 100, list price",
@@ -120,7 +176,14 @@
     "$0.36"
    ]
   ],
-  "text": "Version 4 was written after seeing version 3 fail on these companies, and has only one run on them.",
-  "hold": 11
+  "lines": [
+   "v4 was written after v3 failed on two of these companies, and ran once on each."
+  ],
+  "hold": 12
+ },
+ {
+  "kind": "text",
+  "title": "An error rate tells you what broke. A trace shows you what never happened.",
+  "hold": 6
  }
 ]

@@ -11,7 +11,7 @@ from pathlib import Path
 
 RECORDING = Path("evidence/demo-run.json")
 VIDEO = Path("evidence/demo.mp4")
-W, H, FPS = 1280, 720, 12
+W, H, FPS = 1920, 1080, 12
 INK, PAPER, DIM, RED, GREEN = "#1b1523", "#f7f5fa", "#9b91a8", "#ff7a6b", "#7ddf9a"
 
 SLIDES = json.loads(Path("evidence/slides.json").read_text("utf-8")) if Path("evidence/slides.json").exists() else []
@@ -31,56 +31,69 @@ def render() -> None:
     from PIL import Image, ImageDraw, ImageFont
 
     fonts = Path("C:/Windows/Fonts")
-    mono = ImageFont.truetype(str(fonts / "consola.ttf"), 19)
-    big = ImageFont.truetype(str(fonts / "segoeuib.ttf"), 46)
-    head = ImageFont.truetype(str(fonts / "segoeuib.ttf"), 27)
-    body = ImageFont.truetype(str(fonts / "segoeui.ttf"), 24)
+    mono = ImageFont.truetype(str(fonts / "consola.ttf"), 29)
+    big = ImageFont.truetype(str(fonts / "segoeuib.ttf"), 74)
+    head = ImageFont.truetype(str(fonts / "segoeuib.ttf"), 46)
+    body = ImageFont.truetype(str(fonts / "segoeui.ttf"), 36)
 
     def blank(colour):
         image = Image.new("RGB", (W, H), colour)
         return image, ImageDraw.Draw(image)
 
-    def text_slide(slide):
+    def text_slide(slide, shown):
+        """Lines appear one after another. The last one shown is bright."""
         image, draw = blank(INK)
-        draw.text((90, 150), "\n".join(textwrap.wrap(slide["title"], 46)), font=big, fill=PAPER, spacing=12)
-        y = 150 + 72 * len(textwrap.wrap(slide["title"], 46)) + 30
+        y = 190
+        for line in textwrap.wrap(slide["title"], 42):
+            draw.text((130, y), line, font=big, fill=PAPER)
+            y += 96
+        y += 40
         for row in slide.get("rows", []):
-            for x, cell in zip((90, 560, 720, 880, 1040), row):
+            for x, cell in zip((130, 860, 1110, 1360, 1610), row):
                 draw.text((x, y), cell, font=body, fill=DIM if row is slide["rows"][0] else PAPER)
-            y += 46
-        for line in textwrap.wrap(slide.get("text", ""), 92):
-            draw.text((90, y), line, font=body, fill=DIM)
-            y += 36
+            y += 68
+        y += 20 if "rows" in slide else 0
+        for i, line in enumerate(slide.get("lines", [])[:shown]):
+            for part in textwrap.wrap(line, 88):
+                draw.text((130, y), part, font=body, fill=PAPER if i == shown - 1 else DIM)
+                y += 52
+            y += 18
         return image
 
-    def shot_slide(slide):
+    def shot_slide(slide, marked):
         image, draw = blank(INK)
-        draw.text((40, 14), slide["title"], font=head, fill=PAPER)
-        draw.text((40, 52), slide["text"], font=body, fill=DIM)
+        draw.text((60, 26), slide["title"], font=head, fill=PAPER)
+        draw.text((60, 92), slide["text"], font=body, fill="#cfc7da")
         shot = Image.open(slide["image"]).convert("RGB")
-        if "crop" in slide:
-            shot = shot.crop(slide["crop"])
-        scale = min((W - 40) / shot.width, (H - 110) / shot.height)
+        left, top, right, bottom = slide["crop"]
+        shot = shot.crop(slide["crop"])
+        scale = min((W - 80) / shot.width, (H - 200) / shot.height)
         shot = shot.resize((int(shot.width * scale), int(shot.height * scale)), Image.LANCZOS)
-        image.paste(shot, ((W - shot.width) // 2, 96))
+        x, y = (W - shot.width) // 2, 168
+        image.paste(shot, (x, y))
+        if marked:
+            for box in slide.get("boxes", []):
+                draw.rounded_rectangle([x + (box[0] - left) * scale, y + (box[1] - top) * scale,
+                                        x + (box[2] - left) * scale, y + (box[3] - top) * scale],
+                                       radius=14, outline="#ff3b30", width=6)
         return image
 
     def terminal(lines, command):
         image, draw = blank("#14101a")
         rows = [("> " + command, PAPER), ("", PAPER)]
         for _, line in lines:
-            colour = (RED if line.startswith("    !") else DIM if line.startswith("  >")
+            colour = (RED if line.startswith("    !") else "#b9a7ff" if line.startswith("  >")
                       else GREEN if line.startswith(("status", "verdict")) else PAPER)
-            rows += [(part, colour) for part in textwrap.wrap(line, 108, subsequent_indent="      ",
-                                                              drop_whitespace=False) or [""]]
-        for i, (row, colour) in enumerate(rows[-27:]):
-            draw.text((36, 26 + i * 25), row, font=mono, fill=colour)
+            rows += [(part, colour) for part in textwrap.wrap(line, 108) or [""]]
+        draw.text((60, 40), "The finished agent running, at real speed", font=head, fill=PAPER)
+        for i, (row, colour) in enumerate(rows[-24:]):
+            draw.text((60, 140 + i * 37), row, font=mono, fill=colour)
         return image
 
     with av.open(str(VIDEO), "w") as out:
         stream = out.add_stream("libx264", rate=FPS)
         codec = stream.codec_context
-        codec.width, codec.height, codec.pix_fmt, codec.options = W, H, "yuv420p", {"crf": "20"}
+        codec.width, codec.height, codec.pix_fmt, codec.options = W, H, "yuv420p", {"crf": "18"}
         total = 0
 
         def hold(image, seconds):
@@ -92,14 +105,21 @@ def render() -> None:
                 out.mux(stream.encode(frame))
 
         for slide in SLIDES:
+            print(f"{total / FPS:5.1f}s  {slide.get('title', slide['kind'])}")
             if slide["kind"] == "run":
                 run = json.loads(RECORDING.read_text("utf-8"))
+                hold(terminal([], run["command"]), 1)
                 for i, (when, _) in enumerate(run["lines"]):
                     later = run["lines"][i + 1][0] if i + 1 < len(run["lines"]) else when + slide["hold"]
                     if later - when >= 1 / FPS:
                         hold(terminal(run["lines"][: i + 1], run["command"]), later - when)
+            elif slide["kind"] == "shot":
+                hold(shot_slide(slide, False), 2)
+                hold(shot_slide(slide, True), slide["hold"] - 2)
             else:
-                hold((shot_slide if slide["kind"] == "shot" else text_slide)(slide), slide["hold"])
+                steps = len(slide.get("lines", [])) or 1
+                for i in range(1, steps + 1):
+                    hold(text_slide(slide, i), slide["hold"] / steps)
         out.mux(stream.encode())
     print(f"{VIDEO}: {total / FPS:.0f} seconds")
 
