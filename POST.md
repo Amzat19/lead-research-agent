@@ -1,6 +1,6 @@
 ---
 title: My agent told me to sell to a company that had already been sold. The bug was a tool call it never made.
-published: false
+published: true
 description: I graded every run of a lead-research agent and put the grade on its Sentry trace. The hardest bug to find was a step that was missing.
 tags: devchallenge, sentrychallenge, ai, python
 cover_image: https://raw.githubusercontent.com/Amzat19/lead-research-agent/main/evidence/cover.png
@@ -31,7 +31,7 @@ It is for small sales teams who check leads by hand. A wrong answer here is expe
 
 ## Demo
 
-{% embed https://youtu.be/vaukceyHEM8 %}
+{% embed https://youtu.be/_CwQCxpw7gc %}
 
 It runs for a little over two minutes. It shows a real run of the finished agent at real speed, then the traces that exposed each problem. The voice is synthetic (Gemini text-to-speech). The runs and traces are real.
 
