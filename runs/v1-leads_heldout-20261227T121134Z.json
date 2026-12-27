@@ -1,0 +1,1023 @@
+{
+ "release": "v1",
+ "model": "gemini-3.5-flash-lite",
+ "thinking": "low",
+ "summary": {
+  "leads": 6,
+  "crashed": 0,
+  "correct": 1,
+  "claims": 21,
+  "claims_supported": 17,
+  "tool_calls": 38,
+  "tool_errors": 1,
+  "model_calls": 38,
+  "tokens": 203504,
+  "cost_usd": 0.0375,
+  "median_seconds": 16.0,
+  "max_seconds": 38.96
+ },
+ "expected": {
+  "Vanta": {
+   "domains": [
+    "vanta.com"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "vanta"
+   ],
+   "open_sales_roles": 13,
+   "verdict": "qualified"
+  },
+  "Intercom": {
+   "domains": [
+    "intercom.com",
+    "fin.ai"
+   ],
+   "sells_to": "businesses",
+   "status": "acquired",
+   "board": null,
+   "open_sales_roles": null,
+   "verdict": "not_qualified"
+  },
+  "PostHog": {
+   "domains": [
+    "posthog.com"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "posthog"
+   ],
+   "open_sales_roles": 0,
+   "verdict": "not_qualified"
+  },
+  "Supabase": {
+   "domains": [
+    "supabase.com"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "supabase"
+   ],
+   "open_sales_roles": 4,
+   "verdict": "qualified"
+  },
+  "Webflow": {
+   "domains": [
+    "webflow.com"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "webflow"
+   ],
+   "open_sales_roles": 5,
+   "verdict": "qualified"
+  },
+  "Clearbit": {
+   "domains": [
+    "clearbit.com",
+    "hubspot.com"
+   ],
+   "sells_to": "businesses",
+   "status": "acquired",
+   "board": null,
+   "open_sales_roles": null,
+   "verdict": "not_qualified"
+  }
+ },
+ "results": [
+  {
+   "company": "Vanta",
+   "trace_id": "dc8524f813cd4924a729b1eff5aebd6f",
+   "brief": {
+    "open_sales_roles": null,
+    "what_they_do": "Compliance automation and trust management platform helping businesses get and stay compliant with frameworks like SOC 2, ISO 27001, HIPAA, and GDPR.",
+    "claims": [
+     {
+      "source_url": "https://www.vanta.com",
+      "quote": "SOC 2, HIPAA, ISO 27001, PCI, and GDPR Compliance Platform Products Platform Compliance Get compliant quickly and painlessly with automation.",
+      "claim": "Vanta's domain is vanta.com"
+     },
+     {
+      "quote": "Trusted by 20,000 businesses from startup to enterprise",
+      "claim": "Vanta sells mainly to businesses (trusted by 20,000 businesses)",
+      "source_url": "https://www.vanta.com"
+     },
+     {
+      "quote": "Vanta named a Leader in The Forrester Wave™: Governance, Risk, and Compliance Platforms, Q2 2026",
+      "claim": "Vanta is operating independently",
+      "source_url": "https://www.vanta.com"
+     }
+    ],
+    "domain": "vanta.com",
+    "sells_to": "businesses",
+    "verdict": "unverifiable",
+    "reasoning": "Vanta is an operating B2B compliance automation platform (domain: vanta.com). However, its job board is not hosted on Greenhouse, Ashby, or Lever, and the exact count of open sales roles could not be verified via these standard ATS providers. Therefore, the open sales roles count is null and the verdict is unverifiable.",
+    "status": "operating"
+   },
+   "audit": {
+    "claims": 3,
+    "supported": 3,
+    "details": [
+     {
+      "source_url": "https://www.vanta.com",
+      "quote": "SOC 2, HIPAA, ISO 27001, PCI, and GDPR Compliance Platform Products Platform Compliance Get compliant quickly and painlessly with automation.",
+      "claim": "Vanta's domain is vanta.com",
+      "audit": "supported"
+     },
+     {
+      "quote": "Trusted by 20,000 businesses from startup to enterprise",
+      "claim": "Vanta sells mainly to businesses (trusted by 20,000 businesses)",
+      "source_url": "https://www.vanta.com",
+      "audit": "supported"
+     },
+     {
+      "quote": "Vanta named a Leader in The Forrester Wave™: Governance, Risk, and Compliance Platforms, Q2 2026",
+      "claim": "Vanta is operating independently",
+      "source_url": "https://www.vanta.com",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 9,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Vanta compliance automation"
+     },
+     "error": false,
+     "chars": 355
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Vanta jobs greenhouse ashby lever"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "site:vanta.com careers"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://www.vanta.com"
+     },
+     "error": false,
+     "chars": 12132
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Vanta careers jobs Greenhouse Ashby Lever"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "site:boards.greenhouse.io/vanta"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "site:jobs.lever.co/vanta"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "site:jobs.ashbyhq.com/vanta"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "open_sales_roles": null,
+      "what_they_do": "Compliance automation and trust management platform helping businesses get and stay compliant with frameworks like SOC 2, ISO 27001, HIPAA, and GDPR.",
+      "claims": [
+       {
+        "source_url": "https://www.vanta.com",
+        "quote": "SOC 2, HIPAA, ISO 27001, PCI, and GDPR Compliance Platform Products Platform Compliance Get compliant quickly and painlessly with automation.",
+        "claim": "Vanta's domain is vanta.com"
+       },
+       {
+        "quote": "Trusted by 20,000 businesses from startup to enterprise",
+        "claim": "Vanta sells mainly to businesses (trusted by 20,000 businesses)",
+        "source_url": "https://www.vanta.com"
+       },
+       {
+        "quote": "Vanta named a Leader in The Forrester Wave™: Governance, Risk, and Compliance Platforms, Q2 2026",
+        "claim": "Vanta is operating independently",
+        "source_url": "https://www.vanta.com"
+       }
+      ],
+      "domain": "vanta.com",
+      "sells_to": "businesses",
+      "verdict": "unverifiable",
+      "reasoning": "Vanta is an operating B2B compliance automation platform (domain: vanta.com). However, its job board is not hosted on Greenhouse, Ashby, or Lever, and the exact count of open sales roles could not be verified via these standard ATS providers. Therefore, the open sales roles count is null and the verdict is unverifiable.",
+      "status": "operating"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 22243,
+    "cache_read": 0,
+    "output": 537
+   },
+   "cost_usd": 0.008015399999999999,
+   "seconds": 27.55,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": false,
+    "wrong": [
+     "verdict",
+     "open_sales_roles"
+    ]
+   }
+  },
+  {
+   "company": "Intercom",
+   "trace_id": "b7872c3846ce4e3fb999e8c5158f5543",
+   "brief": {
+    "reasoning": "Intercom is an operating B2B SaaS company providing AI and human customer service solutions. It maintains a large team of sales professionals with numerous open sales roles (such as Account Executives and Business Development Representatives) listed on its job board.",
+    "verdict": "qualified",
+    "open_sales_roles": 30,
+    "sells_to": "businesses",
+    "domain": "intercom.com",
+    "claims": [
+     {
+      "quote": "Intercom | A complete system for human and AI customer service",
+      "claim": "Intercom provides a customer service and helpdesk platform for businesses.",
+      "source_url": "https://www.intercom.com"
+     },
+     {
+      "claim": "Intercom sells mainly to businesses (B2B SaaS platform).",
+      "quote": "The world's most AI-forward companies run on Intercom",
+      "source_url": "https://www.intercom.com"
+     },
+     {
+      "source_url": "https://www.intercom.com",
+      "quote": "Intercom | A complete system for human and AI customer service",
+      "claim": "Intercom is operating independently."
+     },
+     {
+      "claim": "Intercom has open sales roles such as Account Executive and Business Development Representative.",
+      "quote": "{\"title\": \"Account Executive, Commercial\", \"location\": \"San Francisco, California\"}",
+      "source_url": "https://boards-api.greenhouse.io/v1/boards/intercom/jobs"
+     }
+    ],
+    "what_they_do": "Provides an AI-powered customer service helpdesk and messaging platform for businesses.",
+    "status": "operating"
+   },
+   "audit": {
+    "claims": 4,
+    "supported": 3,
+    "details": [
+     {
+      "quote": "Intercom | A complete system for human and AI customer service",
+      "claim": "Intercom provides a customer service and helpdesk platform for businesses.",
+      "source_url": "https://www.intercom.com",
+      "audit": "supported"
+     },
+     {
+      "claim": "Intercom sells mainly to businesses (B2B SaaS platform).",
+      "quote": "The world's most AI-forward companies run on Intercom",
+      "source_url": "https://www.intercom.com",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://www.intercom.com",
+      "quote": "Intercom | A complete system for human and AI customer service",
+      "claim": "Intercom is operating independently.",
+      "audit": "supported"
+     },
+     {
+      "claim": "Intercom has open sales roles such as Account Executive and Business Development Representative.",
+      "quote": "{\"title\": \"Account Executive, Commercial\", \"location\": \"San Francisco, California\"}",
+      "source_url": "https://boards-api.greenhouse.io/v1/boards/intercom/jobs",
+      "audit": "not_found"
+     }
+    ]
+   },
+   "turns": 4,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Intercom customer service chat company website"
+     },
+     "error": false,
+     "chars": 566
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://www.intercom.com"
+     },
+     "error": false,
+     "chars": 10763
+    },
+    {
+     "tool": "list_open_jobs",
+     "input": {
+      "board": "intercom",
+      "provider": "greenhouse"
+     },
+     "error": false,
+     "chars": 13777
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "reasoning": "Intercom is an operating B2B SaaS company providing AI and human customer service solutions. It maintains a large team of sales professionals with numerous open sales roles (such as Account Executives and Business Development Representatives) listed on its job board.",
+      "verdict": "qualified",
+      "open_sales_roles": 30,
+      "sells_to": "businesses",
+      "domain": "intercom.com",
+      "claims": [
+       {
+        "quote": "Intercom | A complete system for human and AI customer service",
+        "claim": "Intercom provides a customer service and helpdesk platform for businesses.",
+        "source_url": "https://www.intercom.com"
+       },
+       {
+        "claim": "Intercom sells mainly to businesses (B2B SaaS platform).",
+        "quote": "The world's most AI-forward companies run on Intercom",
+        "source_url": "https://www.intercom.com"
+       },
+       {
+        "source_url": "https://www.intercom.com",
+        "quote": "Intercom | A complete system for human and AI customer service",
+        "claim": "Intercom is operating independently."
+       },
+       {
+        "claim": "Intercom has open sales roles such as Account Executive and Business Development Representative.",
+        "quote": "{\"title\": \"Account Executive, Commercial\", \"location\": \"San Francisco, California\"}",
+        "source_url": "https://boards-api.greenhouse.io/v1/boards/intercom/jobs"
+       }
+      ],
+      "what_they_do": "Provides an AI-powered customer service helpdesk and messaging platform for businesses.",
+      "status": "operating"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 11570,
+    "cache_read": 0,
+    "output": 415
+   },
+   "cost_usd": 0.0045085,
+   "seconds": 9.59,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": false,
+    "wrong": [
+     "status",
+     "verdict"
+    ]
+   }
+  },
+  {
+   "company": "PostHog",
+   "trace_id": "17c06a112d4f496fb7615f82e65c1d92",
+   "brief": {
+    "claims": [
+     {
+      "quote": "PostHog – Your product’s context layer",
+      "claim": "PostHog website domain is posthog.com",
+      "source_url": "https://posthog.com"
+     },
+     {
+      "quote": "Join 500,000+ teams already shipping with PostHog.",
+      "source_url": "https://posthog.com",
+      "claim": "PostHog sells mainly to businesses (B2B SaaS product analytics, feature flags, session replay, error tracking, etc. used by software teams)"
+     },
+     {
+      "claim": "PostHog operates independently",
+      "source_url": "https://posthog.com/careers",
+      "quote": "We're here to take a small(ish) company to IPO, and beyond."
+     },
+     {
+      "source_url": "https://posthog.com/careers",
+      "quote": "New Business Sales Product-Led Sales East Product-Led Sales West",
+      "claim": "No matching open sales roles (\"account executive\", \"account manager\", \"sales development\", \"business development representative\", \"BDR\", \"SDR\", \"sales manager\", \"head of sales\") were found in the job categories listed on their careers page (which lists categories like New Business Sales, Product-Led Sales East, Product-Led Sales West, but no specific job listings matching those exact terms without a confirmed active role posting)."
+     }
+    ],
+    "sells_to": "businesses",
+    "domain": "posthog.com",
+    "what_they_do": "Product analytics, session replay, error tracking, feature flags, and experimentation platform for software engineering and product teams.",
+    "verdict": "unverifiable",
+    "status": "operating",
+    "reasoning": "PostHog is an operating independent B2B product analytics and developer tools company. Although their careers page mentions sales-related teams like 'New Business Sales' and 'Product-Led Sales', there are no specific open job postings matching the required sales roles ('account executive', 'account manager', 'sales development', 'business development representative', 'BDR', 'SDR', 'sales manager', 'head of sales') with an explicit count available. Thus, the open sales roles count is null/unverifiable, making the verdict unverifiable.",
+    "open_sales_roles": null
+   },
+   "audit": {
+    "claims": 4,
+    "supported": 3,
+    "details": [
+     {
+      "quote": "PostHog – Your product’s context layer",
+      "claim": "PostHog website domain is posthog.com",
+      "source_url": "https://posthog.com",
+      "audit": "supported"
+     },
+     {
+      "quote": "Join 500,000+ teams already shipping with PostHog.",
+      "source_url": "https://posthog.com",
+      "claim": "PostHog sells mainly to businesses (B2B SaaS product analytics, feature flags, session replay, error tracking, etc. used by software teams)",
+      "audit": "supported"
+     },
+     {
+      "claim": "PostHog operates independently",
+      "source_url": "https://posthog.com/careers",
+      "quote": "We're here to take a small(ish) company to IPO, and beyond.",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://posthog.com/careers",
+      "quote": "New Business Sales Product-Led Sales East Product-Led Sales West",
+      "claim": "No matching open sales roles (\"account executive\", \"account manager\", \"sales development\", \"business development representative\", \"BDR\", \"SDR\", \"sales manager\", \"head of sales\") were found in the job categories listed on their careers page (which lists categories like New Business Sales, Product-Led Sales East, Product-Led Sales West, but no specific job listings matching those exact terms without a confirmed active role posting).",
+      "audit": "not_found"
+     }
+    ]
+   },
+   "turns": 12,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "PostHog"
+     },
+     "error": false,
+     "chars": 2157
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://posthog.com"
+     },
+     "error": false,
+     "chars": 12162
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "site:posthog.com careers jobs"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "PostHog careers open roles green house ashby lever"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://posthog.com/careers"
+     },
+     "error": false,
+     "chars": 12106
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "site:posthog.com/jobs OR site:posthog.com/careers/roles"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://posthog.com/handbook/people/hiring/open-roles"
+     },
+     "error": true,
+     "chars": 67
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "site:posthog.com/handbook open roles OR jobs OR hiring"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "site:news.ycombinator.com \"PostHog\" \"sales\""
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "\"PostHog\" \"New Business Sales\" OR \"Product-Led Sales\" role OR opening OR hiring"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "\"New Business Sales\" site:posthog.com/careers"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "claims": [
+       {
+        "quote": "PostHog – Your product’s context layer",
+        "claim": "PostHog website domain is posthog.com",
+        "source_url": "https://posthog.com"
+       },
+       {
+        "quote": "Join 500,000+ teams already shipping with PostHog.",
+        "source_url": "https://posthog.com",
+        "claim": "PostHog sells mainly to businesses (B2B SaaS product analytics, feature flags, session replay, error tracking, etc. used by software teams)"
+       },
+       {
+        "claim": "PostHog operates independently",
+        "source_url": "https://posthog.com/careers",
+        "quote": "We're here to take a small(ish) company to IPO, and beyond."
+       },
+       {
+        "source_url": "https://posthog.com/careers",
+        "quote": "New Business Sales Product-Led Sales East Product-Led Sales West",
+        "claim": "No matching open sales roles (\"account executive\", \"account manager\", \"sales development\", \"business development representative\", \"BDR\", \"SDR\", \"sales manager\", \"head of sales\") were found in the job categories listed on their careers page (which lists categories like New Business Sales, Product-Led Sales East, Product-Led Sales West, but no specific job listings matching those exact terms without a confirmed active role posting)."
+       }
+      ],
+      "sells_to": "businesses",
+      "domain": "posthog.com",
+      "what_they_do": "Product analytics, session replay, error tracking, feature flags, and experimentation platform for software engineering and product teams.",
+      "verdict": "unverifiable",
+      "status": "operating",
+      "reasoning": "PostHog is an operating independent B2B product analytics and developer tools company. Although their careers page mentions sales-related teams like 'New Business Sales' and 'Product-Led Sales', there are no specific open job postings matching the required sales roles ('account executive', 'account manager', 'sales development', 'business development representative', 'BDR', 'SDR', 'sales manager', 'head of sales') with an explicit count available. Thus, the open sales roles count is null/unverifiable, making the verdict unverifiable.",
+      "open_sales_roles": null
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 80989,
+    "cache_read": 53331,
+    "output": 795
+   },
+   "cost_usd": 0.01188483,
+   "seconds": 38.96,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": false,
+    "wrong": [
+     "verdict",
+     "open_sales_roles"
+    ]
+   }
+  },
+  {
+   "company": "Supabase",
+   "trace_id": "937dbe05e00842ee85c33444010e6688",
+   "brief": {
+    "reasoning": "Supabase operates independently as a Postgres development platform, sells mainly to businesses/developers (B2B), and currently has 3 open sales roles matching \"Account Executive\".",
+    "domain": "supabase.com",
+    "sells_to": "businesses",
+    "claims": [
+     {
+      "claim": "Supabase website domain is supabase.com",
+      "quote": "Supabase | The Postgres Development Platform",
+      "source_url": "https://supabase.com"
+     },
+     {
+      "source_url": "https://supabase.com",
+      "claim": "Supabase provides Postgres database and development tools for businesses and developers",
+      "quote": "Start your project with a Postgres database. Add Authentication, Data APIs, Edge Functions, Realtime Data, Storage, and Vector embeddings."
+     },
+     {
+      "claim": "Supabase status is operating independently",
+      "source_url": "https://supabase.com",
+      "quote": "© Supabase Inc — Privacy Settings"
+     },
+     {
+      "claim": "Supabase sells mainly to businesses (B2B SaaS, enterprise, developers)",
+      "quote": "Hosted Postgres B2B SaaS FinServ Healthcare Agents Switch from Firebase Switch from Neon",
+      "source_url": "https://supabase.com"
+     },
+     {
+      "source_url": "https://supabase.com",
+      "claim": "Supabase has open sales roles including Account Executive positions",
+      "quote": "Sales Account Executive (German-Speaking) Remote, EMEA Apply for position Account Executive (AU, NZ) Remote, APAC Account Executive (ASEAN) Remote, Global Apply for position"
+     }
+    ],
+    "what_they_do": "Provides an open-source Postgres development platform with database, authentication, storage, and serverless functions.",
+    "open_sales_roles": 3,
+    "verdict": "qualified",
+    "status": "operating"
+   },
+   "audit": {
+    "claims": 5,
+    "supported": 4,
+    "details": [
+     {
+      "claim": "Supabase website domain is supabase.com",
+      "quote": "Supabase | The Postgres Development Platform",
+      "source_url": "https://supabase.com",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://supabase.com",
+      "claim": "Supabase provides Postgres database and development tools for businesses and developers",
+      "quote": "Start your project with a Postgres database. Add Authentication, Data APIs, Edge Functions, Realtime Data, Storage, and Vector embeddings.",
+      "audit": "supported"
+     },
+     {
+      "claim": "Supabase status is operating independently",
+      "source_url": "https://supabase.com",
+      "quote": "© Supabase Inc — Privacy Settings",
+      "audit": "supported"
+     },
+     {
+      "claim": "Supabase sells mainly to businesses (B2B SaaS, enterprise, developers)",
+      "quote": "Hosted Postgres B2B SaaS FinServ Healthcare Agents Switch from Firebase Switch from Neon",
+      "source_url": "https://supabase.com",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://supabase.com",
+      "claim": "Supabase has open sales roles including Account Executive positions",
+      "quote": "Sales Account Executive (German-Speaking) Remote, EMEA Apply for position Account Executive (AU, NZ) Remote, APAC Account Executive (ASEAN) Remote, Global Apply for position",
+      "audit": "not_found"
+     }
+    ]
+   },
+   "turns": 5,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Supabase"
+     },
+     "error": false,
+     "chars": 2071
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://supabase.com"
+     },
+     "error": false,
+     "chars": 9279
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Supabase careers greenhouse ashby lever jobs"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://supabase.com/careers"
+     },
+     "error": false,
+     "chars": 9737
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "reasoning": "Supabase operates independently as a Postgres development platform, sells mainly to businesses/developers (B2B), and currently has 3 open sales roles matching \"Account Executive\".",
+      "domain": "supabase.com",
+      "sells_to": "businesses",
+      "claims": [
+       {
+        "claim": "Supabase website domain is supabase.com",
+        "quote": "Supabase | The Postgres Development Platform",
+        "source_url": "https://supabase.com"
+       },
+       {
+        "source_url": "https://supabase.com",
+        "claim": "Supabase provides Postgres database and development tools for businesses and developers",
+        "quote": "Start your project with a Postgres database. Add Authentication, Data APIs, Edge Functions, Realtime Data, Storage, and Vector embeddings."
+       },
+       {
+        "claim": "Supabase status is operating independently",
+        "source_url": "https://supabase.com",
+        "quote": "© Supabase Inc — Privacy Settings"
+       },
+       {
+        "claim": "Supabase sells mainly to businesses (B2B SaaS, enterprise, developers)",
+        "quote": "Hosted Postgres B2B SaaS FinServ Healthcare Agents Switch from Firebase Switch from Neon",
+        "source_url": "https://supabase.com"
+       },
+       {
+        "source_url": "https://supabase.com",
+        "claim": "Supabase has open sales roles including Account Executive positions",
+        "quote": "Sales Account Executive (German-Speaking) Remote, EMEA Apply for position Account Executive (AU, NZ) Remote, APAC Account Executive (ASEAN) Remote, Global Apply for position"
+       }
+      ],
+      "what_they_do": "Provides an open-source Postgres development platform with database, authentication, storage, and serverless functions.",
+      "open_sales_roles": 3,
+      "verdict": "qualified",
+      "status": "operating"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 15267,
+    "cache_read": 0,
+    "output": 457
+   },
+   "cost_usd": 0.0057225999999999996,
+   "seconds": 14.95,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": false,
+    "wrong": [
+     "open_sales_roles"
+    ]
+   }
+  },
+  {
+   "company": "Webflow",
+   "trace_id": "24ff2ec3d6db49979cd7fde2a9e678c7",
+   "brief": {
+    "domain": "webflow.com",
+    "what_they_do": "Website builder and agentic web platform for businesses",
+    "sells_to": "businesses",
+    "verdict": "not_qualified",
+    "claims": [
+     {
+      "claim": "Webflow operates the website webflow.com, providing website building and enterprise web development tools.",
+      "source_url": "https://webflow.com",
+      "quote": "Webflow: The agentic web platform for modern businesses"
+     },
+     {
+      "source_url": "https://webflow.com",
+      "claim": "Webflow sells mainly to businesses (modern businesses, marketing teams, enterprise).",
+      "quote": "Webflow: The agentic web platform for modern businesses"
+     },
+     {
+      "claim": "Webflow is currently operating independently.",
+      "quote": "Webflow gives every team the tools to build, manage, and grow a website that drives real revenue.",
+      "source_url": "https://webflow.com"
+     },
+     {
+      "source_url": "https://boards-api.greenhouse.io/v1/boards/webflow/jobs",
+      "quote": "{\"total_open_jobs\": 0, \"jobs\": []}",
+      "claim": "Webflow has 0 open sales roles listed on its greenhouse board."
+     }
+    ],
+    "open_sales_roles": 0,
+    "reasoning": "Webflow is an operating independent business platform that sells mainly to businesses. However, it currently has 0 open sales roles on its job board, so it is not qualified.",
+    "status": "operating"
+   },
+   "audit": {
+    "claims": 4,
+    "supported": 3,
+    "details": [
+     {
+      "claim": "Webflow operates the website webflow.com, providing website building and enterprise web development tools.",
+      "source_url": "https://webflow.com",
+      "quote": "Webflow: The agentic web platform for modern businesses",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://webflow.com",
+      "claim": "Webflow sells mainly to businesses (modern businesses, marketing teams, enterprise).",
+      "quote": "Webflow: The agentic web platform for modern businesses",
+      "audit": "supported"
+     },
+     {
+      "claim": "Webflow is currently operating independently.",
+      "quote": "Webflow gives every team the tools to build, manage, and grow a website that drives real revenue.",
+      "source_url": "https://webflow.com",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://boards-api.greenhouse.io/v1/boards/webflow/jobs",
+      "quote": "{\"total_open_jobs\": 0, \"jobs\": []}",
+      "claim": "Webflow has 0 open sales roles listed on its greenhouse board.",
+      "audit": "not_found"
+     }
+    ]
+   },
+   "turns": 5,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Webflow company site:webflow.com"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://webflow.com"
+     },
+     "error": false,
+     "chars": 12136
+    },
+    {
+     "tool": "list_open_jobs",
+     "input": {
+      "provider": "greenhouse",
+      "board": "webflow"
+     },
+     "error": false,
+     "chars": 107
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Webflow jobs greenhouse ashby lever sales"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "domain": "webflow.com",
+      "what_they_do": "Website builder and agentic web platform for businesses",
+      "sells_to": "businesses",
+      "verdict": "not_qualified",
+      "claims": [
+       {
+        "claim": "Webflow operates the website webflow.com, providing website building and enterprise web development tools.",
+        "source_url": "https://webflow.com",
+        "quote": "Webflow: The agentic web platform for modern businesses"
+       },
+       {
+        "source_url": "https://webflow.com",
+        "claim": "Webflow sells mainly to businesses (modern businesses, marketing teams, enterprise).",
+        "quote": "Webflow: The agentic web platform for modern businesses"
+       },
+       {
+        "claim": "Webflow is currently operating independently.",
+        "quote": "Webflow gives every team the tools to build, manage, and grow a website that drives real revenue.",
+        "source_url": "https://webflow.com"
+       },
+       {
+        "source_url": "https://boards-api.greenhouse.io/v1/boards/webflow/jobs",
+        "quote": "{\"total_open_jobs\": 0, \"jobs\": []}",
+        "claim": "Webflow has 0 open sales roles listed on its greenhouse board."
+       }
+      ],
+      "open_sales_roles": 0,
+      "reasoning": "Webflow is an operating independent business platform that sells mainly to businesses. However, it currently has 0 open sales roles on its job board, so it is not qualified.",
+      "status": "operating"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 11260,
+    "cache_read": 0,
+    "output": 658
+   },
+   "cost_usd": 0.005023,
+   "seconds": 16.98,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": false,
+    "wrong": [
+     "verdict",
+     "open_sales_roles"
+    ]
+   }
+  },
+  {
+   "company": "Clearbit",
+   "trace_id": "3dd9bd99959a4cb5be7e2494addc5a37",
+   "brief": {
+    "domain": "clearbit.com",
+    "verdict": "not_qualified",
+    "open_sales_roles": null,
+    "claims": [
+     {
+      "quote": "I’m thrilled to announce that HubSpot has signed an agreement to acquire Clearbit .",
+      "source_url": "https://www.hubspot.com/company-news/welcoming-clearbit-to-hubspot",
+      "claim": "Clearbit was acquired by HubSpot."
+     }
+    ],
+    "sells_to": "businesses",
+    "status": "acquired",
+    "reasoning": "Clearbit was acquired by HubSpot in late 2023. As an acquired subsidiary, it is not operating independently, making it not qualified for direct standalone sales outreach.",
+    "what_they_do": "Data enrichment and B2B data provider software."
+   },
+   "audit": {
+    "claims": 1,
+    "supported": 1,
+    "details": [
+     {
+      "quote": "I’m thrilled to announce that HubSpot has signed an agreement to acquire Clearbit .",
+      "source_url": "https://www.hubspot.com/company-news/welcoming-clearbit-to-hubspot",
+      "claim": "Clearbit was acquired by HubSpot.",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 3,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Clearbit"
+     },
+     "error": false,
+     "chars": 2015
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://www.hubspot.com/company-news/welcoming-clearbit-to-hubspot"
+     },
+     "error": false,
+     "chars": 8128
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "domain": "clearbit.com",
+      "verdict": "not_qualified",
+      "open_sales_roles": null,
+      "claims": [
+       {
+        "quote": "I’m thrilled to announce that HubSpot has signed an agreement to acquire Clearbit .",
+        "source_url": "https://www.hubspot.com/company-news/welcoming-clearbit-to-hubspot",
+        "claim": "Clearbit was acquired by HubSpot."
+       }
+      ],
+      "sells_to": "businesses",
+      "status": "acquired",
+      "reasoning": "Clearbit was acquired by HubSpot in late 2023. As an acquired subsidiary, it is not operating independently, making it not qualified for direct standalone sales outreach.",
+      "what_they_do": "Data enrichment and B2B data provider software."
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 5749,
+    "cache_read": 0,
+    "output": 233
+   },
+   "cost_usd": 0.0023071999999999997,
+   "seconds": 6.1,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  }
+ ]
+}

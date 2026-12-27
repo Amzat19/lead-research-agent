@@ -1,0 +1,898 @@
+{
+ "release": "v2",
+ "model": "gemini-3.5-flash-lite",
+ "thinking": "low",
+ "summary": {
+  "leads": 6,
+  "crashed": 0,
+  "correct": 5,
+  "claims": 21,
+  "claims_supported": 16,
+  "tool_calls": 24,
+  "tool_errors": 1,
+  "model_calls": 17,
+  "tokens": 40595,
+  "cost_usd": 0.0166,
+  "median_seconds": 8.4,
+  "max_seconds": 12.5
+ },
+ "expected": {
+  "Vanta": {
+   "domains": [
+    "vanta.com"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "vanta"
+   ],
+   "open_sales_roles": 13,
+   "verdict": "qualified"
+  },
+  "Intercom": {
+   "domains": [
+    "intercom.com",
+    "fin.ai"
+   ],
+   "sells_to": "businesses",
+   "status": "acquired",
+   "board": null,
+   "open_sales_roles": null,
+   "verdict": "not_qualified"
+  },
+  "PostHog": {
+   "domains": [
+    "posthog.com"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "posthog"
+   ],
+   "open_sales_roles": 0,
+   "verdict": "not_qualified"
+  },
+  "Supabase": {
+   "domains": [
+    "supabase.com"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "supabase"
+   ],
+   "open_sales_roles": 4,
+   "verdict": "qualified"
+  },
+  "Webflow": {
+   "domains": [
+    "webflow.com"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "webflow"
+   ],
+   "open_sales_roles": 5,
+   "verdict": "qualified"
+  },
+  "Clearbit": {
+   "domains": [
+    "clearbit.com",
+    "hubspot.com"
+   ],
+   "sells_to": "businesses",
+   "status": "acquired",
+   "board": null,
+   "open_sales_roles": null,
+   "verdict": "not_qualified"
+  }
+ },
+ "results": [
+  {
+   "company": "Vanta",
+   "trace_id": "11f7619a2546498e88133701b63798f2",
+   "brief": {
+    "domain": "vanta.com",
+    "reasoning": "Vanta is an operating B2B compliance automation platform with multiple open sales roles.",
+    "claims": [
+     {
+      "source_url": "https://www.vanta.com/",
+      "quote": "https://vanta.com",
+      "claim": "Vanta's domain is vanta.com"
+     },
+     {
+      "claim": "Vanta sells to businesses",
+      "source_url": "https://www.vanta.com/",
+      "quote": "Trusted by 20,000 businesses from startup to enterprise"
+     },
+     {
+      "claim": "Vanta is operating independently",
+      "source_url": "https://www.vanta.com/",
+      "quote": "Vanta named a Leader in The Forrester Wave™: Governance, Risk, and Compliance Platforms, Q2 2026"
+     },
+     {
+      "quote": "\"sales_role_count\": 13",
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/vanta",
+      "claim": "Vanta has 13 open sales roles"
+     }
+    ],
+    "verdict": "qualified",
+    "sells_to": "businesses",
+    "what_they_do": "Compliance automation platform",
+    "open_sales_roles": 13,
+    "status": "operating"
+   },
+   "audit": {
+    "claims": 4,
+    "supported": 3,
+    "details": [
+     {
+      "source_url": "https://www.vanta.com/",
+      "quote": "https://vanta.com",
+      "claim": "Vanta's domain is vanta.com",
+      "audit": "supported"
+     },
+     {
+      "claim": "Vanta sells to businesses",
+      "source_url": "https://www.vanta.com/",
+      "quote": "Trusted by 20,000 businesses from startup to enterprise",
+      "audit": "supported"
+     },
+     {
+      "claim": "Vanta is operating independently",
+      "source_url": "https://www.vanta.com/",
+      "quote": "Vanta named a Leader in The Forrester Wave™: Governance, Risk, and Compliance Platforms, Q2 2026",
+      "audit": "supported"
+     },
+     {
+      "quote": "\"sales_role_count\": 13",
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/vanta",
+      "claim": "Vanta has 13 open sales roles",
+      "audit": "not_found"
+     }
+    ]
+   },
+   "turns": 3,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Vanta acquired"
+     },
+     "error": false,
+     "chars": 2894
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "vanta"
+     },
+     "error": false,
+     "chars": 726
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://vanta.com"
+     },
+     "error": false,
+     "chars": 12171
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "domain": "vanta.com",
+      "reasoning": "Vanta is an operating B2B compliance automation platform with multiple open sales roles.",
+      "claims": [
+       {
+        "source_url": "https://www.vanta.com/",
+        "quote": "https://vanta.com",
+        "claim": "Vanta's domain is vanta.com"
+       },
+       {
+        "claim": "Vanta sells to businesses",
+        "source_url": "https://www.vanta.com/",
+        "quote": "Trusted by 20,000 businesses from startup to enterprise"
+       },
+       {
+        "claim": "Vanta is operating independently",
+        "source_url": "https://www.vanta.com/",
+        "quote": "Vanta named a Leader in The Forrester Wave™: Governance, Risk, and Compliance Platforms, Q2 2026"
+       },
+       {
+        "quote": "\"sales_role_count\": 13",
+        "source_url": "https://api.ashbyhq.com/posting-api/job-board/vanta",
+        "claim": "Vanta has 13 open sales roles"
+       }
+      ],
+      "verdict": "qualified",
+      "sells_to": "businesses",
+      "what_they_do": "Compliance automation platform",
+      "open_sales_roles": 13,
+      "status": "operating"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 8065,
+    "cache_read": 0,
+    "output": 346
+   },
+   "cost_usd": 0.0032845,
+   "seconds": 8.8,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "Intercom",
+   "trace_id": "10e9c845733144b89db4c1fec8c3fea6",
+   "brief": {
+    "domain": "intercom.com",
+    "status": "operating",
+    "what_they_do": "Provides an AI-powered customer service helpdesk and support platform.",
+    "verdict": "qualified",
+    "reasoning": "Intercom is an operating B2B customer service software company with a website at intercom.com, and it currently has 31 open sales positions.",
+    "claims": [
+     {
+      "quote": "Intercom | A complete system for human and AI customer service",
+      "source_url": "https://www.intercom.com",
+      "claim": "Intercom is a complete system for human and AI customer service"
+     },
+     {
+      "source_url": "https://www.intercom.com",
+      "claim": "Intercom sells mainly to businesses (B2B customer service and helpdesk platform)",
+      "quote": "The world's most AI-forward companies run on Intercom"
+     },
+     {
+      "quote": "Intercom | A complete system for human and AI customer service",
+      "source_url": "https://www.intercom.com",
+      "claim": "Intercom is operating independently"
+     },
+     {
+      "claim": "Intercom has 31 open sales roles",
+      "quote": "\"sales_role_count\": 31",
+      "source_url": "https://boards-api.greenhouse.io/v1/boards/intercom/jobs"
+     }
+    ],
+    "open_sales_roles": 31,
+    "sells_to": "businesses"
+   },
+   "audit": {
+    "claims": 4,
+    "supported": 3,
+    "details": [
+     {
+      "quote": "Intercom | A complete system for human and AI customer service",
+      "source_url": "https://www.intercom.com",
+      "claim": "Intercom is a complete system for human and AI customer service",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://www.intercom.com",
+      "claim": "Intercom sells mainly to businesses (B2B customer service and helpdesk platform)",
+      "quote": "The world's most AI-forward companies run on Intercom",
+      "audit": "supported"
+     },
+     {
+      "quote": "Intercom | A complete system for human and AI customer service",
+      "source_url": "https://www.intercom.com",
+      "claim": "Intercom is operating independently",
+      "audit": "supported"
+     },
+     {
+      "claim": "Intercom has 31 open sales roles",
+      "quote": "\"sales_role_count\": 31",
+      "source_url": "https://boards-api.greenhouse.io/v1/boards/intercom/jobs",
+      "audit": "not_found"
+     }
+    ]
+   },
+   "turns": 3,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Intercom acquired"
+     },
+     "error": false,
+     "chars": 1157
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "intercom"
+     },
+     "error": false,
+     "chars": 1403
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://www.intercom.com"
+     },
+     "error": false,
+     "chars": 11993
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "domain": "intercom.com",
+      "status": "operating",
+      "what_they_do": "Provides an AI-powered customer service helpdesk and support platform.",
+      "verdict": "qualified",
+      "reasoning": "Intercom is an operating B2B customer service software company with a website at intercom.com, and it currently has 31 open sales positions.",
+      "claims": [
+       {
+        "quote": "Intercom | A complete system for human and AI customer service",
+        "source_url": "https://www.intercom.com",
+        "claim": "Intercom is a complete system for human and AI customer service"
+       },
+       {
+        "source_url": "https://www.intercom.com",
+        "claim": "Intercom sells mainly to businesses (B2B customer service and helpdesk platform)",
+        "quote": "The world's most AI-forward companies run on Intercom"
+       },
+       {
+        "quote": "Intercom | A complete system for human and AI customer service",
+        "source_url": "https://www.intercom.com",
+        "claim": "Intercom is operating independently"
+       },
+       {
+        "claim": "Intercom has 31 open sales roles",
+        "quote": "\"sales_role_count\": 31",
+        "source_url": "https://boards-api.greenhouse.io/v1/boards/intercom/jobs"
+       }
+      ],
+      "open_sales_roles": 31,
+      "sells_to": "businesses"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 6908,
+    "cache_read": 0,
+    "output": 374
+   },
+   "cost_usd": 0.0030074,
+   "seconds": 8.19,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": false,
+    "wrong": [
+     "status",
+     "verdict"
+    ]
+   }
+  },
+  {
+   "company": "PostHog",
+   "trace_id": "bb83487546524ee19610c4b0177df516",
+   "brief": {
+    "what_they_do": "Product analytics and engineering tools for software teams",
+    "domain": "posthog.com",
+    "status": "operating",
+    "reasoning": "PostHog provides product analytics and related tools mainly to businesses and operates independently, but currently has no open sales roles.",
+    "sells_to": "businesses",
+    "open_sales_roles": 0,
+    "verdict": "not_qualified",
+    "claims": [
+     {
+      "quote": "PostHog ingests and stores your analytics, errors, replays, and business data so you and your agents can query and act on it.",
+      "source_url": "https://posthog.com",
+      "claim": "PostHog ingests and stores your analytics, errors, replays, and business data so you and your agents can query and act on it."
+     },
+     {
+      "claim": "PostHog sells mainly to businesses.",
+      "source_url": "https://posthog.com",
+      "quote": "Join 500,000+ teams already shipping with PostHog."
+     },
+     {
+      "source_url": "https://posthog.com",
+      "quote": "PostHog US + EU · open 24 hours",
+      "claim": "PostHog operates independently."
+     },
+     {
+      "quote": "\"sales_role_count\": 0",
+      "claim": "PostHog has 0 open sales roles.",
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/posthog"
+     }
+    ]
+   },
+   "audit": {
+    "claims": 4,
+    "supported": 3,
+    "details": [
+     {
+      "quote": "PostHog ingests and stores your analytics, errors, replays, and business data so you and your agents can query and act on it.",
+      "source_url": "https://posthog.com",
+      "claim": "PostHog ingests and stores your analytics, errors, replays, and business data so you and your agents can query and act on it.",
+      "audit": "supported"
+     },
+     {
+      "claim": "PostHog sells mainly to businesses.",
+      "source_url": "https://posthog.com",
+      "quote": "Join 500,000+ teams already shipping with PostHog.",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://posthog.com",
+      "quote": "PostHog US + EU · open 24 hours",
+      "claim": "PostHog operates independently.",
+      "audit": "supported"
+     },
+     {
+      "quote": "\"sales_role_count\": 0",
+      "claim": "PostHog has 0 open sales roles.",
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/posthog",
+      "audit": "not_found"
+     }
+    ]
+   },
+   "turns": 3,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "PostHog acquired"
+     },
+     "error": false,
+     "chars": 1822
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "posthog"
+     },
+     "error": false,
+     "chars": 193
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://posthog.com"
+     },
+     "error": false,
+     "chars": 12202
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "what_they_do": "Product analytics and engineering tools for software teams",
+      "domain": "posthog.com",
+      "status": "operating",
+      "reasoning": "PostHog provides product analytics and related tools mainly to businesses and operates independently, but currently has no open sales roles.",
+      "sells_to": "businesses",
+      "open_sales_roles": 0,
+      "verdict": "not_qualified",
+      "claims": [
+       {
+        "quote": "PostHog ingests and stores your analytics, errors, replays, and business data so you and your agents can query and act on it.",
+        "source_url": "https://posthog.com",
+        "claim": "PostHog ingests and stores your analytics, errors, replays, and business data so you and your agents can query and act on it."
+       },
+       {
+        "claim": "PostHog sells mainly to businesses.",
+        "source_url": "https://posthog.com",
+        "quote": "Join 500,000+ teams already shipping with PostHog."
+       },
+       {
+        "source_url": "https://posthog.com",
+        "quote": "PostHog US + EU · open 24 hours",
+        "claim": "PostHog operates independently."
+       },
+       {
+        "quote": "\"sales_role_count\": 0",
+        "claim": "PostHog has 0 open sales roles.",
+        "source_url": "https://api.ashbyhq.com/posting-api/job-board/posthog"
+       }
+      ]
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 8455,
+    "cache_read": 0,
+    "output": 390
+   },
+   "cost_usd": 0.0035115,
+   "seconds": 7.83,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "Supabase",
+   "trace_id": "00dc0f67f439468383ce78e6522dbaac",
+   "brief": {
+    "what_they_do": "Provides an open source Postgres development platform including database, authentication, storage, and edge functions.",
+    "verdict": "qualified",
+    "sells_to": "businesses",
+    "domain": "supabase.com",
+    "claims": [
+     {
+      "claim": "Supabase domain is supabase.com",
+      "source_url": "https://supabase.com",
+      "quote": "Supabase | The Postgres Development Platform"
+     },
+     {
+      "source_url": "https://supabase.com",
+      "quote": "© Supabase Inc — Privacy Settings",
+      "claim": "Supabase is operating independently"
+     },
+     {
+      "source_url": "https://supabase.com",
+      "quote": "B2B SaaS",
+      "claim": "Supabase sells to businesses (B2B SaaS)"
+     },
+     {
+      "quote": "\"sales_role_count\": 4",
+      "claim": "Supabase has 4 open sales roles",
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/supabase"
+     }
+    ],
+    "reasoning": "Supabase is an operating company providing a Postgres development platform mainly to businesses, and currently has 4 open sales roles.",
+    "open_sales_roles": 4,
+    "status": "operating"
+   },
+   "audit": {
+    "claims": 4,
+    "supported": 3,
+    "details": [
+     {
+      "claim": "Supabase domain is supabase.com",
+      "source_url": "https://supabase.com",
+      "quote": "Supabase | The Postgres Development Platform",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://supabase.com",
+      "quote": "© Supabase Inc — Privacy Settings",
+      "claim": "Supabase is operating independently",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://supabase.com",
+      "quote": "B2B SaaS",
+      "claim": "Supabase sells to businesses (B2B SaaS)",
+      "audit": "supported"
+     },
+     {
+      "quote": "\"sales_role_count\": 4",
+      "claim": "Supabase has 4 open sales roles",
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/supabase",
+      "audit": "not_found"
+     }
+    ]
+   },
+   "turns": 2,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Supabase acquired"
+     },
+     "error": false,
+     "chars": 1925
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "supabase"
+     },
+     "error": false,
+     "chars": 326
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://supabase.com"
+     },
+     "error": false,
+     "chars": 9320
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "what_they_do": "Provides an open source Postgres development platform including database, authentication, storage, and edge functions.",
+      "verdict": "qualified",
+      "sells_to": "businesses",
+      "domain": "supabase.com",
+      "claims": [
+       {
+        "claim": "Supabase domain is supabase.com",
+        "source_url": "https://supabase.com",
+        "quote": "Supabase | The Postgres Development Platform"
+       },
+       {
+        "source_url": "https://supabase.com",
+        "quote": "© Supabase Inc — Privacy Settings",
+        "claim": "Supabase is operating independently"
+       },
+       {
+        "source_url": "https://supabase.com",
+        "quote": "B2B SaaS",
+        "claim": "Supabase sells to businesses (B2B SaaS)"
+       },
+       {
+        "quote": "\"sales_role_count\": 4",
+        "claim": "Supabase has 4 open sales roles",
+        "source_url": "https://api.ashbyhq.com/posting-api/job-board/supabase"
+       }
+      ],
+      "reasoning": "Supabase is an operating company providing a Postgres development platform mainly to businesses, and currently has 4 open sales roles.",
+      "open_sales_roles": 4,
+      "status": "operating"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 4789,
+    "cache_read": 0,
+    "output": 325
+   },
+   "cost_usd": 0.0022492,
+   "seconds": 5.07,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "Webflow",
+   "trace_id": "82545716d7c24e668591daaaa5696dce",
+   "brief": {
+    "reasoning": "Webflow is an operating company providing a visual website building platform, primarily serving businesses and marketing teams. It operates independently and has 5 open sales roles listed on its Ashby job board.",
+    "verdict": "qualified",
+    "status": "operating",
+    "claims": [
+     {
+      "quote": "Webflow: The agentic web platform for modern businesses",
+      "claim": "Webflow is an operating website platform company",
+      "source_url": "https://webflow.com"
+     },
+     {
+      "quote": "Webflow gives every team the tools to build, manage, and grow a website that drives real revenue.",
+      "source_url": "https://webflow.com",
+      "claim": "Webflow sells to businesses as a web platform for modern businesses and marketing teams"
+     },
+     {
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/webflow",
+      "claim": "Webflow currently has 5 open sales roles on its Ashby job board",
+      "quote": "\"sales_role_count\": 5"
+     }
+    ],
+    "open_sales_roles": 5,
+    "domain": "webflow.com",
+    "sells_to": "businesses",
+    "what_they_do": "Visual web design, development, and hosting platform for businesses and teams to build and manage websites."
+   },
+   "audit": {
+    "claims": 3,
+    "supported": 2,
+    "details": [
+     {
+      "quote": "Webflow: The agentic web platform for modern businesses",
+      "claim": "Webflow is an operating website platform company",
+      "source_url": "https://webflow.com",
+      "audit": "supported"
+     },
+     {
+      "quote": "Webflow gives every team the tools to build, manage, and grow a website that drives real revenue.",
+      "source_url": "https://webflow.com",
+      "claim": "Webflow sells to businesses as a web platform for modern businesses and marketing teams",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/webflow",
+      "claim": "Webflow currently has 5 open sales roles on its Ashby job board",
+      "quote": "\"sales_role_count\": 5",
+      "audit": "not_found"
+     }
+    ]
+   },
+   "turns": 3,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Webflow acquired"
+     },
+     "error": false,
+     "chars": 613
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "webflow"
+     },
+     "error": false,
+     "chars": 543
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://webflow.com"
+     },
+     "error": false,
+     "chars": 12176
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "reasoning": "Webflow is an operating company providing a visual website building platform, primarily serving businesses and marketing teams. It operates independently and has 5 open sales roles listed on its Ashby job board.",
+      "verdict": "qualified",
+      "status": "operating",
+      "claims": [
+       {
+        "quote": "Webflow: The agentic web platform for modern businesses",
+        "claim": "Webflow is an operating website platform company",
+        "source_url": "https://webflow.com"
+       },
+       {
+        "quote": "Webflow gives every team the tools to build, manage, and grow a website that drives real revenue.",
+        "source_url": "https://webflow.com",
+        "claim": "Webflow sells to businesses as a web platform for modern businesses and marketing teams"
+       },
+       {
+        "source_url": "https://api.ashbyhq.com/posting-api/job-board/webflow",
+        "claim": "Webflow currently has 5 open sales roles on its Ashby job board",
+        "quote": "\"sales_role_count\": 5"
+       }
+      ],
+      "open_sales_roles": 5,
+      "domain": "webflow.com",
+      "sells_to": "businesses",
+      "what_they_do": "Visual web design, development, and hosting platform for businesses and teams to build and manage websites."
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 6082,
+    "cache_read": 0,
+    "output": 343
+   },
+   "cost_usd": 0.0026820999999999998,
+   "seconds": 8.56,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "Clearbit",
+   "trace_id": "18cb91ad65b543b0a107fe0c189274d5",
+   "brief": {
+    "reasoning": "Clearbit was acquired by HubSpot in late 2023 and operates as part of HubSpot rather than independently, making it not qualified.",
+    "open_sales_roles": null,
+    "sells_to": "businesses",
+    "claims": [
+     {
+      "source_url": "https://clearbit.com/",
+      "quote": "Clearbit has joined HubSpot!",
+      "claim": "Clearbit has joined HubSpot"
+     },
+     {
+      "claim": "Clearbit is a B2B data provider",
+      "quote": "The best B2B data provider is now part of the best B2B customer platform!",
+      "source_url": "https://clearbit.com/"
+     }
+    ],
+    "verdict": "not_qualified",
+    "domain": "clearbit.com",
+    "what_they_do": "B2B data enrichment and intelligence provider",
+    "status": "acquired"
+   },
+   "audit": {
+    "claims": 2,
+    "supported": 2,
+    "details": [
+     {
+      "source_url": "https://clearbit.com/",
+      "quote": "Clearbit has joined HubSpot!",
+      "claim": "Clearbit has joined HubSpot",
+      "audit": "supported"
+     },
+     {
+      "claim": "Clearbit is a B2B data provider",
+      "quote": "The best B2B data provider is now part of the best B2B customer platform!",
+      "source_url": "https://clearbit.com/",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 3,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Clearbit acquired"
+     },
+     "error": false,
+     "chars": 1074
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "clearbit"
+     },
+     "error": true,
+     "chars": 65
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://clearbit.com/"
+     },
+     "error": false,
+     "chars": 2165
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "reasoning": "Clearbit was acquired by HubSpot in late 2023 and operates as part of HubSpot rather than independently, making it not qualified.",
+      "open_sales_roles": null,
+      "sells_to": "businesses",
+      "claims": [
+       {
+        "source_url": "https://clearbit.com/",
+        "quote": "Clearbit has joined HubSpot!",
+        "claim": "Clearbit has joined HubSpot"
+       },
+       {
+        "claim": "Clearbit is a B2B data provider",
+        "quote": "The best B2B data provider is now part of the best B2B customer platform!",
+        "source_url": "https://clearbit.com/"
+       }
+      ],
+      "verdict": "not_qualified",
+      "domain": "clearbit.com",
+      "what_they_do": "B2B data enrichment and intelligence provider",
+      "status": "acquired"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 4267,
+    "cache_read": 0,
+    "output": 251
+   },
+   "cost_usd": 0.0019076,
+   "seconds": 12.5,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  }
+ ]
+}

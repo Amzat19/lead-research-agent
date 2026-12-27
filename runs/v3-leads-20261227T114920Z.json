@@ -1,0 +1,1809 @@
+{
+ "release": "v3",
+ "model": "gemini-3.5-flash-lite",
+ "thinking": "low",
+ "summary": {
+  "leads": 12,
+  "crashed": 0,
+  "correct": 12,
+  "claims": 32,
+  "claims_supported": 30,
+  "tool_calls": 62,
+  "tool_errors": 9,
+  "model_calls": 49,
+  "tokens": 121713,
+  "cost_usd": 0.0435,
+  "median_seconds": 11.0,
+  "max_seconds": 25.97
+ },
+ "expected": {
+  "Mercury": {
+   "domains": [
+    "mercury.com"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "greenhouse",
+    "mercury"
+   ],
+   "open_sales_roles": 2,
+   "verdict": "qualified"
+  },
+  "Linear": {
+   "domains": [
+    "linear.app"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "linear"
+   ],
+   "open_sales_roles": 2,
+   "verdict": "qualified"
+  },
+  "Apollo": {
+   "domains": [
+    "apollo.io"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "apollo"
+   ],
+   "open_sales_roles": 2,
+   "verdict": "qualified"
+  },
+  "Ramp": {
+   "domains": [
+    "ramp.com"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "ramp"
+   ],
+   "open_sales_roles": 35,
+   "verdict": "qualified"
+  },
+  "Lattice": {
+   "domains": [
+    "lattice.com"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "greenhouse",
+    "lattice"
+   ],
+   "open_sales_roles": 3,
+   "verdict": "qualified"
+  },
+  "Close": {
+   "domains": [
+    "close.com"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "close"
+   ],
+   "open_sales_roles": 0,
+   "verdict": "not_qualified"
+  },
+  "Hex": {
+   "domains": [
+    "hex.tech"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "hex"
+   ],
+   "open_sales_roles": 6,
+   "verdict": "qualified"
+  },
+  "Notion": {
+   "domains": [
+    "notion.so",
+    "notion.com"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "notion"
+   ],
+   "open_sales_roles": 15,
+   "verdict": "qualified"
+  },
+  "Drift": {
+   "domains": [
+    "drift.com",
+    "salesloft.com"
+   ],
+   "sells_to": "businesses",
+   "status": "acquired",
+   "board": null,
+   "open_sales_roles": null,
+   "verdict": "not_qualified"
+  },
+  "InVision": {
+   "domains": [
+    "invisionapp.com"
+   ],
+   "sells_to": "businesses",
+   "status": "shut_down",
+   "board": null,
+   "open_sales_roles": null,
+   "verdict": "not_qualified"
+  },
+  "Duolingo": {
+   "domains": [
+    "duolingo.com"
+   ],
+   "sells_to": "consumers",
+   "status": "operating",
+   "board": [
+    "greenhouse",
+    "duolingo"
+   ],
+   "open_sales_roles": 0,
+   "verdict": "not_qualified"
+  },
+  "Brindlewick Analytics": {
+   "domains": [
+    null
+   ],
+   "sells_to": "unknown",
+   "status": "not_found",
+   "board": null,
+   "open_sales_roles": null,
+   "verdict": "unverifiable"
+  }
+ },
+ "results": [
+  {
+   "company": "Mercury",
+   "trace_id": "cff43567ef3c4d178fc2d4e249c08f0f",
+   "brief": {
+    "domain": "mercury.com",
+    "claims": [
+     {
+      "quote": "Online Business Banking For Startups, Small Businesses & Scaling Companies",
+      "claim": "mercury.com is the domain",
+      "source_url": "https://mercury.com"
+     },
+     {
+      "claim": "Mercury is operating independently (it acquired another company, Central)",
+      "quote": "Central has joined Mercury.",
+      "source_url": "https://centralhq.com/joining-mercury"
+     },
+     {
+      "quote": "Online Business Banking For Startups, Small Businesses & Scaling Companies",
+      "claim": "Mercury sells to businesses",
+      "source_url": "https://mercury.com"
+     },
+     {
+      "quote": "2 sales roles among 54 open jobs",
+      "claim": "Mercury has 2 open sales roles",
+      "source_url": "https://boards-api.greenhouse.io/v1/boards/mercury/jobs"
+     }
+    ],
+    "verdict": "qualified",
+    "status": "operating",
+    "what_they_do": "Online business banking and financial services for startups and companies.",
+    "open_sales_roles": 2,
+    "reasoning": "Mercury is an independent fintech company providing banking and financial services to businesses and startups. It recently acquired Central, rather than being acquired itself. It has an active job board with 2 open sales roles.",
+    "sells_to": "businesses"
+   },
+   "audit": {
+    "claims": 4,
+    "supported": 4,
+    "details": [
+     {
+      "quote": "Online Business Banking For Startups, Small Businesses & Scaling Companies",
+      "claim": "mercury.com is the domain",
+      "source_url": "https://mercury.com",
+      "audit": "supported"
+     },
+     {
+      "claim": "Mercury is operating independently (it acquired another company, Central)",
+      "quote": "Central has joined Mercury.",
+      "source_url": "https://centralhq.com/joining-mercury",
+      "audit": "supported"
+     },
+     {
+      "quote": "Online Business Banking For Startups, Small Businesses & Scaling Companies",
+      "claim": "Mercury sells to businesses",
+      "source_url": "https://mercury.com",
+      "audit": "supported"
+     },
+     {
+      "quote": "2 sales roles among 54 open jobs",
+      "claim": "Mercury has 2 open sales roles",
+      "source_url": "https://boards-api.greenhouse.io/v1/boards/mercury/jobs",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 6,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Mercury acquired"
+     },
+     "error": false,
+     "chars": 564
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "mercury"
+     },
+     "error": false,
+     "chars": 583
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://mercury.com"
+     },
+     "error": false,
+     "chars": 12195
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "status": "operating",
+      "verdict": "qualified",
+      "reasoning": "Mercury is an operating fintech company providing banking and financial services to businesses and startups. It has an active job board with 2 open sales roles.",
+      "claims": [
+       {
+        "claim": "mercury.com is the domain",
+        "quote": "Online Business Banking For Startups, Small Businesses & Scaling Companies",
+        "source_url": "https://mercury.com"
+       },
+       {
+        "claim": "Mercury is operating independently",
+        "source_url": "https://mercury.com",
+        "quote": "$1B in annualized revenue and 4+ years profitable"
+       },
+       {
+        "source_url": "https://mercury.com",
+        "quote": "Online Business Banking For Startups, Small Businesses & Scaling Companies",
+        "claim": "Mercury sells to businesses"
+       },
+       {
+        "source_url": "https://boards-api.greenhouse.io/v1/boards/mercury/jobs",
+        "claim": "Mercury has 2 open sales roles",
+        "quote": "2 sales roles among 54 open jobs"
+       }
+      ],
+      "domain": "mercury.com",
+      "sells_to": "businesses",
+      "what_they_do": "Online business banking and financial services for startups and companies.",
+      "open_sales_roles": 2
+     },
+     "error": true,
+     "chars": 279
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Mercury acquired by"
+     },
+     "error": false,
+     "chars": 649
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://centralhq.com/joining-mercury"
+     },
+     "error": false,
+     "chars": 2626
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "domain": "mercury.com",
+      "claims": [
+       {
+        "quote": "Online Business Banking For Startups, Small Businesses & Scaling Companies",
+        "claim": "mercury.com is the domain",
+        "source_url": "https://mercury.com"
+       },
+       {
+        "claim": "Mercury is operating independently (it acquired another company, Central)",
+        "quote": "Central has joined Mercury.",
+        "source_url": "https://centralhq.com/joining-mercury"
+       },
+       {
+        "quote": "Online Business Banking For Startups, Small Businesses & Scaling Companies",
+        "claim": "Mercury sells to businesses",
+        "source_url": "https://mercury.com"
+       },
+       {
+        "quote": "2 sales roles among 54 open jobs",
+        "claim": "Mercury has 2 open sales roles",
+        "source_url": "https://boards-api.greenhouse.io/v1/boards/mercury/jobs"
+       }
+      ],
+      "verdict": "qualified",
+      "status": "operating",
+      "what_they_do": "Online business banking and financial services for startups and companies.",
+      "open_sales_roles": 2,
+      "reasoning": "Mercury is an independent fintech company providing banking and financial services to businesses and startups. It recently acquired Central, rather than being acquired itself. It has an active job board with 2 open sales roles.",
+      "sells_to": "businesses"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 20009,
+    "cache_read": 4722,
+    "output": 678
+   },
+   "cost_usd": 0.00642276,
+   "seconds": 25.97,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "Linear",
+   "trace_id": "d288e8893adf4109b14c7bd531d122af",
+   "brief": {
+    "reasoning": "Linear is an independent company providing issue tracking and project management software for businesses/teams. It has 2 open sales roles currently listed on its Ashby job board.",
+    "open_sales_roles": 2,
+    "status": "operating",
+    "what_they_do": "Issue tracking and project management for software teams.",
+    "claims": [
+     {
+      "quote": "Linear – Plan, build, and review software",
+      "source_url": "https://linear.app",
+      "claim": "Linear is operating independently and provides software planning and issue tracking tools for teams."
+     },
+     {
+      "claim": "Linear sells to businesses (teams and enterprises).",
+      "quote": "Powering over 50,000 of the world’s most innovative companies",
+      "source_url": "https://linear.app"
+     },
+     {
+      "claim": "Linear has 2 open sales roles.",
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/linear",
+      "quote": "2 sales roles among 30 open jobs"
+     }
+    ],
+    "domain": "linear.app",
+    "verdict": "qualified",
+    "sells_to": "businesses"
+   },
+   "audit": {
+    "claims": 3,
+    "supported": 3,
+    "details": [
+     {
+      "quote": "Linear – Plan, build, and review software",
+      "source_url": "https://linear.app",
+      "claim": "Linear is operating independently and provides software planning and issue tracking tools for teams.",
+      "audit": "supported"
+     },
+     {
+      "claim": "Linear sells to businesses (teams and enterprises).",
+      "quote": "Powering over 50,000 of the world’s most innovative companies",
+      "source_url": "https://linear.app",
+      "audit": "supported"
+     },
+     {
+      "claim": "Linear has 2 open sales roles.",
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/linear",
+      "quote": "2 sales roles among 30 open jobs",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 2,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Linear acquired"
+     },
+     "error": false,
+     "chars": 1829
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "linear"
+     },
+     "error": false,
+     "chars": 300
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://linear.app"
+     },
+     "error": false,
+     "chars": 4995
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "reasoning": "Linear is an independent company providing issue tracking and project management software for businesses/teams. It has 2 open sales roles currently listed on its Ashby job board.",
+      "open_sales_roles": 2,
+      "status": "operating",
+      "what_they_do": "Issue tracking and project management for software teams.",
+      "claims": [
+       {
+        "quote": "Linear – Plan, build, and review software",
+        "source_url": "https://linear.app",
+        "claim": "Linear is operating independently and provides software planning and issue tracking tools for teams."
+       },
+       {
+        "claim": "Linear sells to businesses (teams and enterprises).",
+        "quote": "Powering over 50,000 of the world’s most innovative companies",
+        "source_url": "https://linear.app"
+       },
+       {
+        "claim": "Linear has 2 open sales roles.",
+        "source_url": "https://api.ashbyhq.com/posting-api/job-board/linear",
+        "quote": "2 sales roles among 30 open jobs"
+       }
+      ],
+      "domain": "linear.app",
+      "verdict": "qualified",
+      "sells_to": "businesses"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 3787,
+    "cache_read": 0,
+    "output": 310
+   },
+   "cost_usd": 0.0019111,
+   "seconds": 5.01,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "Apollo",
+   "trace_id": "217cfe5f26f64d04ac8094fc3eff95a3",
+   "brief": {
+    "claims": [
+     {
+      "claim": "apollo.io",
+      "quote": "The AI GTM System for Go-to-Market Teams | Apollo",
+      "source_url": "https://www.apollo.io"
+     },
+     {
+      "source_url": "https://news.ycombinator.com/item?id=47683673},{claim:",
+      "quote": "Apollo.io Acquires Pocus",
+      "claim": "operating independently"
+     }
+    ],
+    "verdict": "qualified",
+    "domain": "apollo.io",
+    "reasoning": "Apollo.io is operating independently as a B2B sales intelligence and go-to-market platform, with no acquisition of Apollo.io itself found, and has 2 open sales roles on its job board.",
+    "open_sales_roles": 2,
+    "status": "operating",
+    "what_they_do": "Provides an AI-powered sales intelligence, prospecting, and go-to-market platform for businesses.",
+    "sells_to": "businesses"
+   },
+   "audit": {
+    "claims": 2,
+    "supported": 1,
+    "details": [
+     {
+      "claim": "apollo.io",
+      "quote": "The AI GTM System for Go-to-Market Teams | Apollo",
+      "source_url": "https://www.apollo.io",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://news.ycombinator.com/item?id=47683673},{claim:",
+      "quote": "Apollo.io Acquires Pocus",
+      "claim": "operating independently",
+      "audit": "wrong_source"
+     }
+    ]
+   },
+   "turns": 5,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Apollo acquired"
+     },
+     "error": false,
+     "chars": 1792
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "apollo"
+     },
+     "error": false,
+     "chars": 527
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://www.apollo.io"
+     },
+     "error": false,
+     "chars": 10935
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "status": "operating",
+      "reasoning": "Apollo is an operating independent B2B sales intelligence and go-to-market platform (apollo.io) with 2 open sales roles on its public Ashby board.",
+      "verdict": "qualified",
+      "open_sales_roles": 2,
+      "what_they_do": "Provides an AI-powered sales intelligence, prospecting, and go-to-market platform for businesses.",
+      "domain": "apollo.io",
+      "claims": [
+       {
+        "source_url": "https://www.apollo.io",
+        "claim": "apollo.io",
+        "quote": "The AI GTM System for Go-to-Market Teams | Apollo"
+       },
+       {
+        "quote": "Apollo.io Acquires Pocus",
+        "claim": "operating independently",
+        "source_url": "https://news.ycombinator.com/item?id=47683673},{claim:"
+       }
+      ],
+      "sells_to": "businesses"
+     },
+     "error": true,
+     "chars": 620
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "\"Apollo.io\" acquired"
+     },
+     "error": false,
+     "chars": 292
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "claims": [
+       {
+        "claim": "apollo.io",
+        "quote": "The AI GTM System for Go-to-Market Teams | Apollo",
+        "source_url": "https://www.apollo.io"
+       },
+       {
+        "source_url": "https://news.ycombinator.com/item?id=47683673},{claim:",
+        "quote": "Apollo.io Acquires Pocus",
+        "claim": "operating independently"
+       }
+      ],
+      "verdict": "qualified",
+      "domain": "apollo.io",
+      "reasoning": "Apollo.io is operating independently as a B2B sales intelligence and go-to-market platform, with no acquisition of Apollo.io itself found, and has 2 open sales roles on its job board.",
+      "open_sales_roles": 2,
+      "status": "operating",
+      "what_they_do": "Provides an AI-powered sales intelligence, prospecting, and go-to-market platform for businesses.",
+      "sells_to": "businesses"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 16406,
+    "cache_read": 4789,
+    "output": 513
+   },
+   "cost_usd": 0.0049112700000000006,
+   "seconds": 22.97,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "Ramp",
+   "trace_id": "45f12c6e92b64c66a7e2f404962d9c35",
+   "brief": {
+    "claims": [
+     {
+      "claim": "Ramp domain is ramp.com",
+      "source_url": "https://ramp.com",
+      "quote": "Spend Management, Corporate Cards & Accounts Payable Solutions | Ramp"
+     },
+     {
+      "quote": "Ramp Business Corporation 28 West 23rd Street, Floor 2 New York, NY 10010",
+      "source_url": "https://ramp.com",
+      "claim": "Ramp operates independently"
+     },
+     {
+      "source_url": "https://ramp.com",
+      "claim": "Ramp sells to businesses",
+      "quote": "Join the 100,000 + businesses simplifying their finances with Ramp."
+     },
+     {
+      "quote": "35 sales roles among 178 open jobs",
+      "claim": "Ramp has 35 open sales roles",
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/ramp"
+     }
+    ],
+    "open_sales_roles": 35,
+    "what_they_do": "Corporate cards, expense management, and financial automation software for businesses.",
+    "verdict": "qualified",
+    "reasoning": "Ramp is an operating corporate card and spend management platform selling to businesses. It operates independently (the previous news result showed Ramp as an acquirer of Cohere.io, not an acquired company) and has 35 open sales roles on its Ashby job board, qualifying it for contact.",
+    "status": "operating",
+    "sells_to": "businesses",
+    "domain": "ramp.com"
+   },
+   "audit": {
+    "claims": 4,
+    "supported": 4,
+    "details": [
+     {
+      "claim": "Ramp domain is ramp.com",
+      "source_url": "https://ramp.com",
+      "quote": "Spend Management, Corporate Cards & Accounts Payable Solutions | Ramp",
+      "audit": "supported"
+     },
+     {
+      "quote": "Ramp Business Corporation 28 West 23rd Street, Floor 2 New York, NY 10010",
+      "source_url": "https://ramp.com",
+      "claim": "Ramp operates independently",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://ramp.com",
+      "claim": "Ramp sells to businesses",
+      "quote": "Join the 100,000 + businesses simplifying their finances with Ramp.",
+      "audit": "supported"
+     },
+     {
+      "quote": "35 sales roles among 178 open jobs",
+      "claim": "Ramp has 35 open sales roles",
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/ramp",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 5,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Ramp acquired"
+     },
+     "error": false,
+     "chars": 1974
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "ramp"
+     },
+     "error": false,
+     "chars": 1835
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://ramp.com"
+     },
+     "error": false,
+     "chars": 12186
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "verdict": "qualified",
+      "status": "operating",
+      "what_they_do": "Corporate cards, expense management, and financial automation software for businesses.",
+      "domain": "ramp.com",
+      "open_sales_roles": 35,
+      "sells_to": "businesses",
+      "claims": [
+       {
+        "quote": "Spend Management, Corporate Cards & Accounts Payable Solutions | Ramp",
+        "claim": "Ramp domain is ramp.com",
+        "source_url": "https://ramp.com"
+       },
+       {
+        "claim": "Ramp operates independently",
+        "quote": "Ramp Business Corporation 28 West 23rd Street, Floor 2 New York, NY 10010",
+        "source_url": "https://ramp.com"
+       },
+       {
+        "quote": "Join the 100,000 + businesses simplifying their finances with Ramp.",
+        "claim": "Ramp sells to businesses",
+        "source_url": "https://ramp.com"
+       },
+       {
+        "quote": "35 sales roles among 178 open jobs",
+        "claim": "Ramp has 35 open sales roles",
+        "source_url": "https://api.ashbyhq.com/posting-api/job-board/ramp"
+       }
+      ],
+      "reasoning": "Ramp is an operating corporate card and spend management platform selling to businesses. It operates independently and has 35 open sales roles on its Ashby job board, qualifying it for contact."
+     },
+     "error": true,
+     "chars": 294
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Ramp acquired by"
+     },
+     "error": false,
+     "chars": 1668
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "claims": [
+       {
+        "claim": "Ramp domain is ramp.com",
+        "source_url": "https://ramp.com",
+        "quote": "Spend Management, Corporate Cards & Accounts Payable Solutions | Ramp"
+       },
+       {
+        "quote": "Ramp Business Corporation 28 West 23rd Street, Floor 2 New York, NY 10010",
+        "source_url": "https://ramp.com",
+        "claim": "Ramp operates independently"
+       },
+       {
+        "source_url": "https://ramp.com",
+        "claim": "Ramp sells to businesses",
+        "quote": "Join the 100,000 + businesses simplifying their finances with Ramp."
+       },
+       {
+        "quote": "35 sales roles among 178 open jobs",
+        "claim": "Ramp has 35 open sales roles",
+        "source_url": "https://api.ashbyhq.com/posting-api/job-board/ramp"
+       }
+      ],
+      "open_sales_roles": 35,
+      "what_they_do": "Corporate cards, expense management, and financial automation software for businesses.",
+      "verdict": "qualified",
+      "reasoning": "Ramp is an operating corporate card and spend management platform selling to businesses. It operates independently (the previous news result showed Ramp as an acquirer of Cohere.io, not an acquired company) and has 35 open sales roles on its Ashby job board, qualifying it for contact.",
+      "status": "operating",
+      "sells_to": "businesses",
+      "domain": "ramp.com"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 18149,
+    "cache_read": 5403,
+    "output": 719
+   },
+   "cost_usd": 0.005783389999999999,
+   "seconds": 11.16,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "Lattice",
+   "trace_id": "c03d7cc2024f446792be228e3ce40214",
+   "brief": {
+    "status": "operating",
+    "verdict": "qualified",
+    "reasoning": "Lattice operates independently as an HR and performance management software platform selling to businesses (B2B). They have 3 open sales roles on their job board.",
+    "what_they_do": "Provides an HR and performance management platform that helps companies manage reviews, goals, compensation, and employee engagement.",
+    "claims": [
+     {
+      "claim": "Lattice is your team’s daily destination for work, combining the best people and AI tools to help employees grow, managers lead, and companies succeed.",
+      "source_url": "https://lattice.com",
+      "quote": "Lattice is your team’s daily destination for work, combining the best people and AI tools to help employees grow, managers lead, and companies succeed."
+     },
+     {
+      "source_url": "https://lattice.com",
+      "claim": "Join 5,000+ forward-thinking teams using Lattice’s HR and AI tools to manage people and performance — all on one trusted platform.",
+      "quote": "Join 5,000+ forward-thinking teams using Lattice’s HR and AI tools to manage people and performance — all on one trusted platform."
+     },
+     {
+      "claim": "3 sales roles among 14 open jobs",
+      "quote": "3 sales roles among 14 open jobs",
+      "source_url": "https://boards-api.greenhouse.io/v1/boards/lattice/jobs"
+     }
+    ],
+    "open_sales_roles": 3,
+    "sells_to": "businesses",
+    "domain": "lattice.com"
+   },
+   "audit": {
+    "claims": 3,
+    "supported": 3,
+    "details": [
+     {
+      "claim": "Lattice is your team’s daily destination for work, combining the best people and AI tools to help employees grow, managers lead, and companies succeed.",
+      "source_url": "https://lattice.com",
+      "quote": "Lattice is your team’s daily destination for work, combining the best people and AI tools to help employees grow, managers lead, and companies succeed.",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://lattice.com",
+      "claim": "Join 5,000+ forward-thinking teams using Lattice’s HR and AI tools to manage people and performance — all on one trusted platform.",
+      "quote": "Join 5,000+ forward-thinking teams using Lattice’s HR and AI tools to manage people and performance — all on one trusted platform.",
+      "audit": "supported"
+     },
+     {
+      "claim": "3 sales roles among 14 open jobs",
+      "quote": "3 sales roles among 14 open jobs",
+      "source_url": "https://boards-api.greenhouse.io/v1/boards/lattice/jobs",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 3,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Lattice"
+     },
+     "error": false,
+     "chars": 2460
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "lattice"
+     },
+     "error": false,
+     "chars": 344
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://lattice.com"
+     },
+     "error": false,
+     "chars": 7965
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "status": "operating",
+      "verdict": "qualified",
+      "reasoning": "Lattice operates independently as an HR and performance management software platform selling to businesses (B2B). They have 3 open sales roles on their job board.",
+      "what_they_do": "Provides an HR and performance management platform that helps companies manage reviews, goals, compensation, and employee engagement.",
+      "claims": [
+       {
+        "claim": "Lattice is your team’s daily destination for work, combining the best people and AI tools to help employees grow, managers lead, and companies succeed.",
+        "source_url": "https://lattice.com",
+        "quote": "Lattice is your team’s daily destination for work, combining the best people and AI tools to help employees grow, managers lead, and companies succeed."
+       },
+       {
+        "source_url": "https://lattice.com",
+        "claim": "Join 5,000+ forward-thinking teams using Lattice’s HR and AI tools to manage people and performance — all on one trusted platform.",
+        "quote": "Join 5,000+ forward-thinking teams using Lattice’s HR and AI tools to manage people and performance — all on one trusted platform."
+       },
+       {
+        "claim": "3 sales roles among 14 open jobs",
+        "quote": "3 sales roles among 14 open jobs",
+        "source_url": "https://boards-api.greenhouse.io/v1/boards/lattice/jobs"
+       }
+      ],
+      "open_sales_roles": 3,
+      "sells_to": "businesses",
+      "domain": "lattice.com"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 6561,
+    "cache_read": 0,
+    "output": 398
+   },
+   "cost_usd": 0.0029633000000000003,
+   "seconds": 7.0,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "Close",
+   "trace_id": "fe8a108be4154fcc9011a56d6b386ce7",
+   "brief": {
+    "claims": [
+     {
+      "quote": "The CRM That Does the Work",
+      "claim": "Close website domain is close.com",
+      "source_url": "https://close.com"
+     },
+     {
+      "quote": "11,500+ sales teams trust Close",
+      "claim": "Close is operating independently",
+      "source_url": "https://close.com"
+     },
+     {
+      "source_url": "https://close.com",
+      "quote": "11,500+ sales teams trust Close",
+      "claim": "Close sells to businesses (B2B CRM software)"
+     },
+     {
+      "claim": "Close has 0 open sales roles",
+      "quote": "0 sales roles among 1 open jobs",
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/close"
+     }
+    ],
+    "reasoning": "Close provides a CRM platform designed for businesses. The company is operating independently, but currently has no open sales roles on its job board. Therefore, it is not qualified.",
+    "what_they_do": "Provides a CRM software platform for businesses with built-in calling, email, SMS, and AI features.",
+    "status": "operating",
+    "verdict": "not_qualified",
+    "sells_to": "businesses",
+    "open_sales_roles": 0,
+    "domain": "close.com"
+   },
+   "audit": {
+    "claims": 4,
+    "supported": 4,
+    "details": [
+     {
+      "quote": "The CRM That Does the Work",
+      "claim": "Close website domain is close.com",
+      "source_url": "https://close.com",
+      "audit": "supported"
+     },
+     {
+      "quote": "11,500+ sales teams trust Close",
+      "claim": "Close is operating independently",
+      "source_url": "https://close.com",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://close.com",
+      "quote": "11,500+ sales teams trust Close",
+      "claim": "Close sells to businesses (B2B CRM software)",
+      "audit": "supported"
+     },
+     {
+      "claim": "Close has 0 open sales roles",
+      "quote": "0 sales roles among 1 open jobs",
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/close",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 3,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Close CRM"
+     },
+     "error": false,
+     "chars": 1844
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "close"
+     },
+     "error": false,
+     "chars": 237
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://close.com"
+     },
+     "error": false,
+     "chars": 12157
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "claims": [
+       {
+        "quote": "The CRM That Does the Work",
+        "claim": "Close website domain is close.com",
+        "source_url": "https://close.com"
+       },
+       {
+        "quote": "11,500+ sales teams trust Close",
+        "claim": "Close is operating independently",
+        "source_url": "https://close.com"
+       },
+       {
+        "source_url": "https://close.com",
+        "quote": "11,500+ sales teams trust Close",
+        "claim": "Close sells to businesses (B2B CRM software)"
+       },
+       {
+        "claim": "Close has 0 open sales roles",
+        "quote": "0 sales roles among 1 open jobs",
+        "source_url": "https://api.ashbyhq.com/posting-api/job-board/close"
+       }
+      ],
+      "reasoning": "Close provides a CRM platform designed for businesses. The company is operating independently, but currently has no open sales roles on its job board. Therefore, it is not qualified.",
+      "what_they_do": "Provides a CRM software platform for businesses with built-in calling, email, SMS, and AI features.",
+      "status": "operating",
+      "verdict": "not_qualified",
+      "sells_to": "businesses",
+      "open_sales_roles": 0,
+      "domain": "close.com"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 7419,
+    "cache_read": 0,
+    "output": 345
+   },
+   "cost_usd": 0.0030881999999999997,
+   "seconds": 9.42,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "Hex",
+   "trace_id": "47c4829f264a46a39de65a96f76db4bd",
+   "brief": {
+    "reasoning": "Hex (hex.tech) is an independent analytics and data platform company that sells to businesses (B2B SaaS). They have multiple open sales roles including Enterprise Account Executive and Sales Development Representative.",
+    "what_they_do": "An analytics and data platform for collaborative data notebooks, dashboards, and AI-powered insights.",
+    "status": "operating",
+    "claims": [
+     {
+      "claim": "Hex is an analytics platform for businesses and data teams.",
+      "source_url": "https://hex.tech",
+      "quote": "The Analytics platform for humans and agents"
+     },
+     {
+      "claim": "Hex operates independently.",
+      "source_url": "https://hex.tech",
+      "quote": "Announcing Hex 4.0 and a $100m fundraise building toward the agent-native future for analytics."
+     },
+     {
+      "claim": "Hex has 6 open sales roles.",
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/hex",
+      "quote": "6 sales roles among 40 open jobs"
+     }
+    ],
+    "domain": "hex.tech",
+    "sells_to": "businesses",
+    "open_sales_roles": 6,
+    "verdict": "qualified"
+   },
+   "audit": {
+    "claims": 3,
+    "supported": 3,
+    "details": [
+     {
+      "claim": "Hex is an analytics platform for businesses and data teams.",
+      "source_url": "https://hex.tech",
+      "quote": "The Analytics platform for humans and agents",
+      "audit": "supported"
+     },
+     {
+      "claim": "Hex operates independently.",
+      "source_url": "https://hex.tech",
+      "quote": "Announcing Hex 4.0 and a $100m fundraise building toward the agent-native future for analytics.",
+      "audit": "supported"
+     },
+     {
+      "claim": "Hex has 6 open sales roles.",
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/hex",
+      "quote": "6 sales roles among 40 open jobs",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 3,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Hex data acquired"
+     },
+     "error": false,
+     "chars": 1783
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "hex"
+     },
+     "error": false,
+     "chars": 428
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Hex data funding acquisition"
+     },
+     "error": false,
+     "chars": 337
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://hex.tech"
+     },
+     "error": false,
+     "chars": 12198
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "reasoning": "Hex (hex.tech) is an independent analytics and data platform company that sells to businesses (B2B SaaS). They have multiple open sales roles including Enterprise Account Executive and Sales Development Representative.",
+      "what_they_do": "An analytics and data platform for collaborative data notebooks, dashboards, and AI-powered insights.",
+      "status": "operating",
+      "claims": [
+       {
+        "claim": "Hex is an analytics platform for businesses and data teams.",
+        "source_url": "https://hex.tech",
+        "quote": "The Analytics platform for humans and agents"
+       },
+       {
+        "claim": "Hex operates independently.",
+        "source_url": "https://hex.tech",
+        "quote": "Announcing Hex 4.0 and a $100m fundraise building toward the agent-native future for analytics."
+       },
+       {
+        "claim": "Hex has 6 open sales roles.",
+        "source_url": "https://api.ashbyhq.com/posting-api/job-board/hex",
+        "quote": "6 sales roles among 40 open jobs"
+       }
+      ],
+      "domain": "hex.tech",
+      "sells_to": "businesses",
+      "open_sales_roles": 6,
+      "verdict": "qualified"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 7578,
+    "cache_read": 0,
+    "output": 343
+   },
+   "cost_usd": 0.0031309000000000003,
+   "seconds": 9.91,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "Notion",
+   "trace_id": "9fada4218cb442be93f6b0522d25b156",
+   "brief": {
+    "reasoning": "Notion is an independent company providing docs, wikis, and workspace tools mainly for businesses and teams. They have 15 open sales roles on their Ashby job board.",
+    "sells_to": "businesses",
+    "verdict": "qualified",
+    "domain": "notion.so",
+    "open_sales_roles": 15,
+    "what_they_do": "Docs, wiki, and connected workspace platform for teams and agents.",
+    "claims": [
+     {
+      "source_url": "https://www.notion.com/",
+      "claim": "Notion is operating independently and has not been acquired.",
+      "quote": "A shared brain for your team and agents | Notion"
+     },
+     {
+      "source_url": "https://www.notion.com/",
+      "claim": "Notion sells mainly to businesses (and teams).",
+      "quote": "A shared brain for your team and agents"
+     },
+     {
+      "claim": "Notion has 15 open sales roles.",
+      "quote": "15 sales roles among 174 open jobs",
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/notion"
+     }
+    ],
+    "status": "operating"
+   },
+   "audit": {
+    "claims": 3,
+    "supported": 3,
+    "details": [
+     {
+      "source_url": "https://www.notion.com/",
+      "claim": "Notion is operating independently and has not been acquired.",
+      "quote": "A shared brain for your team and agents | Notion",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://www.notion.com/",
+      "claim": "Notion sells mainly to businesses (and teams).",
+      "quote": "A shared brain for your team and agents",
+      "audit": "supported"
+     },
+     {
+      "claim": "Notion has 15 open sales roles.",
+      "quote": "15 sales roles among 174 open jobs",
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/notion",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 3,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Notion acquired"
+     },
+     "error": false,
+     "chars": 1933
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "notion"
+     },
+     "error": false,
+     "chars": 904
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://www.notion.so"
+     },
+     "error": false,
+     "chars": 3680
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "reasoning": "Notion is an independent company providing docs, wikis, and workspace tools mainly for businesses and teams. They have 15 open sales roles on their Ashby job board.",
+      "sells_to": "businesses",
+      "verdict": "qualified",
+      "domain": "notion.so",
+      "open_sales_roles": 15,
+      "what_they_do": "Docs, wiki, and connected workspace platform for teams and agents.",
+      "claims": [
+       {
+        "source_url": "https://www.notion.com/",
+        "claim": "Notion is operating independently and has not been acquired.",
+        "quote": "A shared brain for your team and agents | Notion"
+       },
+       {
+        "source_url": "https://www.notion.com/",
+        "claim": "Notion sells mainly to businesses (and teams).",
+        "quote": "A shared brain for your team and agents"
+       },
+       {
+        "claim": "Notion has 15 open sales roles.",
+        "quote": "15 sales roles among 174 open jobs",
+        "source_url": "https://api.ashbyhq.com/posting-api/job-board/notion"
+       }
+      ],
+      "status": "operating"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 5615,
+    "cache_read": 0,
+    "output": 325
+   },
+   "cost_usd": 0.002497,
+   "seconds": 7.83,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "Drift",
+   "trace_id": "9bc0f21650af42cbb0b18370bae3245c",
+   "brief": {
+    "status": "acquired",
+    "open_sales_roles": null,
+    "sells_to": "businesses",
+    "domain": "drift.com",
+    "verdict": "not_qualified",
+    "what_they_do": "Drift provided conversational marketing and AI chat software for businesses, which has since been integrated into Salesloft's platform.",
+    "reasoning": "Drift was acquired by Salesloft in 2024, and its former website now redirects to Salesloft. Therefore, it is not operating independently as Drift.",
+    "claims": [
+     {
+      "quote": "Salesloft Acquires Drift",
+      "source_url": "https://news.ycombinator.com/item?id=39358297",
+      "claim": "Salesloft Acquires Drift"
+     },
+     {
+      "claim": "AI Chat Agent for B2B Sales | Salesloft",
+      "source_url": "https://www.salesloft.com/platform/chat-agents",
+      "quote": "AI Chat Agent for B2B Sales"
+     },
+     {
+      "source_url": "https://www.salesloft.com/platform/chat-agents",
+      "claim": "No public job board called 'drift' on greenhouse, ashby, lever",
+      "quote": "No public job board called 'drift' on greenhouse, ashby, lever"
+     }
+    ]
+   },
+   "audit": {
+    "claims": 3,
+    "supported": 2,
+    "details": [
+     {
+      "quote": "Salesloft Acquires Drift",
+      "source_url": "https://news.ycombinator.com/item?id=39358297",
+      "claim": "Salesloft Acquires Drift",
+      "audit": "supported"
+     },
+     {
+      "claim": "AI Chat Agent for B2B Sales | Salesloft",
+      "source_url": "https://www.salesloft.com/platform/chat-agents",
+      "quote": "AI Chat Agent for B2B Sales",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://www.salesloft.com/platform/chat-agents",
+      "claim": "No public job board called 'drift' on greenhouse, ashby, lever",
+      "quote": "No public job board called 'drift' on greenhouse, ashby, lever",
+      "audit": "not_found"
+     }
+    ]
+   },
+   "turns": 3,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Drift acquired"
+     },
+     "error": false,
+     "chars": 2061
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "drift"
+     },
+     "error": true,
+     "chars": 62
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://www.drift.com"
+     },
+     "error": false,
+     "chars": 7152
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "status": "acquired",
+      "open_sales_roles": null,
+      "sells_to": "businesses",
+      "domain": "drift.com",
+      "verdict": "not_qualified",
+      "what_they_do": "Drift provided conversational marketing and AI chat software for businesses, which has since been integrated into Salesloft's platform.",
+      "reasoning": "Drift was acquired by Salesloft in 2024, and its former website now redirects to Salesloft. Therefore, it is not operating independently as Drift.",
+      "claims": [
+       {
+        "quote": "Salesloft Acquires Drift",
+        "source_url": "https://news.ycombinator.com/item?id=39358297",
+        "claim": "Salesloft Acquires Drift"
+       },
+       {
+        "claim": "AI Chat Agent for B2B Sales | Salesloft",
+        "source_url": "https://www.salesloft.com/platform/chat-agents",
+        "quote": "AI Chat Agent for B2B Sales"
+       },
+       {
+        "source_url": "https://www.salesloft.com/platform/chat-agents",
+        "claim": "No public job board called 'drift' on greenhouse, ashby, lever",
+        "quote": "No public job board called 'drift' on greenhouse, ashby, lever"
+       }
+      ]
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 6004,
+    "cache_read": 0,
+    "output": 344
+   },
+   "cost_usd": 0.0026612,
+   "seconds": 10.78,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "InVision",
+   "trace_id": "41f527a9d98c47c3ad9b8c1eb04a0bf4",
+   "brief": {
+    "claims": [
+     {
+      "source_url": "https://news.ycombinator.com/item?id=38868703",
+      "quote": "InVision design collaboration services shutdown",
+      "claim": "InVision shut down its design collaboration services and redirected its website."
+     }
+    ],
+    "domain": "invisionapp.com",
+    "open_sales_roles": null,
+    "verdict": "not_qualified",
+    "sells_to": "businesses",
+    "what_they_do": "Design prototyping and collaboration platform.",
+    "status": "shut_down",
+    "reasoning": "InVision shut down its services and its website now redirects to Miro, meaning the company is shut down."
+   },
+   "audit": {
+    "claims": 1,
+    "supported": 1,
+    "details": [
+     {
+      "source_url": "https://news.ycombinator.com/item?id=38868703",
+      "quote": "InVision design collaboration services shutdown",
+      "claim": "InVision shut down its design collaboration services and redirected its website.",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 4,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "InVision acquired"
+     },
+     "error": false,
+     "chars": 2167
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "invision"
+     },
+     "error": true,
+     "chars": 65
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "InVision shutdown design collaboration services"
+     },
+     "error": false,
+     "chars": 610
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://www.invisionapp.com/inside-design/invision-design-collaboration-services-shutdown/"
+     },
+     "error": false,
+     "chars": 11665
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "claims": [
+       {
+        "source_url": "https://news.ycombinator.com/item?id=38868703",
+        "quote": "InVision design collaboration services shutdown",
+        "claim": "InVision shut down its design collaboration services and redirected its website."
+       }
+      ],
+      "domain": "invisionapp.com",
+      "open_sales_roles": null,
+      "verdict": "not_qualified",
+      "sells_to": "businesses",
+      "what_they_do": "Design prototyping and collaboration platform.",
+      "status": "shut_down",
+      "reasoning": "InVision shut down its services and its website now redirects to Miro, meaning the company is shut down."
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 9325,
+    "cache_read": 0,
+    "output": 256
+   },
+   "cost_usd": 0.0034375,
+   "seconds": 11.31,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "Duolingo",
+   "trace_id": "57b9f7bb5cee4d10b8358f2e2551c946",
+   "brief": {
+    "open_sales_roles": 0,
+    "what_they_do": "Provides a platform for learning languages for free through gamified lessons.",
+    "reasoning": "Duolingo is an operating independent company (the Hacker News result merely mentions a rival company being discussed for acquisition) that sells mainly to consumers and has 0 open sales roles. Therefore, it is not qualified.",
+    "sells_to": "consumers",
+    "domain": "duolingo.com",
+    "status": "operating",
+    "claims": [
+     {
+      "source_url": "https://www.duolingo.com/nojs/splash",
+      "claim": "Duolingo: Learn Spanish, French and other languages for free",
+      "quote": "Duolingo: Learn Spanish, French and other languages for free"
+     },
+     {
+      "claim": "0 sales roles among 61 open jobs",
+      "source_url": "https://boards-api.greenhouse.io/v1/boards/duolingo/jobs",
+      "quote": "0 sales roles among 61 open jobs"
+     }
+    ],
+    "verdict": "not_qualified"
+   },
+   "audit": {
+    "claims": 2,
+    "supported": 2,
+    "details": [
+     {
+      "source_url": "https://www.duolingo.com/nojs/splash",
+      "claim": "Duolingo: Learn Spanish, French and other languages for free",
+      "quote": "Duolingo: Learn Spanish, French and other languages for free",
+      "audit": "supported"
+     },
+     {
+      "claim": "0 sales roles among 61 open jobs",
+      "source_url": "https://boards-api.greenhouse.io/v1/boards/duolingo/jobs",
+      "quote": "0 sales roles among 61 open jobs",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 5,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Duolingo acquired"
+     },
+     "error": false,
+     "chars": 507
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "duolingo"
+     },
+     "error": false,
+     "chars": 249
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://www.duolingo.com"
+     },
+     "error": false,
+     "chars": 1511
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "status": "operating",
+      "verdict": "not_qualified",
+      "sells_to": "consumers",
+      "open_sales_roles": 0,
+      "what_they_do": "Provides a platform for learning languages for free through gamified lessons.",
+      "domain": "duolingo.com",
+      "reasoning": "Duolingo is an operating independent company that sells mainly to consumers (language learners) and has 0 open sales roles. Therefore, it is not qualified.",
+      "claims": [
+       {
+        "source_url": "https://www.duolingo.com/nojs/splash",
+        "quote": "Duolingo: Learn Spanish, French and other languages for free",
+        "claim": "Duolingo: Learn Spanish, French and other languages for free"
+       },
+       {
+        "source_url": "https://boards-api.greenhouse.io/v1/boards/duolingo/jobs",
+        "quote": "0 sales roles among 61 open jobs",
+        "claim": "0 sales roles among 61 open jobs"
+       }
+      ]
+     },
+     "error": true,
+     "chars": 300
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Duolingo acquired"
+     },
+     "error": false,
+     "chars": 507
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "open_sales_roles": 0,
+      "what_they_do": "Provides a platform for learning languages for free through gamified lessons.",
+      "reasoning": "Duolingo is an operating independent company (the Hacker News result merely mentions a rival company being discussed for acquisition) that sells mainly to consumers and has 0 open sales roles. Therefore, it is not qualified.",
+      "sells_to": "consumers",
+      "domain": "duolingo.com",
+      "status": "operating",
+      "claims": [
+       {
+        "source_url": "https://www.duolingo.com/nojs/splash",
+        "claim": "Duolingo: Learn Spanish, French and other languages for free",
+        "quote": "Duolingo: Learn Spanish, French and other languages for free"
+       },
+       {
+        "claim": "0 sales roles among 61 open jobs",
+        "source_url": "https://boards-api.greenhouse.io/v1/boards/duolingo/jobs",
+        "quote": "0 sales roles among 61 open jobs"
+       }
+      ],
+      "verdict": "not_qualified"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 7990,
+    "cache_read": 0,
+    "output": 549
+   },
+   "cost_usd": 0.0037695,
+   "seconds": 13.1,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "Brindlewick Analytics",
+   "trace_id": "78c18b4ffa834f49aa34c1c2d5a21968",
+   "brief": {
+    "what_they_do": "Unknown",
+    "domain": null,
+    "status": "not_found",
+    "claims": [],
+    "verdict": "unverifiable",
+    "reasoning": "The company Brindlewick Analytics could not be found online; its website domain does not resolve and there are no search results or job boards associated with it. Therefore, its status, customer type, and sales roles cannot be verified.",
+    "sells_to": "unknown",
+    "open_sales_roles": null
+   },
+   "audit": {
+    "claims": 0,
+    "supported": 0,
+    "details": []
+   },
+   "turns": 7,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Brindlewick Analytics"
+     },
+     "error": false,
+     "chars": 160
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Brindlewick"
+     },
+     "error": false,
+     "chars": 160
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://brindlewickanalytics.com"
+     },
+     "error": true,
+     "chars": 49
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Brindlewick Analytics acquired"
+     },
+     "error": false,
+     "chars": 160
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "brindlewick"
+     },
+     "error": true,
+     "chars": 68
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "brindlewickanalytics"
+     },
+     "error": true,
+     "chars": 77
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "what_they_do": "Unknown",
+      "domain": null,
+      "status": "not_found",
+      "claims": [],
+      "verdict": "unverifiable",
+      "reasoning": "The company Brindlewick Analytics could not be found online; its website domain does not resolve and there are no search results or job boards associated with it. Therefore, its status, customer type, and sales roles cannot be verified.",
+      "sells_to": "unknown",
+      "open_sales_roles": null
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 7855,
+    "cache_read": 0,
+    "output": 235
+   },
+   "cost_usd": 0.002944,
+   "seconds": 13.51,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  }
+ ]
+}

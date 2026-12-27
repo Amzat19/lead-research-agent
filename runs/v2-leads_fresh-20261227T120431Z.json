@@ -1,0 +1,943 @@
+{
+ "release": "v2",
+ "model": "gemini-3.5-flash-lite",
+ "thinking": "low",
+ "summary": {
+  "leads": 6,
+  "crashed": 0,
+  "correct": 5,
+  "claims": 23,
+  "claims_supported": 17,
+  "tool_calls": 26,
+  "tool_errors": 1,
+  "model_calls": 19,
+  "tokens": 42394,
+  "cost_usd": 0.0179,
+  "median_seconds": 12.5,
+  "max_seconds": 30.05
+ },
+ "expected": {
+  "Brex": {
+   "domains": [
+    "brex.com"
+   ],
+   "sells_to": "businesses",
+   "status": "acquired",
+   "board": null,
+   "open_sales_roles": null,
+   "verdict": "not_qualified"
+  },
+  "Plaid": {
+   "domains": [
+    "plaid.com"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "plaid"
+   ],
+   "open_sales_roles": 17,
+   "verdict": "qualified"
+  },
+  "Airtable": {
+   "domains": [
+    "airtable.com"
+   ],
+   "sells_to": "businesses",
+   "status": "acquired",
+   "board": null,
+   "open_sales_roles": null,
+   "verdict": "not_qualified"
+  },
+  "Temporal": {
+   "domains": [
+    "temporal.io"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "temporal"
+   ],
+   "open_sales_roles": 21,
+   "verdict": "qualified"
+  },
+  "Weights & Biases": {
+   "domains": [
+    "wandb.ai",
+    "wandb.com",
+    "coreweave.com"
+   ],
+   "sells_to": "businesses",
+   "status": "acquired",
+   "board": null,
+   "open_sales_roles": null,
+   "verdict": "not_qualified"
+  },
+  "LangChain": {
+   "domains": [
+    "langchain.com"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "langchain"
+   ],
+   "open_sales_roles": 24,
+   "verdict": "qualified"
+  }
+ },
+ "results": [
+  {
+   "company": "Brex",
+   "trace_id": "67a1f29e84364056a62c937b0f730fe2",
+   "brief": {
+    "open_sales_roles": 16,
+    "domain": "brex.com",
+    "verdict": "qualified",
+    "sells_to": "businesses",
+    "reasoning": "Brex operates as a business-focused finance platform and corporate card provider, and it currently maintains 16 open sales roles. Although news and disclosures indicate it was acquired by Capital One, it operates independently as a subsidiary with its own brand, platform, and active hiring boards.",
+    "what_they_do": "Provides corporate cards, spend management, expense software, and banking solutions for businesses.",
+    "status": "operating",
+    "claims": [
+     {
+      "quote": "Modern cards, banking, expenses, accounting, and more — in 120+ countries.",
+      "source_url": "https://www.brex.com",
+      "claim": "Brex provides corporate cards and business software solutions primarily to businesses"
+     },
+     {
+      "quote": "\"sales_role_count\": 16",
+      "claim": "Brex has 16 open sales roles listed on its public job board",
+      "source_url": "https://boards-api.greenhouse.io/v1/boards/brex/jobs"
+     },
+     {
+      "source_url": "https://www.brex.com",
+      "claim": "Brex is operating as a subsidiary following an acquisition by Capital One",
+      "quote": "Brex LLC is a wholly owned subsidiary of Capital One, N.A."
+     }
+    ]
+   },
+   "audit": {
+    "claims": 3,
+    "supported": 2,
+    "details": [
+     {
+      "quote": "Modern cards, banking, expenses, accounting, and more — in 120+ countries.",
+      "source_url": "https://www.brex.com",
+      "claim": "Brex provides corporate cards and business software solutions primarily to businesses",
+      "audit": "supported"
+     },
+     {
+      "quote": "\"sales_role_count\": 16",
+      "claim": "Brex has 16 open sales roles listed on its public job board",
+      "source_url": "https://boards-api.greenhouse.io/v1/boards/brex/jobs",
+      "audit": "not_found"
+     },
+     {
+      "source_url": "https://www.brex.com",
+      "claim": "Brex is operating as a subsidiary following an acquisition by Capital One",
+      "quote": "Brex LLC is a wholly owned subsidiary of Capital One, N.A.",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 3,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Brex"
+     },
+     "error": false,
+     "chars": 2421
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "brex"
+     },
+     "error": false,
+     "chars": 763
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Capital One to acquire Brex"
+     },
+     "error": false,
+     "chars": 498
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://www.brex.com"
+     },
+     "error": false,
+     "chars": 10970
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "open_sales_roles": 16,
+      "domain": "brex.com",
+      "verdict": "qualified",
+      "sells_to": "businesses",
+      "reasoning": "Brex operates as a business-focused finance platform and corporate card provider, and it currently maintains 16 open sales roles. Although news and disclosures indicate it was acquired by Capital One, it operates independently as a subsidiary with its own brand, platform, and active hiring boards.",
+      "what_they_do": "Provides corporate cards, spend management, expense software, and banking solutions for businesses.",
+      "status": "operating",
+      "claims": [
+       {
+        "quote": "Modern cards, banking, expenses, accounting, and more — in 120+ countries.",
+        "source_url": "https://www.brex.com",
+        "claim": "Brex provides corporate cards and business software solutions primarily to businesses"
+       },
+       {
+        "quote": "\"sales_role_count\": 16",
+        "claim": "Brex has 16 open sales roles listed on its public job board",
+        "source_url": "https://boards-api.greenhouse.io/v1/boards/brex/jobs"
+       },
+       {
+        "source_url": "https://www.brex.com",
+        "claim": "Brex is operating as a subsidiary following an acquisition by Capital One",
+        "quote": "Brex LLC is a wholly owned subsidiary of Capital One, N.A."
+       }
+      ]
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 7807,
+    "cache_read": 0,
+    "output": 394
+   },
+   "cost_usd": 0.0033271,
+   "seconds": 30.05,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": false,
+    "wrong": [
+     "status",
+     "verdict"
+    ]
+   }
+  },
+  {
+   "company": "Plaid",
+   "trace_id": "ff433b6606de42d0ac0c8f140f7a545e",
+   "brief": {
+    "sells_to": "businesses",
+    "claims": [
+     {
+      "source_url": "https://plaid.com",
+      "claim": "Plaid: Enabling all companies to build fintech solutions",
+      "quote": "Plaid: Enabling all companies to build fintech solutions"
+     },
+     {
+      "claim": "Plaid is operating independently",
+      "quote": "© 2026 Plaid Inc.",
+      "source_url": "https://plaid.com"
+     },
+     {
+      "source_url": "https://plaid.com",
+      "claim": "Plaid sells mainly to businesses (fintech solutions and APIs)",
+      "quote": "Enabling all companies to build fintech solutions"
+     },
+     {
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/plaid",
+      "claim": "Plaid has 17 open sales roles",
+      "quote": "\"sales_role_count\": 17"
+     }
+    ],
+    "what_they_do": "Provides a bank connections API and financial technology platform that enables companies to build fintech solutions.",
+    "verdict": "qualified",
+    "open_sales_roles": 17,
+    "reasoning": "Plaid is an independent company providing bank connection APIs and fintech solutions primarily to businesses. They have 17 open sales roles on their Ashby job board.",
+    "domain": "plaid.com",
+    "status": "operating"
+   },
+   "audit": {
+    "claims": 4,
+    "supported": 3,
+    "details": [
+     {
+      "source_url": "https://plaid.com",
+      "claim": "Plaid: Enabling all companies to build fintech solutions",
+      "quote": "Plaid: Enabling all companies to build fintech solutions",
+      "audit": "supported"
+     },
+     {
+      "claim": "Plaid is operating independently",
+      "quote": "© 2026 Plaid Inc.",
+      "source_url": "https://plaid.com",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://plaid.com",
+      "claim": "Plaid sells mainly to businesses (fintech solutions and APIs)",
+      "quote": "Enabling all companies to build fintech solutions",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/plaid",
+      "claim": "Plaid has 17 open sales roles",
+      "quote": "\"sales_role_count\": 17",
+      "audit": "not_found"
+     }
+    ]
+   },
+   "turns": 4,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Plaid acquired"
+     },
+     "error": false,
+     "chars": 2528
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "plaid"
+     },
+     "error": false,
+     "chars": 854
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Visa abandons Plaid acquisition DOJ antitrust"
+     },
+     "error": false,
+     "chars": 160
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://plaid.com"
+     },
+     "error": false,
+     "chars": 3683
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "sells_to": "businesses",
+      "claims": [
+       {
+        "source_url": "https://plaid.com",
+        "claim": "Plaid: Enabling all companies to build fintech solutions",
+        "quote": "Plaid: Enabling all companies to build fintech solutions"
+       },
+       {
+        "claim": "Plaid is operating independently",
+        "quote": "© 2026 Plaid Inc.",
+        "source_url": "https://plaid.com"
+       },
+       {
+        "source_url": "https://plaid.com",
+        "claim": "Plaid sells mainly to businesses (fintech solutions and APIs)",
+        "quote": "Enabling all companies to build fintech solutions"
+       },
+       {
+        "source_url": "https://api.ashbyhq.com/posting-api/job-board/plaid",
+        "claim": "Plaid has 17 open sales roles",
+        "quote": "\"sales_role_count\": 17"
+       }
+      ],
+      "what_they_do": "Provides a bank connections API and financial technology platform that enables companies to build fintech solutions.",
+      "verdict": "qualified",
+      "open_sales_roles": 17,
+      "reasoning": "Plaid is an independent company providing bank connection APIs and fintech solutions primarily to businesses. They have 17 open sales roles on their Ashby job board.",
+      "domain": "plaid.com",
+      "status": "operating"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 8807,
+    "cache_read": 0,
+    "output": 379
+   },
+   "cost_usd": 0.0035896,
+   "seconds": 27.62,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "Airtable",
+   "trace_id": "f3a5e0f834834deea902621f73b91ceb",
+   "brief": {
+    "reasoning": "Airtable is a well-known no-code database and app-building platform selling primarily to businesses. Although it has 5 open sales roles, it was acquired by Bending Spoons in 2026, meaning it is not operating independently. Therefore, its status is acquired and it is not qualified.",
+    "claims": [
+     {
+      "source_url": "https://www.airtable.com/",
+      "quote": "Airtable: Build Enterprise-ready AI Workflows, Apps & Agents | Airtable",
+      "claim": "Airtable: Build Enterprise-ready AI Workflows, Apps & Agents"
+     },
+     {
+      "source_url": "https://news.ycombinator.com/item?id=49165798",
+      "claim": "Bending Spoons has entered into a definitive agreement to acquire Airtable for $1.285 billion",
+      "quote": "Bending Spoons has entered into a definitive agreement to acquire Airtable for $1.285 billion"
+     },
+     {
+      "source_url": "https://www.airtable.com/",
+      "claim": "sells mainly to businesses",
+      "quote": "Teams at over 500,000 forward-thinking organizations use Airtable every day."
+     },
+     {
+      "quote": "\"sales_role_count\": 5",
+      "source_url": "https://boards-api.greenhouse.io/v1/boards/airtable/jobs",
+      "claim": "5 open sales roles"
+     }
+    ],
+    "domain": "airtable.com",
+    "status": "acquired",
+    "open_sales_roles": 5,
+    "what_they_do": "No-code database and app-building platform with AI workflows and agents.",
+    "sells_to": "businesses",
+    "verdict": "not_qualified"
+   },
+   "audit": {
+    "claims": 4,
+    "supported": 2,
+    "details": [
+     {
+      "source_url": "https://www.airtable.com/",
+      "quote": "Airtable: Build Enterprise-ready AI Workflows, Apps & Agents | Airtable",
+      "claim": "Airtable: Build Enterprise-ready AI Workflows, Apps & Agents",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://news.ycombinator.com/item?id=49165798",
+      "claim": "Bending Spoons has entered into a definitive agreement to acquire Airtable for $1.285 billion",
+      "quote": "Bending Spoons has entered into a definitive agreement to acquire Airtable for $1.285 billion",
+      "audit": "wrong_source"
+     },
+     {
+      "source_url": "https://www.airtable.com/",
+      "claim": "sells mainly to businesses",
+      "quote": "Teams at over 500,000 forward-thinking organizations use Airtable every day.",
+      "audit": "supported"
+     },
+     {
+      "quote": "\"sales_role_count\": 5",
+      "source_url": "https://boards-api.greenhouse.io/v1/boards/airtable/jobs",
+      "claim": "5 open sales roles",
+      "audit": "not_found"
+     }
+    ]
+   },
+   "turns": 3,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Airtable acquired"
+     },
+     "error": false,
+     "chars": 2424
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "airtable"
+     },
+     "error": false,
+     "chars": 409
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://airtable.com"
+     },
+     "error": false,
+     "chars": 8474
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "reasoning": "Airtable is a well-known no-code database and app-building platform selling primarily to businesses. Although it has 5 open sales roles, it was acquired by Bending Spoons in 2026, meaning it is not operating independently. Therefore, its status is acquired and it is not qualified.",
+      "claims": [
+       {
+        "source_url": "https://www.airtable.com/",
+        "quote": "Airtable: Build Enterprise-ready AI Workflows, Apps & Agents | Airtable",
+        "claim": "Airtable: Build Enterprise-ready AI Workflows, Apps & Agents"
+       },
+       {
+        "source_url": "https://news.ycombinator.com/item?id=49165798",
+        "claim": "Bending Spoons has entered into a definitive agreement to acquire Airtable for $1.285 billion",
+        "quote": "Bending Spoons has entered into a definitive agreement to acquire Airtable for $1.285 billion"
+       },
+       {
+        "source_url": "https://www.airtable.com/",
+        "claim": "sells mainly to businesses",
+        "quote": "Teams at over 500,000 forward-thinking organizations use Airtable every day."
+       },
+       {
+        "quote": "\"sales_role_count\": 5",
+        "source_url": "https://boards-api.greenhouse.io/v1/boards/airtable/jobs",
+        "claim": "5 open sales roles"
+       }
+      ],
+      "domain": "airtable.com",
+      "status": "acquired",
+      "open_sales_roles": 5,
+      "what_they_do": "No-code database and app-building platform with AI workflows and agents.",
+      "sells_to": "businesses",
+      "verdict": "not_qualified"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 6738,
+    "cache_read": 0,
+    "output": 452
+   },
+   "cost_usd": 0.0031513999999999995,
+   "seconds": 13.26,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "Temporal",
+   "trace_id": "975e96cf8b50441384d1d80b0c64f7c0",
+   "brief": {
+    "domain": "temporal.io",
+    "sells_to": "businesses",
+    "what_they_do": "Workflow engine and durable execution platform for developers and businesses",
+    "open_sales_roles": 21,
+    "verdict": "qualified",
+    "claims": [
+     {
+      "source_url": "https://temporal.io",
+      "quote": "Durable Execution Solutions | Temporal",
+      "claim": "temporal.io is the company website domain"
+     },
+     {
+      "source_url": "https://temporal.io",
+      "quote": "Build applications the way OpenAI, Lovable, Cursor, and Retool do with our open-source platform.",
+      "claim": "Temporal provides a workflow engine / durable execution platform for developers and businesses"
+     },
+     {
+      "quote": "Global enterprises and top startups choose Temporal NVIDIA manages their GPU fleet across clouds with Temporal Watch NVIDIA's talk Salesforce migrated their monolith to Temporal Watch Salesforce's talk Twilio left their homegrown systems for Temporal Cloud Watch Twilio's talk",
+      "source_url": "https://temporal.io",
+      "claim": "Temporal sells mainly to businesses (B2B SaaS / cloud hosting / enterprise services)"
+     },
+     {
+      "quote": "© 2026 © Temporal Technologies. All Rights Reserved.",
+      "claim": "Temporal is operating independently",
+      "source_url": "https://temporal.io"
+     },
+     {
+      "quote": "\"sales_role_count\": 21",
+      "claim": "Temporal has 21 open sales roles",
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/temporal"
+     }
+    ],
+    "status": "operating",
+    "reasoning": "Temporal operates independently as a durable execution/workflow engine platform for developers and businesses. It sells mainly to businesses and has 21 open sales roles on its Ashby job board."
+   },
+   "audit": {
+    "claims": 5,
+    "supported": 4,
+    "details": [
+     {
+      "source_url": "https://temporal.io",
+      "quote": "Durable Execution Solutions | Temporal",
+      "claim": "temporal.io is the company website domain",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://temporal.io",
+      "quote": "Build applications the way OpenAI, Lovable, Cursor, and Retool do with our open-source platform.",
+      "claim": "Temporal provides a workflow engine / durable execution platform for developers and businesses",
+      "audit": "supported"
+     },
+     {
+      "quote": "Global enterprises and top startups choose Temporal NVIDIA manages their GPU fleet across clouds with Temporal Watch NVIDIA's talk Salesforce migrated their monolith to Temporal Watch Salesforce's talk Twilio left their homegrown systems for Temporal Cloud Watch Twilio's talk",
+      "source_url": "https://temporal.io",
+      "claim": "Temporal sells mainly to businesses (B2B SaaS / cloud hosting / enterprise services)",
+      "audit": "supported"
+     },
+     {
+      "quote": "© 2026 © Temporal Technologies. All Rights Reserved.",
+      "claim": "Temporal is operating independently",
+      "source_url": "https://temporal.io",
+      "audit": "supported"
+     },
+     {
+      "quote": "\"sales_role_count\": 21",
+      "claim": "Temporal has 21 open sales roles",
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/temporal",
+      "audit": "not_found"
+     }
+    ]
+   },
+   "turns": 3,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Temporal acquired"
+     },
+     "error": false,
+     "chars": 1909
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "temporal"
+     },
+     "error": false,
+     "chars": 986
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://temporal.io"
+     },
+     "error": false,
+     "chars": 6431
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "domain": "temporal.io",
+      "sells_to": "businesses",
+      "what_they_do": "Workflow engine and durable execution platform for developers and businesses",
+      "open_sales_roles": 21,
+      "verdict": "qualified",
+      "claims": [
+       {
+        "source_url": "https://temporal.io",
+        "quote": "Durable Execution Solutions | Temporal",
+        "claim": "temporal.io is the company website domain"
+       },
+       {
+        "source_url": "https://temporal.io",
+        "quote": "Build applications the way OpenAI, Lovable, Cursor, and Retool do with our open-source platform.",
+        "claim": "Temporal provides a workflow engine / durable execution platform for developers and businesses"
+       },
+       {
+        "quote": "Global enterprises and top startups choose Temporal NVIDIA manages their GPU fleet across clouds with Temporal Watch NVIDIA's talk Salesforce migrated their monolith to Temporal Watch Salesforce's talk Twilio left their homegrown systems for Temporal Cloud Watch Twilio's talk",
+        "source_url": "https://temporal.io",
+        "claim": "Temporal sells mainly to businesses (B2B SaaS / cloud hosting / enterprise services)"
+       },
+       {
+        "quote": "© 2026 © Temporal Technologies. All Rights Reserved.",
+        "claim": "Temporal is operating independently",
+        "source_url": "https://temporal.io"
+       },
+       {
+        "quote": "\"sales_role_count\": 21",
+        "claim": "Temporal has 21 open sales roles",
+        "source_url": "https://api.ashbyhq.com/posting-api/job-board/temporal"
+       }
+      ],
+      "status": "operating",
+      "reasoning": "Temporal operates independently as a durable execution/workflow engine platform for developers and businesses. It sells mainly to businesses and has 21 open sales roles on its Ashby job board."
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 6129,
+    "cache_read": 0,
+    "output": 440
+   },
+   "cost_usd": 0.0029387,
+   "seconds": 11.76,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "Weights & Biases",
+   "trace_id": "36e4310c1a4d48348c96ca0f755ebb55",
+   "brief": {
+    "verdict": "not_qualified",
+    "what_they_do": "Provides an AI developer platform for machine learning experiment tracking and LLMOps.",
+    "status": "acquired",
+    "reasoning": "Weights & Biases has been acquired by CoreWeave and is no longer operating independently, making it not qualified for outreach.",
+    "domain": "wandb.ai",
+    "sells_to": "businesses",
+    "claims": [
+     {
+      "claim": "Weights & Biases is an AI developer platform for machine learning experiment tracking and building AI applications.",
+      "quote": "Weights & Biases: The AI developer platform",
+      "source_url": "https://wandb.ai/site"
+     },
+     {
+      "claim": "Weights & Biases sells to businesses (enterprise).",
+      "quote": "Compliance-ready for the enterprise Weights & Biases AI development platform is certified under ISO/IEC 27001:2022",
+      "source_url": "https://wandb.ai/site"
+     },
+     {
+      "quote": "Weights & Biases is now part of CoreWeave Forge",
+      "claim": "Weights & Biases was acquired by CoreWeave.",
+      "source_url": "https://wandb.ai/site"
+     }
+    ],
+    "open_sales_roles": null
+   },
+   "audit": {
+    "claims": 3,
+    "supported": 3,
+    "details": [
+     {
+      "claim": "Weights & Biases is an AI developer platform for machine learning experiment tracking and building AI applications.",
+      "quote": "Weights & Biases: The AI developer platform",
+      "source_url": "https://wandb.ai/site",
+      "audit": "supported"
+     },
+     {
+      "claim": "Weights & Biases sells to businesses (enterprise).",
+      "quote": "Compliance-ready for the enterprise Weights & Biases AI development platform is certified under ISO/IEC 27001:2022",
+      "source_url": "https://wandb.ai/site",
+      "audit": "supported"
+     },
+     {
+      "quote": "Weights & Biases is now part of CoreWeave Forge",
+      "claim": "Weights & Biases was acquired by CoreWeave.",
+      "source_url": "https://wandb.ai/site",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 3,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Weights and Biases acquired"
+     },
+     "error": false,
+     "chars": 339
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "wandb"
+     },
+     "error": true,
+     "chars": 62
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://wandb.ai"
+     },
+     "error": false,
+     "chars": 11036
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "verdict": "not_qualified",
+      "what_they_do": "Provides an AI developer platform for machine learning experiment tracking and LLMOps.",
+      "status": "acquired",
+      "reasoning": "Weights & Biases has been acquired by CoreWeave and is no longer operating independently, making it not qualified for outreach.",
+      "domain": "wandb.ai",
+      "sells_to": "businesses",
+      "claims": [
+       {
+        "claim": "Weights & Biases is an AI developer platform for machine learning experiment tracking and building AI applications.",
+        "quote": "Weights & Biases: The AI developer platform",
+        "source_url": "https://wandb.ai/site"
+       },
+       {
+        "claim": "Weights & Biases sells to businesses (enterprise).",
+        "quote": "Compliance-ready for the enterprise Weights & Biases AI development platform is certified under ISO/IEC 27001:2022",
+        "source_url": "https://wandb.ai/site"
+       },
+       {
+        "quote": "Weights & Biases is now part of CoreWeave Forge",
+        "claim": "Weights & Biases was acquired by CoreWeave.",
+        "source_url": "https://wandb.ai/site"
+       }
+      ],
+      "open_sales_roles": null
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 5845,
+    "cache_read": 0,
+    "output": 335
+   },
+   "cost_usd": 0.002591,
+   "seconds": 9.65,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "LangChain",
+   "trace_id": "9568bdb8478f48a19fd559f1e79f25d9",
+   "brief": {
+    "claims": [
+     {
+      "source_url": "https://www.langchain.com",
+      "claim": "LangChain provides products and open source frameworks for building agents and agent development.",
+      "quote": "LangChain: The open agent platform to own your intelligence"
+     },
+     {
+      "quote": "5 Of the Fortune 10 are LangSmith customers",
+      "claim": "LangChain sells mainly to businesses and enterprises.",
+      "source_url": "https://www.langchain.com"
+     },
+     {
+      "claim": "LangChain is operating independently.",
+      "source_url": "https://www.langchain.com",
+      "quote": "LangChain: The open agent platform to own your intelligence"
+     },
+     {
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/langchain",
+      "quote": "\"sales_role_count\": 24",
+      "claim": "LangChain has 24 open sales roles."
+     }
+    ],
+    "verdict": "qualified",
+    "reasoning": "LangChain operates independently, sells to businesses, and has 24 open sales roles.",
+    "what_they_do": "Provides an open agent platform, tools, and frameworks for building, deploying, and managing AI agents.",
+    "domain": "langchain.com",
+    "status": "operating",
+    "sells_to": "businesses",
+    "open_sales_roles": 24
+   },
+   "audit": {
+    "claims": 4,
+    "supported": 3,
+    "details": [
+     {
+      "source_url": "https://www.langchain.com",
+      "claim": "LangChain provides products and open source frameworks for building agents and agent development.",
+      "quote": "LangChain: The open agent platform to own your intelligence",
+      "audit": "supported"
+     },
+     {
+      "quote": "5 Of the Fortune 10 are LangSmith customers",
+      "claim": "LangChain sells mainly to businesses and enterprises.",
+      "source_url": "https://www.langchain.com",
+      "audit": "supported"
+     },
+     {
+      "claim": "LangChain is operating independently.",
+      "source_url": "https://www.langchain.com",
+      "quote": "LangChain: The open agent platform to own your intelligence",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/langchain",
+      "quote": "\"sales_role_count\": 24",
+      "claim": "LangChain has 24 open sales roles.",
+      "audit": "not_found"
+     }
+    ]
+   },
+   "turns": 3,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "LangChain acquired"
+     },
+     "error": false,
+     "chars": 160
+    },
+    {
+     "tool": "find_open_roles",
+     "input": {
+      "board": "langchain"
+     },
+     "error": false,
+     "chars": 1227
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://www.langchain.com"
+     },
+     "error": false,
+     "chars": 5999
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "claims": [
+       {
+        "source_url": "https://www.langchain.com",
+        "claim": "LangChain provides products and open source frameworks for building agents and agent development.",
+        "quote": "LangChain: The open agent platform to own your intelligence"
+       },
+       {
+        "quote": "5 Of the Fortune 10 are LangSmith customers",
+        "claim": "LangChain sells mainly to businesses and enterprises.",
+        "source_url": "https://www.langchain.com"
+       },
+       {
+        "claim": "LangChain is operating independently.",
+        "source_url": "https://www.langchain.com",
+        "quote": "LangChain: The open agent platform to own your intelligence"
+       },
+       {
+        "source_url": "https://api.ashbyhq.com/posting-api/job-board/langchain",
+        "quote": "\"sales_role_count\": 24",
+        "claim": "LangChain has 24 open sales roles."
+       }
+      ],
+      "verdict": "qualified",
+      "reasoning": "LangChain operates independently, sells to businesses, and has 24 open sales roles.",
+      "what_they_do": "Provides an open agent platform, tools, and frameworks for building, deploying, and managing AI agents.",
+      "domain": "langchain.com",
+      "status": "operating",
+      "sells_to": "businesses",
+      "open_sales_roles": 24
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 4707,
+    "cache_read": 0,
+    "output": 361
+   },
+   "cost_usd": 0.0023146,
+   "seconds": 7.11,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  }
+ ]
+}

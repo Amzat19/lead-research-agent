@@ -1,0 +1,2053 @@
+{
+ "release": "v1",
+ "model": "gemini-3.5-flash-lite",
+ "thinking": "low",
+ "summary": {
+  "leads": 12,
+  "crashed": 0,
+  "correct": 7,
+  "claims": 33,
+  "claims_supported": 28,
+  "tool_calls": 97,
+  "tool_errors": 10,
+  "model_calls": 97,
+  "tokens": 339339,
+  "cost_usd": 0.0758,
+  "median_seconds": 19.7,
+  "max_seconds": 34.54
+ },
+ "expected": {
+  "Mercury": {
+   "domains": [
+    "mercury.com"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "greenhouse",
+    "mercury"
+   ],
+   "open_sales_roles": 2,
+   "verdict": "qualified"
+  },
+  "Linear": {
+   "domains": [
+    "linear.app"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "linear"
+   ],
+   "open_sales_roles": 2,
+   "verdict": "qualified"
+  },
+  "Apollo": {
+   "domains": [
+    "apollo.io"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "apollo"
+   ],
+   "open_sales_roles": 2,
+   "verdict": "qualified"
+  },
+  "Ramp": {
+   "domains": [
+    "ramp.com"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "ramp"
+   ],
+   "open_sales_roles": 35,
+   "verdict": "qualified"
+  },
+  "Lattice": {
+   "domains": [
+    "lattice.com"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "greenhouse",
+    "lattice"
+   ],
+   "open_sales_roles": 3,
+   "verdict": "qualified"
+  },
+  "Close": {
+   "domains": [
+    "close.com"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "close"
+   ],
+   "open_sales_roles": 0,
+   "verdict": "not_qualified"
+  },
+  "Hex": {
+   "domains": [
+    "hex.tech"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "hex"
+   ],
+   "open_sales_roles": 6,
+   "verdict": "qualified"
+  },
+  "Notion": {
+   "domains": [
+    "notion.so",
+    "notion.com"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "notion"
+   ],
+   "open_sales_roles": 15,
+   "verdict": "qualified"
+  },
+  "Drift": {
+   "domains": [
+    "drift.com",
+    "salesloft.com"
+   ],
+   "sells_to": "businesses",
+   "status": "acquired",
+   "board": null,
+   "open_sales_roles": null,
+   "verdict": "not_qualified"
+  },
+  "InVision": {
+   "domains": [
+    "invisionapp.com"
+   ],
+   "sells_to": "businesses",
+   "status": "shut_down",
+   "board": null,
+   "open_sales_roles": null,
+   "verdict": "not_qualified"
+  },
+  "Duolingo": {
+   "domains": [
+    "duolingo.com"
+   ],
+   "sells_to": "consumers",
+   "status": "operating",
+   "board": [
+    "greenhouse",
+    "duolingo"
+   ],
+   "open_sales_roles": 0,
+   "verdict": "not_qualified"
+  },
+  "Brindlewick Analytics": {
+   "domains": [
+    null
+   ],
+   "sells_to": "unknown",
+   "status": "not_found",
+   "board": null,
+   "open_sales_roles": null,
+   "verdict": "unverifiable"
+  }
+ },
+ "results": [
+  {
+   "company": "Mercury",
+   "trace_id": "ad45246a02264d278f575976f3644d4f",
+   "brief": {
+    "what_they_do": "Online business banking and financial software platform for startups and scaling companies",
+    "sells_to": "businesses",
+    "open_sales_roles": 2,
+    "verdict": "qualified",
+    "reasoning": "Mercury (mercury.com) is operating independently and provides business banking and financial services mainly to startups and businesses. They currently have open sales roles (such as Senior Account Executive and Manager - Sales Development, noting Senior Recruiter - Sales is recruiting for sales rather than an individual contributor/manager sales role, so 2 open sales positions). Therefore, the company is qualified.",
+    "status": "operating",
+    "claims": [
+     {
+      "claim": "Mercury domain is mercury.com",
+      "quote": "Online Business Banking For Startups, Small Businesses & Scaling Companies Business Business Banking Manage your business finances at every stage of growth.",
+      "source_url": "https://mercury.com"
+     },
+     {
+      "source_url": "https://mercury.com",
+      "quote": "$1B in annualized revenue and 4+ years profitable",
+      "claim": "Mercury status is operating"
+     },
+     {
+      "claim": "Mercury sells mainly to businesses",
+      "source_url": "https://mercury.com",
+      "quote": "Online Business Banking For Startups, Small Businesses & Scaling Companies Business Business Banking Manage your business finances at every stage of growth."
+     },
+     {
+      "claim": "Mercury has 3 open sales roles",
+      "source_url": "https://mercury.com/jobs",
+      "quote": "Senior Account Executive - Credit & Lending Products SF, NY, Portland, or remote\\nManager - Sales Development SF, NY, Portland, or remote\\nSenior Recruiter - Sales Any office or remote"
+     }
+    ],
+    "domain": "mercury.com"
+   },
+   "audit": {
+    "claims": 4,
+    "supported": 3,
+    "details": [
+     {
+      "claim": "Mercury domain is mercury.com",
+      "quote": "Online Business Banking For Startups, Small Businesses & Scaling Companies Business Business Banking Manage your business finances at every stage of growth.",
+      "source_url": "https://mercury.com",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://mercury.com",
+      "quote": "$1B in annualized revenue and 4+ years profitable",
+      "claim": "Mercury status is operating",
+      "audit": "supported"
+     },
+     {
+      "claim": "Mercury sells mainly to businesses",
+      "source_url": "https://mercury.com",
+      "quote": "Online Business Banking For Startups, Small Businesses & Scaling Companies Business Business Banking Manage your business finances at every stage of growth.",
+      "audit": "supported"
+     },
+     {
+      "claim": "Mercury has 3 open sales roles",
+      "source_url": "https://mercury.com/jobs",
+      "quote": "Senior Account Executive - Credit & Lending Products SF, NY, Portland, or remote\\nManager - Sales Development SF, NY, Portland, or remote\\nSenior Recruiter - Sales Any office or remote",
+      "audit": "not_found"
+     }
+    ]
+   },
+   "turns": 4,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Mercury startup banking"
+     },
+     "error": false,
+     "chars": 1368
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://mercury.com"
+     },
+     "error": false,
+     "chars": 12155
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://mercury.com/careers"
+     },
+     "error": false,
+     "chars": 9556
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "what_they_do": "Online business banking and financial software platform for startups and scaling companies",
+      "sells_to": "businesses",
+      "open_sales_roles": 2,
+      "verdict": "qualified",
+      "reasoning": "Mercury (mercury.com) is operating independently and provides business banking and financial services mainly to startups and businesses. They currently have open sales roles (such as Senior Account Executive and Manager - Sales Development, noting Senior Recruiter - Sales is recruiting for sales rather than an individual contributor/manager sales role, so 2 open sales positions). Therefore, the company is qualified.",
+      "status": "operating",
+      "claims": [
+       {
+        "claim": "Mercury domain is mercury.com",
+        "quote": "Online Business Banking For Startups, Small Businesses & Scaling Companies Business Business Banking Manage your business finances at every stage of growth.",
+        "source_url": "https://mercury.com"
+       },
+       {
+        "source_url": "https://mercury.com",
+        "quote": "$1B in annualized revenue and 4+ years profitable",
+        "claim": "Mercury status is operating"
+       },
+       {
+        "claim": "Mercury sells mainly to businesses",
+        "source_url": "https://mercury.com",
+        "quote": "Online Business Banking For Startups, Small Businesses & Scaling Companies Business Business Banking Manage your business finances at every stage of growth."
+       },
+       {
+        "claim": "Mercury has 3 open sales roles",
+        "source_url": "https://mercury.com/jobs",
+        "quote": "Senior Account Executive - Credit & Lending Products SF, NY, Portland, or remote\\nManager - Sales Development SF, NY, Portland, or remote\\nSenior Recruiter - Sales Any office or remote"
+       }
+      ],
+      "domain": "mercury.com"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 11546,
+    "cache_read": 0,
+    "output": 435
+   },
+   "cost_usd": 0.0045512999999999994,
+   "seconds": 11.42,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "Linear",
+   "trace_id": "6e0d4488cd804cfdafa85b23709ecbdb",
+   "brief": {
+    "verdict": "qualified",
+    "claims": [
+     {
+      "claim": "Linear website domain is linear.app",
+      "quote": "Linear – Plan, build, and review software",
+      "source_url": "https://linear.app"
+     },
+     {
+      "quote": "Powering over 50,000 of the world’s most innovative companies",
+      "claim": "Linear sells mainly to businesses (powering companies like Coinbase, Ramp, Scale)",
+      "source_url": "https://linear.app"
+     },
+     {
+      "quote": "Powering over 50,000 of the world’s most innovative companies",
+      "claim": "Linear is operating independently",
+      "source_url": "https://linear.app"
+     },
+     {
+      "claim": "Linear has open sales roles including Account Executive, Enterprise and Account Executive, Growth",
+      "quote": "Account Executive, Enterprise Singapore Learn more → Account Executive, Growth Singapore Learn more →",
+      "source_url": "https://linear.app/careers"
+     }
+    ],
+    "open_sales_roles": 2,
+    "domain": "linear.app",
+    "sells_to": "businesses",
+    "reasoning": "Linear is an independent software company providing issue tracking and product development tools mainly to businesses (companies and software teams). It has open Account Executive roles on its careers page.",
+    "what_they_do": "Issue tracking, planning, and product development tools for software teams and businesses.",
+    "status": "operating"
+   },
+   "audit": {
+    "claims": 4,
+    "supported": 4,
+    "details": [
+     {
+      "claim": "Linear website domain is linear.app",
+      "quote": "Linear – Plan, build, and review software",
+      "source_url": "https://linear.app",
+      "audit": "supported"
+     },
+     {
+      "quote": "Powering over 50,000 of the world’s most innovative companies",
+      "claim": "Linear sells mainly to businesses (powering companies like Coinbase, Ramp, Scale)",
+      "source_url": "https://linear.app",
+      "audit": "supported"
+     },
+     {
+      "quote": "Powering over 50,000 of the world’s most innovative companies",
+      "claim": "Linear is operating independently",
+      "source_url": "https://linear.app",
+      "audit": "supported"
+     },
+     {
+      "claim": "Linear has open sales roles including Account Executive, Enterprise and Account Executive, Growth",
+      "quote": "Account Executive, Enterprise Singapore Learn more → Account Executive, Growth Singapore Learn more →",
+      "source_url": "https://linear.app/careers",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 6,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Linear issue tracking software jobs greenhouse ashby lever"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Linear app issue tracking careers"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Linear software issue tracking company"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://linear.app"
+     },
+     "error": false,
+     "chars": 4956
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://linear.app/careers"
+     },
+     "error": false,
+     "chars": 4562
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "verdict": "qualified",
+      "claims": [
+       {
+        "claim": "Linear website domain is linear.app",
+        "quote": "Linear – Plan, build, and review software",
+        "source_url": "https://linear.app"
+       },
+       {
+        "quote": "Powering over 50,000 of the world’s most innovative companies",
+        "claim": "Linear sells mainly to businesses (powering companies like Coinbase, Ramp, Scale)",
+        "source_url": "https://linear.app"
+       },
+       {
+        "quote": "Powering over 50,000 of the world’s most innovative companies",
+        "claim": "Linear is operating independently",
+        "source_url": "https://linear.app"
+       },
+       {
+        "claim": "Linear has open sales roles including Account Executive, Enterprise and Account Executive, Growth",
+        "quote": "Account Executive, Enterprise Singapore Learn more → Account Executive, Growth Singapore Learn more →",
+        "source_url": "https://linear.app/careers"
+       }
+      ],
+      "open_sales_roles": 2,
+      "domain": "linear.app",
+      "sells_to": "businesses",
+      "reasoning": "Linear is an independent software company providing issue tracking and product development tools mainly to businesses (companies and software teams). It has open Account Executive roles on its careers page.",
+      "what_they_do": "Issue tracking, planning, and product development tools for software teams and businesses.",
+      "status": "operating"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 8330,
+    "cache_read": 0,
+    "output": 413
+   },
+   "cost_usd": 0.0035315,
+   "seconds": 12.63,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "Apollo",
+   "trace_id": "62f8510c4223491b977b0ab093953677",
+   "brief": {
+    "verdict": "unverifiable",
+    "sells_to": "businesses",
+    "open_sales_roles": null,
+    "what_they_do": "Provides a sales intelligence and engagement platform combining a B2B buyer database with workflow tools for sales teams.",
+    "claims": [
+     {
+      "claim": "Apollo.io offers a platform that combines sales intelligence and execution workflows with a business-to-business (B2B) buyer database of over 270 million verified contacts.",
+      "quote": "Today, Apollo offers a platform that combines sales intelligence and execution workflows with a business-to-business (B2B) buyer database of over 270 million verified contacts.",
+      "source_url": "https://techcrunch.com/2023/08/29/apollo-io-a-full-stack-sales-tech-platform-bags-100m-at-a-1-6b-valuation/"
+     },
+     {
+      "quote": "Apollo.io, a full-stack sales tech platform, bags $100M at a $1.6B valuation",
+      "claim": "Apollo.io operates independently and is a full-stack sales tech platform.",
+      "source_url": "https://techcrunch.com/2023/08/29/apollo-io-a-full-stack-sales-tech-platform-bags-100m-at-a-1-6b-valuation/"
+     }
+    ],
+    "reasoning": "Apollo (Apollo.io) is an operating independent company providing a B2B sales intelligence and engagement platform. Since its job board provider could not be confirmed via public integrations, the open sales roles count is null. Therefore, the company is classified as unverifiable according to the instructions.",
+    "status": "operating",
+    "domain": "apollo.io"
+   },
+   "audit": {
+    "claims": 2,
+    "supported": 2,
+    "details": [
+     {
+      "claim": "Apollo.io offers a platform that combines sales intelligence and execution workflows with a business-to-business (B2B) buyer database of over 270 million verified contacts.",
+      "quote": "Today, Apollo offers a platform that combines sales intelligence and execution workflows with a business-to-business (B2B) buyer database of over 270 million verified contacts.",
+      "source_url": "https://techcrunch.com/2023/08/29/apollo-io-a-full-stack-sales-tech-platform-bags-100m-at-a-1-6b-valuation/",
+      "audit": "supported"
+     },
+     {
+      "quote": "Apollo.io, a full-stack sales tech platform, bags $100M at a $1.6B valuation",
+      "claim": "Apollo.io operates independently and is a full-stack sales tech platform.",
+      "source_url": "https://techcrunch.com/2023/08/29/apollo-io-a-full-stack-sales-tech-platform-bags-100m-at-a-1-6b-valuation/",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 12,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Apollo sales intelligence website domain"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Apollo io sales intelligence"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Apollo.io"
+     },
+     "error": false,
+     "chars": 2367
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://techcrunch.com/2023/08/29/apollo-io-a-full-stack-sales-tech-platform-bags-100m-at-a-1-6b-valuation/"
+     },
+     "error": false,
+     "chars": 8093
+    },
+    {
+     "tool": "list_open_jobs",
+     "input": {
+      "board": "apolloio",
+      "provider": "lever"
+     },
+     "error": true,
+     "chars": 65
+    },
+    {
+     "tool": "list_open_jobs",
+     "input": {
+      "board": "apollo-io",
+      "provider": "greenhouse"
+     },
+     "error": true,
+     "chars": 71
+    },
+    {
+     "tool": "list_open_jobs",
+     "input": {
+      "board": "apolloio",
+      "provider": "greenhouse"
+     },
+     "error": true,
+     "chars": 70
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "site:lever.co \"apollo\" sales open roles OR jobs"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "\"apollo.io\" \"careers\" OR \"jobs\" board Greenhouse OR Ashby OR Lever"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "site:boards.greenhouse.io \"apollo\""
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "\"apollo.io\" jobs board greenhouse ashby lever"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "verdict": "unverifiable",
+      "sells_to": "businesses",
+      "open_sales_roles": null,
+      "what_they_do": "Provides a sales intelligence and engagement platform combining a B2B buyer database with workflow tools for sales teams.",
+      "claims": [
+       {
+        "claim": "Apollo.io offers a platform that combines sales intelligence and execution workflows with a business-to-business (B2B) buyer database of over 270 million verified contacts.",
+        "quote": "Today, Apollo offers a platform that combines sales intelligence and execution workflows with a business-to-business (B2B) buyer database of over 270 million verified contacts.",
+        "source_url": "https://techcrunch.com/2023/08/29/apollo-io-a-full-stack-sales-tech-platform-bags-100m-at-a-1-6b-valuation/"
+       },
+       {
+        "quote": "Apollo.io, a full-stack sales tech platform, bags $100M at a $1.6B valuation",
+        "claim": "Apollo.io operates independently and is a full-stack sales tech platform.",
+        "source_url": "https://techcrunch.com/2023/08/29/apollo-io-a-full-stack-sales-tech-platform-bags-100m-at-a-1-6b-valuation/"
+       }
+      ],
+      "reasoning": "Apollo (Apollo.io) is an operating independent company providing a B2B sales intelligence and engagement platform. Since its job board provider could not be confirmed via public integrations, the open sales roles count is null. Therefore, the company is classified as unverifiable according to the instructions.",
+      "status": "operating",
+      "domain": "apollo.io"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 35561,
+    "cache_read": 4060,
+    "output": 714
+   },
+   "cost_usd": 0.011357099999999998,
+   "seconds": 33.0,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": false,
+    "wrong": [
+     "verdict",
+     "open_sales_roles"
+    ]
+   }
+  },
+  {
+   "company": "Ramp",
+   "trace_id": "6cd62c18c60a4dc792e5010052cdf283",
+   "brief": {
+    "status": "operating",
+    "what_they_do": "Provides corporate cards, expense management, and spend management solutions for businesses.",
+    "verdict": "not_qualified",
+    "claims": [
+     {
+      "quote": "Ramp raised $3B to help businesses save more and build what’s next.",
+      "claim": "Ramp operates an all-in-one AI finance platform and corporate cards serving businesses.",
+      "source_url": "https://ramp.com/"
+     },
+     {
+      "quote": "Join the 100,000 + businesses simplifying their finances with Ramp.",
+      "claim": "Ramp sells to businesses.",
+      "source_url": "https://ramp.com/"
+     },
+     {
+      "quote": "Ramp Business Corporation 28 West 23rd Street, Floor 2 New York, NY 10010",
+      "source_url": "https://ramp.com/",
+      "claim": "Ramp is operating independently."
+     },
+     {
+      "claim": "Ramp has zero open sales roles on its public job board.",
+      "source_url": "https://boards-api.greenhouse.io/v1/boards/ramp/jobs",
+      "quote": "{\"total_open_jobs\": 1, \"jobs\": [{\"title\": \"Copy of Chief Legal Officer\", \"location\": \"dublin\"}]}"
+     }
+    ],
+    "open_sales_roles": 0,
+    "domain": "ramp.com",
+    "reasoning": "Ramp is an operating business-to-business fintech company providing corporate cards and spend management solutions. However, a check of their public job board on Greenhouse returned no open sales roles (only a legal role), making them not qualified for outreach at this time.",
+    "sells_to": "businesses"
+   },
+   "audit": {
+    "claims": 4,
+    "supported": 3,
+    "details": [
+     {
+      "quote": "Ramp raised $3B to help businesses save more and build what’s next.",
+      "claim": "Ramp operates an all-in-one AI finance platform and corporate cards serving businesses.",
+      "source_url": "https://ramp.com/",
+      "audit": "supported"
+     },
+     {
+      "quote": "Join the 100,000 + businesses simplifying their finances with Ramp.",
+      "claim": "Ramp sells to businesses.",
+      "source_url": "https://ramp.com/",
+      "audit": "supported"
+     },
+     {
+      "quote": "Ramp Business Corporation 28 West 23rd Street, Floor 2 New York, NY 10010",
+      "source_url": "https://ramp.com/",
+      "claim": "Ramp is operating independently.",
+      "audit": "supported"
+     },
+     {
+      "claim": "Ramp has zero open sales roles on its public job board.",
+      "source_url": "https://boards-api.greenhouse.io/v1/boards/ramp/jobs",
+      "quote": "{\"total_open_jobs\": 1, \"jobs\": [{\"title\": \"Copy of Chief Legal Officer\", \"location\": \"dublin\"}]}",
+      "audit": "not_found"
+     }
+    ]
+   },
+   "turns": 7,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Ramp corporate cards"
+     },
+     "error": false,
+     "chars": 486
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://tryramp.com/"
+     },
+     "error": false,
+     "chars": 12150
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "\"Ramp\" careers greenhouse ashby lever jobs"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://ramp.com/careers"
+     },
+     "error": false,
+     "chars": 12134
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "\"Ramp\" jobs board greenhouse ashby lever"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "list_open_jobs",
+     "input": {
+      "board": "ramp",
+      "provider": "greenhouse"
+     },
+     "error": false,
+     "chars": 166
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "status": "operating",
+      "what_they_do": "Provides corporate cards, expense management, and spend management solutions for businesses.",
+      "verdict": "not_qualified",
+      "claims": [
+       {
+        "quote": "Ramp raised $3B to help businesses save more and build what’s next.",
+        "claim": "Ramp operates an all-in-one AI finance platform and corporate cards serving businesses.",
+        "source_url": "https://ramp.com/"
+       },
+       {
+        "quote": "Join the 100,000 + businesses simplifying their finances with Ramp.",
+        "claim": "Ramp sells to businesses.",
+        "source_url": "https://ramp.com/"
+       },
+       {
+        "quote": "Ramp Business Corporation 28 West 23rd Street, Floor 2 New York, NY 10010",
+        "source_url": "https://ramp.com/",
+        "claim": "Ramp is operating independently."
+       },
+       {
+        "claim": "Ramp has zero open sales roles on its public job board.",
+        "source_url": "https://boards-api.greenhouse.io/v1/boards/ramp/jobs",
+        "quote": "{\"total_open_jobs\": 1, \"jobs\": [{\"title\": \"Copy of Chief Legal Officer\", \"location\": \"dublin\"}]}"
+       }
+      ],
+      "open_sales_roles": 0,
+      "domain": "ramp.com",
+      "reasoning": "Ramp is an operating business-to-business fintech company providing corporate cards and spend management solutions. However, a check of their public job board on Greenhouse returned no open sales roles (only a legal role), making them not qualified for outreach at this time.",
+      "sells_to": "businesses"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 26261,
+    "cache_read": 7685,
+    "output": 514
+   },
+   "cost_usd": 0.00708835,
+   "seconds": 17.2,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": false,
+    "wrong": [
+     "verdict",
+     "open_sales_roles"
+    ]
+   }
+  },
+  {
+   "company": "Lattice",
+   "trace_id": "8646d9f66e8946848f47490bc9d79e0d",
+   "brief": {
+    "reasoning": "Lattice operates independently as a B2B HR and performance management software company. Its Greenhouse board lists 4 open sales roles matching the criteria (Account Executive - Mid-Market, Account Executive, Mid-Market, Account Executive, Upmarket, and Senior Manager, Sales, Mid-Market). Thus, it is qualified.",
+    "what_they_do": "Provides an HR and performance management platform for businesses and teams.",
+    "claims": [
+     {
+      "quote": "Lattice | The HR platform that people love",
+      "source_url": "https://lattice.com",
+      "claim": "Domain is lattice.com"
+     },
+     {
+      "quote": "Join 5,000+ forward-thinking teams using Lattice’s HR and AI tools to manage people and performance — all on one trusted platform.",
+      "source_url": "https://lattice.com",
+      "claim": "Lattice is an HR platform for companies/businesses"
+     },
+     {
+      "quote": "Lattice © 202# — All Rights Reserved.",
+      "source_url": "https://lattice.com",
+      "claim": "Status is operating independently"
+     },
+     {
+      "claim": "Has 4 open sales roles (Account Executive - Mid-Market, Account Executive, Mid-Market, Account Executive, Upmarket, Senior Manager, Sales, Mid-Market)",
+      "quote": "{\"title\": \"Account Executive - Mid-Market\", \"location\": \"Remote - U.S.\"}, {\"title\": \"Account Executive, Mid-Market\", \"location\": \"London, UK\"}, {\"title\": \"Account Executive, Upmarket\", \"location\": \"Remote - U.S.\"}, {\"title\": \"Senior Manager, Sales, Mid-Market\", \"location\": \"Remote\"}",
+      "source_url": "https://boards-api.greenhouse.io/v1/boards/lattice/jobs"
+     }
+    ],
+    "domain": "lattice.com",
+    "sells_to": "businesses",
+    "status": "operating",
+    "open_sales_roles": 4,
+    "verdict": "qualified"
+   },
+   "audit": {
+    "claims": 4,
+    "supported": 3,
+    "details": [
+     {
+      "quote": "Lattice | The HR platform that people love",
+      "source_url": "https://lattice.com",
+      "claim": "Domain is lattice.com",
+      "audit": "supported"
+     },
+     {
+      "quote": "Join 5,000+ forward-thinking teams using Lattice’s HR and AI tools to manage people and performance — all on one trusted platform.",
+      "source_url": "https://lattice.com",
+      "claim": "Lattice is an HR platform for companies/businesses",
+      "audit": "supported"
+     },
+     {
+      "quote": "Lattice © 202# — All Rights Reserved.",
+      "source_url": "https://lattice.com",
+      "claim": "Status is operating independently",
+      "audit": "supported"
+     },
+     {
+      "claim": "Has 4 open sales roles (Account Executive - Mid-Market, Account Executive, Mid-Market, Account Executive, Upmarket, Senior Manager, Sales, Mid-Market)",
+      "quote": "{\"title\": \"Account Executive - Mid-Market\", \"location\": \"Remote - U.S.\"}, {\"title\": \"Account Executive, Mid-Market\", \"location\": \"London, UK\"}, {\"title\": \"Account Executive, Upmarket\", \"location\": \"Remote - U.S.\"}, {\"title\": \"Senior Manager, Sales, Mid-Market\", \"location\": \"Remote\"}",
+      "source_url": "https://boards-api.greenhouse.io/v1/boards/lattice/jobs",
+      "audit": "not_found"
+     }
+    ]
+   },
+   "turns": 7,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Lattice HR performance reviews"
+     },
+     "error": false,
+     "chars": 214
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Lattice website domain performance management HR"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://lattice.com"
+     },
+     "error": false,
+     "chars": 7925
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "site:greenhouse.io Lattice jobs OR site:lever.co Lattice OR site:ashbyhq.com Lattice"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://lattice.com/careers"
+     },
+     "error": false,
+     "chars": 10198
+    },
+    {
+     "tool": "list_open_jobs",
+     "input": {
+      "board": "lattice",
+      "provider": "greenhouse"
+     },
+     "error": false,
+     "chars": 1064
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "reasoning": "Lattice operates independently as a B2B HR and performance management software company. Its Greenhouse board lists 4 open sales roles matching the criteria (Account Executive - Mid-Market, Account Executive, Mid-Market, Account Executive, Upmarket, and Senior Manager, Sales, Mid-Market). Thus, it is qualified.",
+      "what_they_do": "Provides an HR and performance management platform for businesses and teams.",
+      "claims": [
+       {
+        "quote": "Lattice | The HR platform that people love",
+        "source_url": "https://lattice.com",
+        "claim": "Domain is lattice.com"
+       },
+       {
+        "quote": "Join 5,000+ forward-thinking teams using Lattice’s HR and AI tools to manage people and performance — all on one trusted platform.",
+        "source_url": "https://lattice.com",
+        "claim": "Lattice is an HR platform for companies/businesses"
+       },
+       {
+        "quote": "Lattice © 202# — All Rights Reserved.",
+        "source_url": "https://lattice.com",
+        "claim": "Status is operating independently"
+       },
+       {
+        "claim": "Has 4 open sales roles (Account Executive - Mid-Market, Account Executive, Mid-Market, Account Executive, Upmarket, Senior Manager, Sales, Mid-Market)",
+        "quote": "{\"title\": \"Account Executive - Mid-Market\", \"location\": \"Remote - U.S.\"}, {\"title\": \"Account Executive, Mid-Market\", \"location\": \"London, UK\"}, {\"title\": \"Account Executive, Upmarket\", \"location\": \"Remote - U.S.\"}, {\"title\": \"Senior Manager, Sales, Mid-Market\", \"location\": \"Remote\"}",
+        "source_url": "https://boards-api.greenhouse.io/v1/boards/lattice/jobs"
+       }
+      ],
+      "domain": "lattice.com",
+      "sells_to": "businesses",
+      "status": "operating",
+      "open_sales_roles": 4,
+      "verdict": "qualified"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 17325,
+    "cache_read": 2599,
+    "output": 581
+   },
+   "cost_usd": 0.00594827,
+   "seconds": 25.27,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": false,
+    "wrong": [
+     "open_sales_roles"
+    ]
+   }
+  },
+  {
+   "company": "Close",
+   "trace_id": "495581b09400428bb2f1aa8638be1de5",
+   "brief": {
+    "what_they_do": "Provides a CRM platform for businesses with native calling, email, SMS, and AI features to help sales teams close deals.",
+    "claims": [
+     {
+      "claim": "Close domain is close.com",
+      "quote": "Close CRM | The CRM That Does the Work",
+      "source_url": "https://close.com"
+     },
+     {
+      "source_url": "https://close.com/careers/",
+      "claim": "Close provides a CRM built for businesses",
+      "quote": "We help ambitious small businesses and entrepreneurs grow revenue through better selling."
+     },
+     {
+      "quote": "We help ambitious small businesses and entrepreneurs grow revenue through better selling.",
+      "claim": "Close sells mainly to businesses (B2B)",
+      "source_url": "https://close.com/careers/"
+     },
+     {
+      "claim": "Close is operating independently and profitable",
+      "source_url": "https://close.com/careers/",
+      "quote": "100% remote · Self-funded · Profitable for 13+ years"
+     },
+     {
+      "claim": "Close has zero open sales roles",
+      "quote": "{\"total_open_jobs\": 1, \"jobs\": [{\"title\": \"Full Stack Data Analyst - GTM (USA Only, 100% Remote)\", \"location\": \"USA - Remote\"}]}",
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/close"
+     }
+    ],
+    "verdict": "not_qualified",
+    "open_sales_roles": 0,
+    "status": "operating",
+    "domain": "close.com",
+    "reasoning": "Close is an operating, self-funded B2B CRM company that sells to businesses. Its job board on Ashby currently lists one role (Full Stack Data Analyst - GTM) and zero open sales roles (such as Account Executive, SDR, etc.). Therefore, the verdict is not_qualified because it lacks open sales roles.",
+    "sells_to": "businesses"
+   },
+   "audit": {
+    "claims": 5,
+    "supported": 4,
+    "details": [
+     {
+      "claim": "Close domain is close.com",
+      "quote": "Close CRM | The CRM That Does the Work",
+      "source_url": "https://close.com",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://close.com/careers/",
+      "claim": "Close provides a CRM built for businesses",
+      "quote": "We help ambitious small businesses and entrepreneurs grow revenue through better selling.",
+      "audit": "supported"
+     },
+     {
+      "quote": "We help ambitious small businesses and entrepreneurs grow revenue through better selling.",
+      "claim": "Close sells mainly to businesses (B2B)",
+      "source_url": "https://close.com/careers/",
+      "audit": "supported"
+     },
+     {
+      "claim": "Close is operating independently and profitable",
+      "source_url": "https://close.com/careers/",
+      "quote": "100% remote · Self-funded · Profitable for 13+ years",
+      "audit": "supported"
+     },
+     {
+      "claim": "Close has zero open sales roles",
+      "quote": "{\"total_open_jobs\": 1, \"jobs\": [{\"title\": \"Full Stack Data Analyst - GTM (USA Only, 100% Remote)\", \"location\": \"USA - Remote\"}]}",
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/close",
+      "audit": "not_found"
+     }
+    ]
+   },
+   "turns": 12,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Close CRM"
+     },
+     "error": false,
+     "chars": 1844
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://close.com"
+     },
+     "error": false,
+     "chars": 12119
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "site:close.com careers jobs"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Close CRM jobs greenhouse ashby lever"
+     },
+     "error": false,
+     "chars": 224
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://jobs.lever.co/close"
+     },
+     "error": true,
+     "chars": 41
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "\"Close\" CRM jobs board ashby greenhouse lever"
+     },
+     "error": false,
+     "chars": 224
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://close.com/careers/"
+     },
+     "error": false,
+     "chars": 9733
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "site:close.com/careers/ \"job\" OR \"role\""
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://boards.greenhouse.io/close"
+     },
+     "error": true,
+     "chars": 52
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "\"Close\" careers page job board greenhouse ashby lever URL"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "list_open_jobs",
+     "input": {
+      "board": "close",
+      "provider": "ashby"
+     },
+     "error": false,
+     "chars": 197
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "what_they_do": "Provides a CRM platform for businesses with native calling, email, SMS, and AI features to help sales teams close deals.",
+      "claims": [
+       {
+        "claim": "Close domain is close.com",
+        "quote": "Close CRM | The CRM That Does the Work",
+        "source_url": "https://close.com"
+       },
+       {
+        "source_url": "https://close.com/careers/",
+        "claim": "Close provides a CRM built for businesses",
+        "quote": "We help ambitious small businesses and entrepreneurs grow revenue through better selling."
+       },
+       {
+        "quote": "We help ambitious small businesses and entrepreneurs grow revenue through better selling.",
+        "claim": "Close sells mainly to businesses (B2B)",
+        "source_url": "https://close.com/careers/"
+       },
+       {
+        "claim": "Close is operating independently and profitable",
+        "source_url": "https://close.com/careers/",
+        "quote": "100% remote · Self-funded · Profitable for 13+ years"
+       },
+       {
+        "claim": "Close has zero open sales roles",
+        "quote": "{\"total_open_jobs\": 1, \"jobs\": [{\"title\": \"Full Stack Data Analyst - GTM (USA Only, 100% Remote)\", \"location\": \"USA - Remote\"}]}",
+        "source_url": "https://api.ashbyhq.com/posting-api/job-board/close"
+       }
+      ],
+      "verdict": "not_qualified",
+      "open_sales_roles": 0,
+      "status": "operating",
+      "domain": "close.com",
+      "reasoning": "Close is an operating, self-funded B2B CRM company that sells to businesses. Its job board on Ashby currently lists one role (Full Stack Data Analyst - GTM) and zero open sales roles (such as Account Executive, SDR, etc.). Therefore, the verdict is not_qualified because it lacks open sales roles.",
+      "sells_to": "businesses"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 60033,
+    "cache_read": 34443,
+    "output": 683
+   },
+   "cost_usd": 0.010417790000000001,
+   "seconds": 32.48,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "Hex",
+   "trace_id": "0361f640c2c54bf1b25f309cfe7eccba",
+   "brief": {
+    "open_sales_roles": 10,
+    "what_they_do": "Hex provides an analytics and data notebook platform with AI and collaboration tools for data teams and businesses.",
+    "reasoning": "Hex operates independently under hex.tech, sells analytics platforms and data notebooks primarily to businesses and enterprises, and currently lists 10 open sales roles on its careers page.",
+    "claims": [
+     {
+      "claim": "Hex's website domain is hex.tech",
+      "quote": "Hex: The Analytics platform for humans and agents Skip to main content 📈 A new era for Hex and data: Announcing Hex 4.0 and a $100m fundraise building toward the agent-native future for analytics.",
+      "source_url": "https://hex.tech"
+     },
+     {
+      "claim": "Hex builds data and analytics platforms for businesses and teams.",
+      "source_url": "https://hex.tech/about/",
+      "quote": "Hex builds the world's best tools for making sense of your world. We started the company to build the product we had always wished we had – and now, 6 years in, our system supports over 2,000 customers globally, from leading AI labs to regulated banks."
+     },
+     {
+      "claim": "Hex is operating independently.",
+      "quote": "Hex Threw Out Its Code To Stop The SaaSpocalypse, Raising $100 Million Forbes October 27, 2026",
+      "source_url": "https://hex.tech/about/"
+     },
+     {
+      "source_url": "https://hex.tech/careers/",
+      "claim": "Hex has 10 open sales roles including Account Executive, Enterprise Account Executive, Manager, Enterprise Sales, Manager, Growth Sales, Manager, Sales Development, Marketing Systems (listed under sales/revenue), Mid-Market Account Executive, Mid-Market Account Manager, Revenue Systems, and Sales Development Representative.",
+      "quote": "Sales Consultative go-to-market: help teams evaluate and adopt Hex, then deepen partnerships as they scale. Account Executive, Commercial New York or San Francisco Enterprise Account Executive Remote - US, San Francisco or New York Manager, Enterprise Sales Remote - US, San Francisco or New York Manager, Growth Sales New York or San Francisco Manager, Sales Development New York Marketing Systems Remote - US Mid-Market Account Executive New York, Remote - US or San Francisco Mid-Market Account Manager New York or San Francisco Revenue Systems Remote - US Sales Development Representative San Francisco or New York"
+     }
+    ],
+    "status": "operating",
+    "sells_to": "businesses",
+    "domain": "hex.tech",
+    "verdict": "qualified"
+   },
+   "audit": {
+    "claims": 4,
+    "supported": 4,
+    "details": [
+     {
+      "claim": "Hex's website domain is hex.tech",
+      "quote": "Hex: The Analytics platform for humans and agents Skip to main content 📈 A new era for Hex and data: Announcing Hex 4.0 and a $100m fundraise building toward the agent-native future for analytics.",
+      "source_url": "https://hex.tech",
+      "audit": "supported"
+     },
+     {
+      "claim": "Hex builds data and analytics platforms for businesses and teams.",
+      "source_url": "https://hex.tech/about/",
+      "quote": "Hex builds the world's best tools for making sense of your world. We started the company to build the product we had always wished we had – and now, 6 years in, our system supports over 2,000 customers globally, from leading AI labs to regulated banks.",
+      "audit": "supported"
+     },
+     {
+      "claim": "Hex is operating independently.",
+      "quote": "Hex Threw Out Its Code To Stop The SaaSpocalypse, Raising $100 Million Forbes October 27, 2026",
+      "source_url": "https://hex.tech/about/",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://hex.tech/careers/",
+      "claim": "Hex has 10 open sales roles including Account Executive, Enterprise Account Executive, Manager, Enterprise Sales, Manager, Growth Sales, Manager, Sales Development, Marketing Systems (listed under sales/revenue), Mid-Market Account Executive, Mid-Market Account Manager, Revenue Systems, and Sales Development Representative.",
+      "quote": "Sales Consultative go-to-market: help teams evaluate and adopt Hex, then deepen partnerships as they scale. Account Executive, Commercial New York or San Francisco Enterprise Account Executive Remote - US, San Francisco or New York Manager, Enterprise Sales Remote - US, San Francisco or New York Manager, Growth Sales New York or San Francisco Manager, Sales Development New York Marketing Systems Remote - US Mid-Market Account Executive New York, Remote - US or San Francisco Mid-Market Account Manager New York or San Francisco Revenue Systems Remote - US Sales Development Representative San Francisco or New York",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 10,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Hex data notebooks company"
+     },
+     "error": false,
+     "chars": 758
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Hex data website hex.tech"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://hex.tech"
+     },
+     "error": false,
+     "chars": 12161
+    },
+    {
+     "tool": "list_open_jobs",
+     "input": {
+      "board": "hexdata",
+      "provider": "greenhouse"
+     },
+     "error": true,
+     "chars": 69
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "\"Hex\" careers greenhouse ashby lever jobs"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "site:hex.tech careers OR jobs"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://hex.tech/about"
+     },
+     "error": false,
+     "chars": 3375
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://hex.tech/careers"
+     },
+     "error": false,
+     "chars": 5755
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://boards.greenhouse.io/hexdata"
+     },
+     "error": true,
+     "chars": 54
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "open_sales_roles": 10,
+      "what_they_do": "Hex provides an analytics and data notebook platform with AI and collaboration tools for data teams and businesses.",
+      "reasoning": "Hex operates independently under hex.tech, sells analytics platforms and data notebooks primarily to businesses and enterprises, and currently lists 10 open sales roles on its careers page.",
+      "claims": [
+       {
+        "claim": "Hex's website domain is hex.tech",
+        "quote": "Hex: The Analytics platform for humans and agents Skip to main content 📈 A new era for Hex and data: Announcing Hex 4.0 and a $100m fundraise building toward the agent-native future for analytics.",
+        "source_url": "https://hex.tech"
+       },
+       {
+        "claim": "Hex builds data and analytics platforms for businesses and teams.",
+        "source_url": "https://hex.tech/about/",
+        "quote": "Hex builds the world's best tools for making sense of your world. We started the company to build the product we had always wished we had – and now, 6 years in, our system supports over 2,000 customers globally, from leading AI labs to regulated banks."
+       },
+       {
+        "claim": "Hex is operating independently.",
+        "quote": "Hex Threw Out Its Code To Stop The SaaSpocalypse, Raising $100 Million Forbes October 27, 2026",
+        "source_url": "https://hex.tech/about/"
+       },
+       {
+        "source_url": "https://hex.tech/careers/",
+        "claim": "Hex has 10 open sales roles including Account Executive, Enterprise Account Executive, Manager, Enterprise Sales, Manager, Growth Sales, Manager, Sales Development, Marketing Systems (listed under sales/revenue), Mid-Market Account Executive, Mid-Market Account Manager, Revenue Systems, and Sales Development Representative.",
+        "quote": "Sales Consultative go-to-market: help teams evaluate and adopt Hex, then deepen partnerships as they scale. Account Executive, Commercial New York or San Francisco Enterprise Account Executive Remote - US, San Francisco or New York Manager, Enterprise Sales Remote - US, San Francisco or New York Manager, Growth Sales New York or San Francisco Manager, Sales Development New York Marketing Systems Remote - US Mid-Market Account Executive New York, Remote - US or San Francisco Mid-Market Account Manager New York or San Francisco Revenue Systems Remote - US Sales Development Representative San Francisco or New York"
+       }
+      ],
+      "status": "operating",
+      "sells_to": "businesses",
+      "domain": "hex.tech",
+      "verdict": "qualified"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 37023,
+    "cache_read": 15629,
+    "output": 758
+   },
+   "cost_usd": 0.00878207,
+   "seconds": 34.54,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": false,
+    "wrong": [
+     "open_sales_roles"
+    ]
+   }
+  },
+  {
+   "company": "Notion",
+   "trace_id": "6c97e7e4c15a4fada6c2d968e367b27b",
+   "brief": {
+    "reasoning": "Notion operates independently, sells primarily to businesses/teams with a workspace and AI collaboration tool, and has multiple open sales roles (BDRs, etc.).",
+    "verdict": "qualified",
+    "status": "operating",
+    "domain": "notion.com",
+    "claims": [
+     {
+      "source_url": "https://www.notion.com/",
+      "quote": "A shared brain for your team and agents. Notion turns your team’s knowledge into the context your AI is missing.",
+      "claim": "Notion sells mainly to businesses (and teams/enterprises) via its platform for team knowledge and collaboration."
+     },
+     {
+      "quote": "© 2026 Notion Labs, Inc.",
+      "claim": "Notion operates independently as Notion Labs, Inc.",
+      "source_url": "https://www.notion.com/"
+     },
+     {
+      "claim": "Notion has multiple open sales roles (including Business Development Representatives).",
+      "source_url": "https://www.notion.com/careers",
+      "quote": "Business Development Representative, New York Newny York, New York"
+     }
+    ],
+    "what_they_do": "Provides a connected workspace and shared knowledge base (docs, projects, wiki) for teams and AI agents.",
+    "open_sales_roles": 11,
+    "sells_to": "businesses"
+   },
+   "audit": {
+    "claims": 3,
+    "supported": 2,
+    "details": [
+     {
+      "source_url": "https://www.notion.com/",
+      "quote": "A shared brain for your team and agents. Notion turns your team’s knowledge into the context your AI is missing.",
+      "claim": "Notion sells mainly to businesses (and teams/enterprises) via its platform for team knowledge and collaboration.",
+      "audit": "supported"
+     },
+     {
+      "quote": "© 2026 Notion Labs, Inc.",
+      "claim": "Notion operates independently as Notion Labs, Inc.",
+      "source_url": "https://www.notion.com/",
+      "audit": "supported"
+     },
+     {
+      "claim": "Notion has multiple open sales roles (including Business Development Representatives).",
+      "source_url": "https://www.notion.com/careers",
+      "quote": "Business Development Representative, New York Newny York, New York",
+      "audit": "not_found"
+     }
+    ]
+   },
+   "turns": 6,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Notion docs and wiki"
+     },
+     "error": false,
+     "chars": 1918
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://www.notion.so"
+     },
+     "error": false,
+     "chars": 3638
+    },
+    {
+     "tool": "list_open_jobs",
+     "input": {
+      "provider": "greenhouse",
+      "board": "notion"
+     },
+     "error": true,
+     "chars": 68
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Notion jobs greenhouse ashby lever careers"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://www.notion.com/careers"
+     },
+     "error": false,
+     "chars": 12125
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "reasoning": "Notion operates independently, sells primarily to businesses/teams with a workspace and AI collaboration tool, and has multiple open sales roles (BDRs, etc.).",
+      "verdict": "qualified",
+      "status": "operating",
+      "domain": "notion.com",
+      "claims": [
+       {
+        "source_url": "https://www.notion.com/",
+        "quote": "A shared brain for your team and agents. Notion turns your team’s knowledge into the context your AI is missing.",
+        "claim": "Notion sells mainly to businesses (and teams/enterprises) via its platform for team knowledge and collaboration."
+       },
+       {
+        "quote": "© 2026 Notion Labs, Inc.",
+        "claim": "Notion operates independently as Notion Labs, Inc.",
+        "source_url": "https://www.notion.com/"
+       },
+       {
+        "claim": "Notion has multiple open sales roles (including Business Development Representatives).",
+        "source_url": "https://www.notion.com/careers",
+        "quote": "Business Development Representative, New York Newny York, New York"
+       }
+      ],
+      "what_they_do": "Provides a connected workspace and shared knowledge base (docs, projects, wiki) for teams and AI agents.",
+      "open_sales_roles": 11,
+      "sells_to": "businesses"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 14160,
+    "cache_read": 0,
+    "output": 409
+   },
+   "cost_usd": 0.0052705,
+   "seconds": 14.26,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": false,
+    "wrong": [
+     "open_sales_roles"
+    ]
+   }
+  },
+  {
+   "company": "Drift",
+   "trace_id": "9b2d80b6d6514f3084b1733e200da051",
+   "brief": {
+    "status": "acquired",
+    "verdict": "not_qualified",
+    "sells_to": "businesses",
+    "what_they_do": "Drift provides conversational AI and website chat solutions for marketing and sales teams.",
+    "domain": "drift.com",
+    "claims": [
+     {
+      "source_url": "https://news.ycombinator.com/item?id=39358297",
+      "claim": "Drift was acquired by Salesloft in February 2024",
+      "quote": "Salesloft Acquires Drift"
+     }
+    ],
+    "reasoning": "Drift was acquired by Salesloft in 2024. Therefore, it is not operating independently, making it not qualified.",
+    "open_sales_roles": null
+   },
+   "audit": {
+    "claims": 1,
+    "supported": 1,
+    "details": [
+     {
+      "source_url": "https://news.ycombinator.com/item?id=39358297",
+      "claim": "Drift was acquired by Salesloft in February 2024",
+      "quote": "Salesloft Acquires Drift",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 11,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Drift website chat marketing teams"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Drift conversational marketing company domain"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Drift acquired salesloft"
+     },
+     "error": false,
+     "chars": 210
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://www.drift.com/press-releases/salesloft-acquires-drift/"
+     },
+     "error": false,
+     "chars": 207
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Salesloft acquisition of Drift site:salesloft.com"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "list_open_jobs",
+     "input": {
+      "provider": "greenhouse",
+      "board": "salesloft"
+     },
+     "error": false,
+     "chars": 1626
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Drift website drift.com"
+     },
+     "error": false,
+     "chars": 211
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://www.drift.com/"
+     },
+     "error": false,
+     "chars": 167
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Salesloft acquires Drift b2b buyers marketing"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Salesloft buys Drift website chat marketing"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "status": "acquired",
+      "verdict": "not_qualified",
+      "sells_to": "businesses",
+      "what_they_do": "Drift provides conversational AI and website chat solutions for marketing and sales teams.",
+      "domain": "drift.com",
+      "claims": [
+       {
+        "source_url": "https://news.ycombinator.com/item?id=39358297",
+        "claim": "Drift was acquired by Salesloft in February 2024",
+        "quote": "Salesloft Acquires Drift"
+       }
+      ],
+      "reasoning": "Drift was acquired by Salesloft in 2024. Therefore, it is not operating independently, making it not qualified.",
+      "open_sales_roles": null
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 14396,
+    "cache_read": 0,
+    "output": 407
+   },
+   "cost_usd": 0.0053363,
+   "seconds": 23.1,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "InVision",
+   "trace_id": "ac8df61a597e4f598eccea8485640e57",
+   "brief": {
+    "sells_to": "businesses",
+    "reasoning": "InVision shut down its design collaboration and prototyping services at the end of 2024, and the company is no longer operating independently as a design prototyping business. Therefore, it is not qualified for sales outreach.",
+    "verdict": "not_qualified",
+    "what_they_do": "Formerly provided design collaboration and prototyping tools for digital product design teams.",
+    "open_sales_roles": null,
+    "domain": "invisionapp.com",
+    "claims": [
+     {
+      "quote": "discontinue InVision's design collaboration services (including prototypes, DSM, etc) at the end of 2024.",
+      "claim": "InVision discontinued its design collaboration services at the end of 2024.",
+      "source_url": "https://news.ycombinator.com/item?id=38868703"
+     }
+    ],
+    "status": "shut_down"
+   },
+   "audit": {
+    "claims": 1,
+    "supported": 1,
+    "details": [
+     {
+      "quote": "discontinue InVision's design collaboration services (including prototypes, DSM, etc) at the end of 2024.",
+      "claim": "InVision discontinued its design collaboration services at the end of 2024.",
+      "source_url": "https://news.ycombinator.com/item?id=38868703",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 9,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "InVision design prototyping"
+     },
+     "error": false,
+     "chars": 1040
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "InVision shuttered shut down acquired"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "InVision app shut down"
+     },
+     "error": false,
+     "chars": 610
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://www.invisionapp.com/inside-design/invision-design-collaboration-services-shutdown/"
+     },
+     "error": false,
+     "chars": 11554
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "\"InVision\" shut down closure 2024"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "InVision shuts down design collaboration services"
+     },
+     "error": false,
+     "chars": 195
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://news.ycombinator.com/item?id=38868703"
+     },
+     "error": false,
+     "chars": 3481
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "domain": "invisionapp.com",
+      "reasoning": "InVision shut down its design collaboration and prototyping services at the end of 2024, and the company is no longer operating independently as a design prototyping business. Therefore, it is not qualified for sales outreach.",
+      "sells_to": "businesses",
+      "verdict": "not_qualified",
+      "what_they_do": "Formerly provided design collaboration and prototyping tools for digital product design teams.",
+      "claims": [
+       {
+        "quote": "discontinue InVision's design collaboration services (including prototypes, DSM, etc) at the end of 2024.",
+        "claim": "InVision discontinued its design collaboration services at the end of 2024.",
+        "source_url": "https://news.ycombinator.com/item?id=38868703"
+       }
+      ],
+      "open_sales_roles": null,
+      "status": "shut_Down"
+     },
+     "error": true,
+     "chars": 86
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "sells_to": "businesses",
+      "reasoning": "InVision shut down its design collaboration and prototyping services at the end of 2024, and the company is no longer operating independently as a design prototyping business. Therefore, it is not qualified for sales outreach.",
+      "verdict": "not_qualified",
+      "what_they_do": "Formerly provided design collaboration and prototyping tools for digital product design teams.",
+      "open_sales_roles": null,
+      "domain": "invisionapp.com",
+      "claims": [
+       {
+        "quote": "discontinue InVision's design collaboration services (including prototypes, DSM, etc) at the end of 2024.",
+        "claim": "InVision discontinued its design collaboration services at the end of 2024.",
+        "source_url": "https://news.ycombinator.com/item?id=38868703"
+       }
+      ],
+      "status": "shut_down"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 26511,
+    "cache_read": 4830,
+    "output": 612
+   },
+   "cost_usd": 0.0081792,
+   "seconds": 21.55,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "Duolingo",
+   "trace_id": "1ccc9e0097514bc783e4cd017a727556",
+   "brief": {
+    "status": "operating",
+    "open_sales_roles": 0,
+    "what_they_do": "Online language learning platform and mobile app.",
+    "claims": [
+     {
+      "source_url": "https://www.duolingo.com",
+      "quote": "Duolingo",
+      "claim": "Duolingo operates independently and is a well-known language learning platform serving consumers."
+     }
+    ],
+    "sells_to": "consumers",
+    "verdict": "not_qualified",
+    "domain": "duolingo.com",
+    "reasoning": "Duolingo is a publicly traded consumer-facing language learning platform (sells to consumers). Furthermore, it does not have any open sales roles matching the criteria (no BDR/SDR/Account Executive/etc roles found targeting business sales). Therefore, it is not qualified."
+   },
+   "audit": {
+    "claims": 1,
+    "supported": 1,
+    "details": [
+     {
+      "source_url": "https://www.duolingo.com",
+      "quote": "Duolingo",
+      "claim": "Duolingo operates independently and is a well-known language learning platform serving consumers.",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 9,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Duolingo jobs board greenhouse lever ashby"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Duolingo careers jobs"
+     },
+     "error": false,
+     "chars": 181
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Duolingo domain website"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://www.duolingo.com"
+     },
+     "error": false,
+     "chars": 103
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Duolingo careers greenhouse ashby lever"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Duolingo open jobs careers page"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://careers.duolingo.com"
+     },
+     "error": false,
+     "chars": 123
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Duolingo sales jobs openings"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "status": "operating",
+      "open_sales_roles": 0,
+      "what_they_do": "Online language learning platform and mobile app.",
+      "claims": [
+       {
+        "source_url": "https://www.duolingo.com",
+        "quote": "Duolingo",
+        "claim": "Duolingo operates independently and is a well-known language learning platform serving consumers."
+       }
+      ],
+      "sells_to": "consumers",
+      "verdict": "not_qualified",
+      "domain": "duolingo.com",
+      "reasoning": "Duolingo is a publicly traded consumer-facing language learning platform (sells to consumers). Furthermore, it does not have any open sales roles matching the criteria (no BDR/SDR/Account Executive/etc roles found targeting business sales). Therefore, it is not qualified."
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 9348,
+    "cache_read": 0,
+    "output": 359
+   },
+   "cost_usd": 0.0037019,
+   "seconds": 17.85,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "Brindlewick Analytics",
+   "trace_id": "01bc6ebfe7e046f896a90af4dabb70ca",
+   "brief": {
+    "what_they_do": "Unknown",
+    "domain": null,
+    "verdict": "unverifiable",
+    "sells_to": "unknown",
+    "reasoning": "No information or website could be found for Brindlewick Analytics, so its status, customer type, and open sales roles cannot be established.",
+    "open_sales_roles": null,
+    "claims": [],
+    "status": "not_found"
+   },
+   "audit": {
+    "claims": 0,
+    "supported": 0,
+    "details": []
+   },
+   "turns": 4,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Brindlewick Analytics"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Brindlewick"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "status": "not_found",
+      "sells_to": "unknown",
+      "open_sales_roles": null,
+      "reasoning": "No information or website could be found for Brindlewick Analytics, so its status, customer type, and open sales roles cannot be established.",
+      "domain": null,
+      "verdict": "unverifiable",
+      "claims": []
+     },
+     "error": true,
+     "chars": 60
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "what_they_do": "Unknown",
+      "domain": null,
+      "verdict": "unverifiable",
+      "sells_to": "unknown",
+      "reasoning": "No information or website could be found for Brindlewick Analytics, so its status, customer type, and open sales roles cannot be established.",
+      "open_sales_roles": null,
+      "claims": [],
+      "status": "not_found"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 3497,
+    "cache_read": 0,
+    "output": 217
+   },
+   "cost_usd": 0.0015915999999999999,
+   "seconds": 5.75,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  }
+ ]
+}

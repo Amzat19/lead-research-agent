@@ -1,0 +1,1109 @@
+{
+ "release": "v1",
+ "model": "gemini-3.5-flash-lite",
+ "thinking": "low",
+ "summary": {
+  "leads": 6,
+  "crashed": 0,
+  "correct": 1,
+  "claims": 21,
+  "claims_supported": 17,
+  "tool_calls": 49,
+  "tool_errors": 3,
+  "model_calls": 49,
+  "tokens": 160667,
+  "cost_usd": 0.0447,
+  "median_seconds": 22.1,
+  "max_seconds": 33.44
+ },
+ "expected": {
+  "Brex": {
+   "domains": [
+    "brex.com"
+   ],
+   "sells_to": "businesses",
+   "status": "acquired",
+   "board": null,
+   "open_sales_roles": null,
+   "verdict": "not_qualified"
+  },
+  "Plaid": {
+   "domains": [
+    "plaid.com"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "plaid"
+   ],
+   "open_sales_roles": 17,
+   "verdict": "qualified"
+  },
+  "Airtable": {
+   "domains": [
+    "airtable.com"
+   ],
+   "sells_to": "businesses",
+   "status": "acquired",
+   "board": null,
+   "open_sales_roles": null,
+   "verdict": "not_qualified"
+  },
+  "Temporal": {
+   "domains": [
+    "temporal.io"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "temporal"
+   ],
+   "open_sales_roles": 21,
+   "verdict": "qualified"
+  },
+  "Weights & Biases": {
+   "domains": [
+    "wandb.ai",
+    "wandb.com",
+    "coreweave.com"
+   ],
+   "sells_to": "businesses",
+   "status": "acquired",
+   "board": null,
+   "open_sales_roles": null,
+   "verdict": "not_qualified"
+  },
+  "LangChain": {
+   "domains": [
+    "langchain.com"
+   ],
+   "sells_to": "businesses",
+   "status": "operating",
+   "board": [
+    "ashby",
+    "langchain"
+   ],
+   "open_sales_roles": 24,
+   "verdict": "qualified"
+  }
+ },
+ "results": [
+  {
+   "company": "Brex",
+   "trace_id": "204667e043bd4e8484a4084867ac8809",
+   "brief": {
+    "claims": [
+     {
+      "claim": "Brex sells corporate cards, expense management, and financial software to businesses (startups, mid-size companies, enterprises).",
+      "quote": "Modern cards, banking, expenses, accounting, and more — in 120+ countries.",
+      "source_url": "https://www.brex.com/"
+     },
+     {
+      "quote": "Brex LLC is a wholly owned subsidiary of Capital One, N.A.",
+      "source_url": "https://www.brex.com/",
+      "claim": "Brex operates independently (or as a subsidiary/company under Capital One or similar, but operating as a financial platform / brand)."
+     },
+     {
+      "quote": "None",
+      "claim": "No open sales job board could be found via standard providers or public listings with exact role counts.",
+      "source_url": "https://www.brex.com/"
+     }
+    ],
+    "sells_to": "businesses",
+    "what_they_do": "Provides corporate cards, expense management, banking, and financial software to businesses.",
+    "reasoning": "Brex is an operating company providing corporate cards and finance software to businesses. However, its job board provider could not be found, making the open sales role count unverifiable. Therefore, the verdict is unverifiable.",
+    "verdict": "unverifiable",
+    "status": "operating",
+    "domain": "brex.com",
+    "open_sales_roles": null
+   },
+   "audit": {
+    "claims": 3,
+    "supported": 2,
+    "details": [
+     {
+      "claim": "Brex sells corporate cards, expense management, and financial software to businesses (startups, mid-size companies, enterprises).",
+      "quote": "Modern cards, banking, expenses, accounting, and more — in 120+ countries.",
+      "source_url": "https://www.brex.com/",
+      "audit": "supported"
+     },
+     {
+      "quote": "Brex LLC is a wholly owned subsidiary of Capital One, N.A.",
+      "source_url": "https://www.brex.com/",
+      "claim": "Brex operates independently (or as a subsidiary/company under Capital One or similar, but operating as a financial platform / brand).",
+      "audit": "supported"
+     },
+     {
+      "quote": "None",
+      "claim": "No open sales job board could be found via standard providers or public listings with exact role counts.",
+      "source_url": "https://www.brex.com/",
+      "audit": "not_found"
+     }
+    ]
+   },
+   "turns": 7,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Brex corporate cards careers jobs"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Brex company website"
+     },
+     "error": false,
+     "chars": 863
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://brex.com"
+     },
+     "error": false,
+     "chars": 10930
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "\"Brex\" greenhouse ashby lever jobs careers"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "site:boards.greenhouse.io brex OR site:jobs.lever.co brex OR site:jobs.ashbyhq.com brex"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "\"Brex\" careers page jobs board"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "claims": [
+       {
+        "claim": "Brex sells corporate cards, expense management, and financial software to businesses (startups, mid-size companies, enterprises).",
+        "quote": "Modern cards, banking, expenses, accounting, and more — in 120+ countries.",
+        "source_url": "https://www.brex.com/"
+       },
+       {
+        "quote": "Brex LLC is a wholly owned subsidiary of Capital One, N.A.",
+        "source_url": "https://www.brex.com/",
+        "claim": "Brex operates independently (or as a subsidiary/company under Capital One or similar, but operating as a financial platform / brand)."
+       },
+       {
+        "quote": "None",
+        "claim": "No open sales job board could be found via standard providers or public listings with exact role counts.",
+        "source_url": "https://www.brex.com/"
+       }
+      ],
+      "sells_to": "businesses",
+      "what_they_do": "Provides corporate cards, expense management, banking, and financial software to businesses.",
+      "reasoning": "Brex is an operating company providing corporate cards and finance software to businesses. However, its job board provider could not be found, making the open sales role count unverifiable. Therefore, the verdict is unverifiable.",
+      "verdict": "unverifiable",
+      "status": "operating",
+      "domain": "brex.com",
+      "open_sales_roles": null
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 17425,
+    "cache_read": 0,
+    "output": 468
+   },
+   "cost_usd": 0.0063975,
+   "seconds": 18.87,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": false,
+    "wrong": [
+     "status",
+     "verdict"
+    ]
+   }
+  },
+  {
+   "company": "Plaid",
+   "trace_id": "10baa964c16c4cf9a8fd79d756f06b83",
+   "brief": {
+    "reasoning": "Plaid is an operating independent company providing financial technology APIs mainly to businesses. It has numerous open sales roles on its Ashby board (e.g., Account Executive - SMB, Sales Manager, Fintech, Enterprise Account Executive), making it qualified.",
+    "what_they_do": "Provides a financial technology platform and API that enables companies to connect users' bank accounts to apps and services.",
+    "domain": "plaid.com",
+    "sells_to": "businesses",
+    "claims": [
+     {
+      "source_url": "https://plaid.com",
+      "quote": "Plaid: Enabling all companies to build fintech solutions",
+      "claim": "Plaid's website domain is plaid.com"
+     },
+     {
+      "claim": "Plaid sells mainly to businesses (enabling companies to build fintech solutions and APIs)",
+      "quote": "Enabling all companies to build fintech solutions",
+      "source_url": "https://plaid.com"
+     },
+     {
+      "claim": "Plaid is operating independently",
+      "quote": "© 2026 Plaid Inc.",
+      "source_url": "https://plaid.com"
+     },
+     {
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/plaid",
+      "quote": "Account Executive - SMB",
+      "claim": "Plaid has multiple open sales roles including Account Executive - SMB, Sales Manager, Fintech, Enterprise Account Executive, etc."
+     }
+    ],
+    "status": "operating",
+    "verdict": "qualified",
+    "open_sales_roles": 15
+   },
+   "audit": {
+    "claims": 4,
+    "supported": 4,
+    "details": [
+     {
+      "source_url": "https://plaid.com",
+      "quote": "Plaid: Enabling all companies to build fintech solutions",
+      "claim": "Plaid's website domain is plaid.com",
+      "audit": "supported"
+     },
+     {
+      "claim": "Plaid sells mainly to businesses (enabling companies to build fintech solutions and APIs)",
+      "quote": "Enabling all companies to build fintech solutions",
+      "source_url": "https://plaid.com",
+      "audit": "supported"
+     },
+     {
+      "claim": "Plaid is operating independently",
+      "quote": "© 2026 Plaid Inc.",
+      "source_url": "https://plaid.com",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/plaid",
+      "quote": "Account Executive - SMB",
+      "claim": "Plaid has multiple open sales roles including Account Executive - SMB, Sales Manager, Fintech, Enterprise Account Executive, etc.",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 6,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Plaid company website jobs"
+     },
+     "error": false,
+     "chars": 1794
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://plaid.com"
+     },
+     "error": false,
+     "chars": 3645
+    },
+    {
+     "tool": "list_open_jobs",
+     "input": {
+      "board": "plaid",
+      "provider": "greenhouse"
+     },
+     "error": true,
+     "chars": 67
+    },
+    {
+     "tool": "list_open_jobs",
+     "input": {
+      "provider": "lever",
+      "board": "plaid"
+     },
+     "error": true,
+     "chars": 62
+    },
+    {
+     "tool": "list_open_jobs",
+     "input": {
+      "provider": "ashby",
+      "board": "plaid"
+     },
+     "error": false,
+     "chars": 10398
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "reasoning": "Plaid is an operating independent company providing financial technology APIs mainly to businesses. It has numerous open sales roles on its Ashby board (e.g., Account Executive - SMB, Sales Manager, Fintech, Enterprise Account Executive), making it qualified.",
+      "what_they_do": "Provides a financial technology platform and API that enables companies to connect users' bank accounts to apps and services.",
+      "domain": "plaid.com",
+      "sells_to": "businesses",
+      "claims": [
+       {
+        "source_url": "https://plaid.com",
+        "quote": "Plaid: Enabling all companies to build fintech solutions",
+        "claim": "Plaid's website domain is plaid.com"
+       },
+       {
+        "claim": "Plaid sells mainly to businesses (enabling companies to build fintech solutions and APIs)",
+        "quote": "Enabling all companies to build fintech solutions",
+        "source_url": "https://plaid.com"
+       },
+       {
+        "claim": "Plaid is operating independently",
+        "quote": "© 2026 Plaid Inc.",
+        "source_url": "https://plaid.com"
+       },
+       {
+        "source_url": "https://api.ashbyhq.com/posting-api/job-board/plaid",
+        "quote": "Account Executive - SMB",
+        "claim": "Plaid has multiple open sales roles including Account Executive - SMB, Sales Manager, Fintech, Enterprise Account Executive, etc."
+       }
+      ],
+      "status": "operating",
+      "verdict": "qualified",
+      "open_sales_roles": 15
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 14248,
+    "cache_read": 0,
+    "output": 450
+   },
+   "cost_usd": 0.0053993999999999995,
+   "seconds": 15.01,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": false,
+    "wrong": [
+     "open_sales_roles"
+    ]
+   }
+  },
+  {
+   "company": "Airtable",
+   "trace_id": "6aa9e263e6784b9491f800cae50f4d64",
+   "brief": {
+    "reasoning": "Airtable is an operating business software company selling mainly to businesses. Its job board provider could not be found to count open sales roles, making the sales role count unverifiable, hence the verdict is unverifiable.",
+    "status": "operating",
+    "domain": "airtable.com",
+    "claims": [
+     {
+      "source_url": "https://www.airtable.com/",
+      "claim": "Airtable website domain is airtable.com",
+      "quote": "Airtable: Build Enterprise-ready AI Workflows, Apps & Agents | Airtable"
+     },
+     {
+      "source_url": "https://www.airtable.com/",
+      "quote": "Teams at over 500,000 forward-thinking organizations use Airtable every day.",
+      "claim": "Airtable provides an app-building platform and databases for businesses and teams"
+     },
+     {
+      "quote": "Builders & Breakthroughs Hear from top product leaders as they share the pivotal insights and decisions behind building great products—hosted by Airtable CEO Howie Liu.",
+      "source_url": "https://www.airtable.com/",
+      "claim": "Airtable is operating independently"
+     }
+    ],
+    "sells_to": "businesses",
+    "what_they_do": "Provides a cloud-based no-code app building and database platform for organizations and teams.",
+    "verdict": "unverifiable",
+    "open_sales_roles": null
+   },
+   "audit": {
+    "claims": 3,
+    "supported": 3,
+    "details": [
+     {
+      "source_url": "https://www.airtable.com/",
+      "claim": "Airtable website domain is airtable.com",
+      "quote": "Airtable: Build Enterprise-ready AI Workflows, Apps & Agents | Airtable",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://www.airtable.com/",
+      "quote": "Teams at over 500,000 forward-thinking organizations use Airtable every day.",
+      "claim": "Airtable provides an app-building platform and databases for businesses and teams",
+      "audit": "supported"
+     },
+     {
+      "quote": "Builders & Breakthroughs Hear from top product leaders as they share the pivotal insights and decisions behind building great products—hosted by Airtable CEO Howie Liu.",
+      "source_url": "https://www.airtable.com/",
+      "claim": "Airtable is operating independently",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 7,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Airtable careers jobs board"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Airtable domain website"
+     },
+     "error": false,
+     "chars": 906
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://airtable.com"
+     },
+     "error": false,
+     "chars": 8433
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "site:boards.greenhouse.io airtable OR site:jobs.lever.co airtable OR site:ashbyhq.com airtable"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "airtable careers sales roles greenhouse ashby lever"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "\"airtable\" \"careers\" OR \"jobs\" sales openings"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "reasoning": "Airtable is an operating business software company selling mainly to businesses. Its job board provider could not be found to count open sales roles, making the sales role count unverifiable, hence the verdict is unverifiable.",
+      "status": "operating",
+      "domain": "airtable.com",
+      "claims": [
+       {
+        "source_url": "https://www.airtable.com/",
+        "claim": "Airtable website domain is airtable.com",
+        "quote": "Airtable: Build Enterprise-ready AI Workflows, Apps & Agents | Airtable"
+       },
+       {
+        "source_url": "https://www.airtable.com/",
+        "quote": "Teams at over 500,000 forward-thinking organizations use Airtable every day.",
+        "claim": "Airtable provides an app-building platform and databases for businesses and teams"
+       },
+       {
+        "quote": "Builders & Breakthroughs Hear from top product leaders as they share the pivotal insights and decisions behind building great products—hosted by Airtable CEO Howie Liu.",
+        "source_url": "https://www.airtable.com/",
+        "claim": "Airtable is operating independently"
+       }
+      ],
+      "sells_to": "businesses",
+      "what_they_do": "Provides a cloud-based no-code app building and database platform for organizations and teams.",
+      "verdict": "unverifiable",
+      "open_sales_roles": null
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 14425,
+    "cache_read": 0,
+    "output": 468
+   },
+   "cost_usd": 0.0054975,
+   "seconds": 23.7,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": false,
+    "wrong": [
+     "status",
+     "verdict"
+    ]
+   }
+  },
+  {
+   "company": "Temporal",
+   "trace_id": "6912bc5fd5d94e3db3096c1ed2c489cd",
+   "brief": {
+    "sells_to": "businesses",
+    "claims": [
+     {
+      "quote": "Durable Execution Solutions | Temporal ... Build applications the way OpenAI, Lovable, Cursor, and Retool do with our open-source platform.",
+      "claim": "Temporal provides a durable execution platform and workflow engine for developers.",
+      "source_url": "https://temporal.io/"
+     },
+     {
+      "quote": "Global enterprises and top startups choose Temporal NVIDIA manages their GPU fleet across clouds with Temporal Salesforce migrated their monolith to Temporal Twilio left their homegrown systems for Temporal Cloud",
+      "source_url": "https://temporal.io/",
+      "claim": "Temporal sells mainly to businesses (enterprises and developers building business systems/cloud applications)."
+     },
+     {
+      "quote": "2026 © Temporal Technologies. All Rights Reserved.",
+      "source_url": "https://temporal.io/",
+      "claim": "Temporal is operating independently."
+     },
+     {
+      "claim": "Temporal has multiple open sales roles (Account Executives, Business Development Representatives, Sales Managers, etc.).",
+      "quote": "Account Executives Senior Account Executive, New Logo Paris, France Senior Account Executive, New Logo Berlin, Germany ... Business Development Representative Atlanta, Georgia Sr. Business Development Representative San Francisco, California ... Sales Manager, APJ Bengaluru, Karnataka Sales Director, Commercial London, England",
+      "source_url": "https://temporal.io/careers"
+     }
+    ],
+    "status": "operating",
+    "open_sales_roles": 33,
+    "what_they_do": "Workflow engine and durable execution platform for developers.",
+    "reasoning": "Temporal operates independently, sells to businesses (enterprise and developer platforms), and currently has 33 open sales roles (including Account Executives, Business Development Representatives, and Sales Directors/Managers).",
+    "verdict": "qualified",
+    "domain": "temporal.io"
+   },
+   "audit": {
+    "claims": 4,
+    "supported": 1,
+    "details": [
+     {
+      "quote": "Durable Execution Solutions | Temporal ... Build applications the way OpenAI, Lovable, Cursor, and Retool do with our open-source platform.",
+      "claim": "Temporal provides a durable execution platform and workflow engine for developers.",
+      "source_url": "https://temporal.io/",
+      "audit": "not_found"
+     },
+     {
+      "quote": "Global enterprises and top startups choose Temporal NVIDIA manages their GPU fleet across clouds with Temporal Salesforce migrated their monolith to Temporal Twilio left their homegrown systems for Temporal Cloud",
+      "source_url": "https://temporal.io/",
+      "claim": "Temporal sells mainly to businesses (enterprises and developers building business systems/cloud applications).",
+      "audit": "not_found"
+     },
+     {
+      "quote": "2026 © Temporal Technologies. All Rights Reserved.",
+      "source_url": "https://temporal.io/",
+      "claim": "Temporal is operating independently.",
+      "audit": "supported"
+     },
+     {
+      "claim": "Temporal has multiple open sales roles (Account Executives, Business Development Representatives, Sales Managers, etc.).",
+      "quote": "Account Executives Senior Account Executive, New Logo Paris, France Senior Account Executive, New Logo Berlin, Germany ... Business Development Representative Atlanta, Georgia Sr. Business Development Representative San Francisco, California ... Sales Manager, APJ Bengaluru, Karnataka Sales Director, Commercial London, England",
+      "source_url": "https://temporal.io/careers",
+      "audit": "not_found"
+     }
+    ]
+   },
+   "turns": 7,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Temporal workflow engine"
+     },
+     "error": false,
+     "chars": 1970
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "temporal.io"
+     },
+     "error": false,
+     "chars": 2164
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://temporal.io/"
+     },
+     "error": false,
+     "chars": 6392
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "site:boards.greenhouse.io temporal OR site:jobs.ashbyhq.com temporal OR site:jobs.lever.co temporal"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "temporal careers jobs greenhouse ashby lever"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://temporal.io/careers"
+     },
+     "error": false,
+     "chars": 12107
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "sells_to": "businesses",
+      "claims": [
+       {
+        "quote": "Durable Execution Solutions | Temporal ... Build applications the way OpenAI, Lovable, Cursor, and Retool do with our open-source platform.",
+        "claim": "Temporal provides a durable execution platform and workflow engine for developers.",
+        "source_url": "https://temporal.io/"
+       },
+       {
+        "quote": "Global enterprises and top startups choose Temporal NVIDIA manages their GPU fleet across clouds with Temporal Salesforce migrated their monolith to Temporal Twilio left their homegrown systems for Temporal Cloud",
+        "source_url": "https://temporal.io/",
+        "claim": "Temporal sells mainly to businesses (enterprises and developers building business systems/cloud applications)."
+       },
+       {
+        "quote": "2026 © Temporal Technologies. All Rights Reserved.",
+        "source_url": "https://temporal.io/",
+        "claim": "Temporal is operating independently."
+       },
+       {
+        "claim": "Temporal has multiple open sales roles (Account Executives, Business Development Representatives, Sales Managers, etc.).",
+        "quote": "Account Executives Senior Account Executive, New Logo Paris, France Senior Account Executive, New Logo Berlin, Germany ... Business Development Representative Atlanta, Georgia Sr. Business Development Representative San Francisco, California ... Sales Manager, APJ Bengaluru, Karnataka Sales Director, Commercial London, England",
+        "source_url": "https://temporal.io/careers"
+       }
+      ],
+      "status": "operating",
+      "open_sales_roles": 33,
+      "what_they_do": "Workflow engine and durable execution platform for developers.",
+      "reasoning": "Temporal operates independently, sells to businesses (enterprise and developer platforms), and currently has 33 open sales roles (including Account Executives, Business Development Representatives, and Sales Directors/Managers).",
+      "verdict": "qualified",
+      "domain": "temporal.io"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 22281,
+    "cache_read": 0,
+    "output": 529
+   },
+   "cost_usd": 0.0080068,
+   "seconds": 20.44,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": false,
+    "wrong": [
+     "open_sales_roles"
+    ]
+   }
+  },
+  {
+   "company": "Weights & Biases",
+   "trace_id": "2b5c6610f5c449f08689ac551468e1b4",
+   "brief": {
+    "claims": [
+     {
+      "claim": "Weights & Biases domain is wandb.ai",
+      "source_url": "https://wandb.ai/site",
+      "quote": "Weights & Biases: The AI developer platform"
+     },
+     {
+      "source_url": "https://wandb.ai/site/company/about-us/",
+      "quote": "used by thousands of businesses and millions of practitioners.",
+      "claim": "Weights & Biases sells to businesses"
+     },
+     {
+      "source_url": "https://wandb.ai/site/company/about-us/",
+      "claim": "Weights & Biases was acquired by CoreWeave in May 2025",
+      "quote": "In May 2025, Weights & Biases was acquired by CoreWeave"
+     }
+    ],
+    "verdict": "not_qualified",
+    "reasoning": "Weights & Biases was acquired by CoreWeave in May 2025, meaning it does not operate independently anymore. Additionally, no job board could be found. Therefore, it is not qualified.",
+    "what_they_do": "Provides an AI developer platform and MLOps tools for machine learning experiment tracking and model monitoring.",
+    "open_sales_roles": null,
+    "sells_to": "businesses",
+    "status": "acquired",
+    "domain": "wandb.ai"
+   },
+   "audit": {
+    "claims": 3,
+    "supported": 3,
+    "details": [
+     {
+      "claim": "Weights & Biases domain is wandb.ai",
+      "source_url": "https://wandb.ai/site",
+      "quote": "Weights & Biases: The AI developer platform",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://wandb.ai/site/company/about-us/",
+      "quote": "used by thousands of businesses and millions of practitioners.",
+      "claim": "Weights & Biases sells to businesses",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://wandb.ai/site/company/about-us/",
+      "claim": "Weights & Biases was acquired by CoreWeave in May 2025",
+      "quote": "In May 2025, Weights & Biases was acquired by CoreWeave",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 13,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Weights and Biases careers jobs"
+     },
+     "error": false,
+     "chars": 190
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Weights and Biases site:wandb.ai"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Weights and Biases greenhouse or lever or ashby jobs"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Weights and Biases company jobs board greenhouse"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "Weights and Biases ML experiment tracking wandb.ai"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://wandb.ai/site"
+     },
+     "error": false,
+     "chars": 10999
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "\"Weights & Biases is now part of CoreWeave\""
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "\"Weights & Biases\" \"CoreWeave\" acquisition"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "\"Weights & Biases is now part of CoreWeave Forge\""
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://wandb.ai/site/about"
+     },
+     "error": false,
+     "chars": 9060
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "\"Weights & Biases\" open roles careers greenhous lever ashby"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "site:boards.greenhouse.io weights and biases"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "claims": [
+       {
+        "claim": "Weights & Biases domain is wandb.ai",
+        "source_url": "https://wandb.ai/site",
+        "quote": "Weights & Biases: The AI developer platform"
+       },
+       {
+        "source_url": "https://wandb.ai/site/company/about-us/",
+        "quote": "used by thousands of businesses and millions of practitioners.",
+        "claim": "Weights & Biases sells to businesses"
+       },
+       {
+        "source_url": "https://wandb.ai/site/company/about-us/",
+        "claim": "Weights & Biases was acquired by CoreWeave in May 2025",
+        "quote": "In May 2025, Weights & Biases was acquired by CoreWeave"
+       }
+      ],
+      "verdict": "not_qualified",
+      "reasoning": "Weights & Biases was acquired by CoreWeave in May 2025, meaning it does not operate independently anymore. Additionally, no job board could be found. Therefore, it is not qualified.",
+      "what_they_do": "Provides an AI developer platform and MLOps tools for machine learning experiment tracking and model monitoring.",
+      "open_sales_roles": null,
+      "sells_to": "businesses",
+      "status": "acquired",
+      "domain": "wandb.ai"
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 38128,
+    "cache_read": 7438,
+    "output": 598
+   },
+   "cost_usd": 0.01092514,
+   "seconds": 33.44,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": true,
+    "wrong": []
+   }
+  },
+  {
+   "company": "LangChain",
+   "trace_id": "17c7a384c22b4ce0a1667f20279afe5e",
+   "brief": {
+    "what_they_do": "Provides an agent framework and developer platform (LangChain and LangSmith) for building applications powered by language models.",
+    "status": "operating",
+    "sells_to": "businesses",
+    "open_sales_roles": 25,
+    "domain": "langchain.com",
+    "claims": [
+     {
+      "quote": "LangChain is a framework for developing applications powered by language models, offered as both a Python and a TypeScript package.",
+      "claim": "LangChain is a framework for developing applications powered by language models, offered as both a Python and a TypeScript package.",
+      "source_url": "https://www.langchain.com/blog/announcing-our-10m-seed-round-led-by-benchmark"
+     },
+     {
+      "claim": "LangChain sells mainly to businesses (developer platform / enterprise solutions / LangSmith).",
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/langchain",
+      "quote": "Enterprise Account Executive (San Francisco Bay Area)"
+     },
+     {
+      "source_url": "https://www.langchain.com/blog/announcing-our-10m-seed-round-led-by-benchmark",
+      "claim": "LangChain is operating independently.",
+      "quote": "Announcing our $10M seed round led by Benchmark"
+     },
+     {
+      "claim": "LangChain has numerous open sales roles (including Enterprise Account Executive, Sales Development Representative, etc.).",
+      "quote": "Enterprise Account Executive (San Francisco Bay Area)",
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/langchain"
+     }
+    ],
+    "verdict": "qualified",
+    "reasoning": "LangChain is an operating independent company building LLM application frameworks and developer platforms (such as LangSmith) targeting businesses and developers. They have numerous open sales roles on their Ashby job board (including Account Executives, Sales Development Representatives, Sales Managers, etc.)."
+   },
+   "audit": {
+    "claims": 4,
+    "supported": 4,
+    "details": [
+     {
+      "quote": "LangChain is a framework for developing applications powered by language models, offered as both a Python and a TypeScript package.",
+      "claim": "LangChain is a framework for developing applications powered by language models, offered as both a Python and a TypeScript package.",
+      "source_url": "https://www.langchain.com/blog/announcing-our-10m-seed-round-led-by-benchmark",
+      "audit": "supported"
+     },
+     {
+      "claim": "LangChain sells mainly to businesses (developer platform / enterprise solutions / LangSmith).",
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/langchain",
+      "quote": "Enterprise Account Executive (San Francisco Bay Area)",
+      "audit": "supported"
+     },
+     {
+      "source_url": "https://www.langchain.com/blog/announcing-our-10m-seed-round-led-by-benchmark",
+      "claim": "LangChain is operating independently.",
+      "quote": "Announcing our $10M seed round led by Benchmark",
+      "audit": "supported"
+     },
+     {
+      "claim": "LangChain has numerous open sales roles (including Enterprise Account Executive, Sales Development Representative, etc.).",
+      "quote": "Enterprise Account Executive (San Francisco Bay Area)",
+      "source_url": "https://api.ashbyhq.com/posting-api/job-board/langchain",
+      "audit": "supported"
+     }
+    ]
+   },
+   "turns": 9,
+   "stop_reason": "STOP",
+   "tool_calls": [
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "LangChain website jobs careers"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "LangChain"
+     },
+     "error": false,
+     "chars": 2192
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://blog.langchain.dev/announcing-our-10m-seed-round-led-by-benchmark/"
+     },
+     "error": false,
+     "chars": 9983
+    },
+    {
+     "tool": "fetch_page",
+     "input": {
+      "url": "https://www.langchain.com/careers"
+     },
+     "error": false,
+     "chars": 4486
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "site:boards.greenhouse.io langchain OR site:jobs.ashbyhq.com langchain"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "search_news",
+     "input": {
+      "query": "LangChain careers greenhouse ashby lever"
+     },
+     "error": false,
+     "chars": 15
+    },
+    {
+     "tool": "list_open_jobs",
+     "input": {
+      "board": "langchain",
+      "provider": "greenhouse"
+     },
+     "error": true,
+     "chars": 71
+    },
+    {
+     "tool": "list_open_jobs",
+     "input": {
+      "board": "langchain",
+      "provider": "ashby"
+     },
+     "error": false,
+     "chars": 8248
+    },
+    {
+     "tool": "submit_brief",
+     "input": {
+      "what_they_do": "Provides an agent framework and developer platform (LangChain and LangSmith) for building applications powered by language models.",
+      "status": "operating",
+      "sells_to": "businesses",
+      "open_sales_roles": 25,
+      "domain": "langchain.com",
+      "claims": [
+       {
+        "quote": "LangChain is a framework for developing applications powered by language models, offered as both a Python and a TypeScript package.",
+        "claim": "LangChain is a framework for developing applications powered by language models, offered as both a Python and a TypeScript package.",
+        "source_url": "https://www.langchain.com/blog/announcing-our-10m-seed-round-led-by-benchmark"
+       },
+       {
+        "claim": "LangChain sells mainly to businesses (developer platform / enterprise solutions / LangSmith).",
+        "source_url": "https://api.ashbyhq.com/posting-api/job-board/langchain",
+        "quote": "Enterprise Account Executive (San Francisco Bay Area)"
+       },
+       {
+        "source_url": "https://www.langchain.com/blog/announcing-our-10m-seed-round-led-by-benchmark",
+        "claim": "LangChain is operating independently.",
+        "quote": "Announcing our $10M seed round led by Benchmark"
+       },
+       {
+        "claim": "LangChain has numerous open sales roles (including Enterprise Account Executive, Sales Development Representative, etc.).",
+        "quote": "Enterprise Account Executive (San Francisco Bay Area)",
+        "source_url": "https://api.ashbyhq.com/posting-api/job-board/langchain"
+       }
+      ],
+      "verdict": "qualified",
+      "reasoning": "LangChain is an operating independent company building LLM application frameworks and developer platforms (such as LangSmith) targeting businesses and developers. They have numerous open sales roles on their Ashby job board (including Account Executives, Sales Development Representatives, Sales Managers, etc.)."
+     },
+     "error": false,
+     "chars": 15
+    }
+   ],
+   "usage": {
+    "input": 32726,
+    "cache_read": 10844,
+    "output": 639
+   },
+   "cost_usd": 0.008487419999999999,
+   "seconds": 29.8,
+   "rate_limit_wait": 0.0,
+   "score": {
+    "correct": false,
+    "wrong": [
+     "open_sales_roles"
+    ]
+   }
+  }
+ ]
+}
